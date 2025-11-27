@@ -20,7 +20,10 @@
                                         </p>
                                     </div>
                                     <div v-else>
-                                        <p v-if="filterRange?.split(' to ')[1]" class="text-muted mb-0">
+                                        <p
+                                            v-if="filterRange?.split(' to ')[1]"
+                                            class="text-muted mb-0"
+                                        >
                                             Filtered results from
                                             {{
                                                 store.fullMDY(
@@ -54,34 +57,68 @@
                         </div>
                         <div class="col-sm-auto ms-auto">
                             <div class="hstack gap-2">
-                                <button v-if="
-                                    authoriseUser.some((e) => e.new == '1')
-                                " type="button" class="btn btn-info add-btn" @click="newPayment">
-                                    <i class="ri-add-line align-bottom me-1"></i>
+                                <button
+                                    v-if="
+                                        authoriseUser.some((e) => e.new == '1')
+                                    "
+                                    type="button"
+                                    class="btn btn-info add-btn"
+                                    @click="newPayment"
+                                >
+                                    <i
+                                        class="ri-add-line align-bottom me-1"
+                                    ></i>
                                     {{ $t("add") }}{{ $t("payment") }}
                                 </button>
-                                <button type="button" class="btn btn-success add-btn" data-bs-toggle="offcanvas"
-                                    data-bs-target="#filter-offcanvas" @click="filterOpen">
-                                    <i class="ri-filter-3-fill align-bottom me-1"></i>
+                                <button
+                                    type="button"
+                                    class="btn btn-success add-btn"
+                                    data-bs-toggle="offcanvas"
+                                    data-bs-target="#filter-offcanvas"
+                                    @click="filterOpen"
+                                >
+                                    <i
+                                        class="ri-filter-3-fill align-bottom me-1"
+                                    ></i>
                                     <!-- Filters -->
                                     {{ $t("filter") }}
                                 </button>
-                                <button class="btn btn-soft-info btn-icon" type="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
+                                <button
+                                    class="btn btn-soft-info btn-icon"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                >
                                     <i class="ri-more-2-fill fs-14"></i>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end dropdownmenu-secondary">
+                                <ul
+                                    class="dropdown-menu dropdown-menu-end dropdownmenu-secondary"
+                                >
                                     <li>
-                                        <a id="patient-menu1" class="dropdown-item" href="javascript:void(0);"
-                                            data-bs-toggle="offcanvas" data-bs-target="#exchange-offcanvas"
-                                            aria-controls="exchange-offcanvas" @click="exchangeRateOpen">
-                                            <i class="ri-exchange-dollar-line align-bottom me-2 text-muted"></i>
+                                        <a
+                                            id="patient-menu1"
+                                            class="dropdown-item"
+                                            href="javascript:void(0);"
+                                            data-bs-toggle="offcanvas"
+                                            data-bs-target="#exchange-offcanvas"
+                                            aria-controls="exchange-offcanvas"
+                                            @click="exchangeRateOpen"
+                                        >
+                                            <i
+                                                class="ri-exchange-dollar-line align-bottom me-2 text-muted"
+                                            ></i>
                                             {{ $t("exchange-rate") }}
                                         </a>
                                     </li>
                                     <li>
-                                        <a id="patient-menu1" class="dropdown-item disabled" href="javascript:void(0);">
-                                            <i class="ri-file-excel-line align-bottom me-2"></i>
+                                        <a
+                                            id="patient-menu1"
+                                            class="dropdown-item disabled"
+                                            href="javascript:void(0);"
+                                        >
+                                            <i
+                                                class="ri-file-excel-line align-bottom me-2"
+                                            ></i>
                                             {{ $t("import-from-excel") }}
                                         </a>
                                     </li>
@@ -90,108 +127,218 @@
                         </div>
                     </div>
                 </div>
-                <ul class="nav nav-tabs nav-tabs-custom nav-secondary mb-0 border-0" role="tablist">
+                <ul
+                    class="nav nav-tabs nav-tabs-custom nav-secondary mb-0 border-0"
+                    role="tablist"
+                >
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link py-3 active" data-bs-toggle="tab" id="payment-tab1" href="#payment-content1"
-                            role="tab" aria-selected="false" tabindex="-1" @click="onTabSelected('All Payments')">
+                        <a
+                            class="nav-link py-3 active"
+                            data-bs-toggle="tab"
+                            id="payment-tab1"
+                            href="#payment-content1"
+                            role="tab"
+                            aria-selected="false"
+                            tabindex="-1"
+                            @click="onTabSelected('All Payments')"
+                        >
                             <i class="ri-file-copy-2-line align-bottom"></i>
                             {{ $t("all-payment") }}
-                            <span v-if="paymentAll.length"
-                                class="badge bg-success-subtle align-middle ms-1 text-body">{{ paymentAll.length
-                                }}</span>
+                            <span
+                                v-if="paymentAll.length"
+                                class="badge bg-success-subtle align-middle ms-1 text-body"
+                                >{{ paymentAll.length }}</span
+                            >
                         </a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link py-3" data-bs-toggle="tab" id="payment-tab2" href="#payment-content2"
-                            role="tab" aria-selected="true" @click="onTabSelected('Pending Payments')">
+                        <a
+                            class="nav-link py-3"
+                            data-bs-toggle="tab"
+                            id="payment-tab2"
+                            href="#payment-content2"
+                            role="tab"
+                            aria-selected="true"
+                            @click="onTabSelected('Pending Payments')"
+                        >
                             <i class="ri-time-line align-bottom"></i>
                             {{ $t("pending") }}
-                            <span v-if="paymentPending.length"
-                                class="badge bg-danger-subtle align-middle ms-1 text-danger">{{ paymentPending.length
-                                }}</span>
+                            <span
+                                v-if="paymentPending.length"
+                                class="badge bg-danger-subtle align-middle ms-1 text-danger"
+                                >{{ paymentPending.length }}</span
+                            >
                         </a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link py-3" data-bs-toggle="tab" id="payment-tab3" href="#payment-content3"
-                            role="tab" aria-selected="true" @click="onTabSelected('Requested Payments')">
+                        <a
+                            class="nav-link py-3"
+                            data-bs-toggle="tab"
+                            id="payment-tab3"
+                            href="#payment-content3"
+                            role="tab"
+                            aria-selected="true"
+                            @click="onTabSelected('Requested Payments')"
+                        >
                             <i class="ri-checkbox-line align-bottom"></i>
                             {{ $t("requested") }}
-                            <span v-if="paymentRequest.length"
-                                class="badge bg-primary-subtle align-middle ms-1 text-primary">{{ paymentRequest.length
-                                }}</span>
+                            <span
+                                v-if="paymentRequest.length"
+                                class="badge bg-primary-subtle align-middle ms-1 text-primary"
+                                >{{ paymentRequest.length }}</span
+                            >
                         </a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link py-3" data-bs-toggle="tab" id="payment-tab4" href="#payment-content4"
-                            role="tab" aria-selected="true" @click="onTabSelected('Approved Payments')">
-                            <i class="ri-checkbox-multiple-line align-bottom"></i>
+                        <a
+                            class="nav-link py-3"
+                            data-bs-toggle="tab"
+                            id="payment-tab4"
+                            href="#payment-content4"
+                            role="tab"
+                            aria-selected="true"
+                            @click="onTabSelected('Approved Payments')"
+                        >
+                            <i
+                                class="ri-checkbox-multiple-line align-bottom"
+                            ></i>
                             {{ $t("approved") }}
-                            <span v-if="paymentApprove.length"
-                                class="badge bg-secondary-subtle align-middle ms-1 text-secondary">{{
-                                paymentApprove.length }}</span>
+                            <span
+                                v-if="paymentApprove.length"
+                                class="badge bg-secondary-subtle align-middle ms-1 text-secondary"
+                                >{{ paymentApprove.length }}</span
+                            >
                         </a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link py-3" data-bs-toggle="tab" id="payment-tab5" href="#payment-content5"
-                            role="tab" aria-selected="true" @click="onTabSelected('Released Payments')">
+                        <a
+                            class="nav-link py-3"
+                            data-bs-toggle="tab"
+                            id="payment-tab5"
+                            href="#payment-content5"
+                            role="tab"
+                            aria-selected="true"
+                            @click="onTabSelected('Released Payments')"
+                        >
                             <i class="ri-check-double-line align-bottom"></i>
                             {{ $t("paid") }}
-                            <span v-if="paymentReleased.length"
-                                class="badge bg-success-subtle align-middle ms-1 text-success">{{ paymentReleased.length
-                                }}</span>
+                            <span
+                                v-if="paymentReleased.length"
+                                class="badge bg-success-subtle align-middle ms-1 text-success"
+                                >{{ paymentReleased.length }}</span
+                            >
                         </a>
                     </li>
                 </ul>
                 <div class="tab-content">
-                    <div class="tab-pane active show" id="payment-content1" role="tabpanel">
+                    <div
+                        class="tab-pane active show"
+                        id="payment-content1"
+                        role="tabpanel"
+                    >
                         <!-- domLayout="autoHeight" -->
                         <div class="fa-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 15.4rem)"
-                                animateRows="false" :columnDefs="columnDefs" :suppressMenuHide="false"
-                                :suppressCellFocus="true" :rowData="paymentAll" :headerHeight="35" :rowHeight="32"
-                                :defaultColDef="defaultColDef" :autoGroupColumnDef="autoGroupColumnDef"
-                                :groupDefaultExpanded="1" :suppressAggFuncInHeader="true" :groupRowTotal="true"
-                                :grandTotalRow="'bottom'"></ag-grid-vue>
+                            <ag-grid-vue
+                                class="ag-theme-quartz"
+                                style="height: calc(100vh - 15.4rem)"
+                                animateRows="false"
+                                :columnDefs="columnDefs"
+                                :suppressMenuHide="false"
+                                :suppressCellFocus="true"
+                                :rowData="paymentAll"
+                                :headerHeight="35"
+                                :rowHeight="32"
+                                :defaultColDef="defaultColDef"
+                                :autoGroupColumnDef="autoGroupColumnDef"
+                                :groupDefaultExpanded="1"
+                                :suppressAggFuncInHeader="true"
+                                :groupRowTotal="true"
+                                :grandTotalRow="'bottom'"
+                            ></ag-grid-vue>
                         </div>
                     </div>
                     <div class="tab-pane" id="payment-content2" role="tabpanel">
                         <div class="fa-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 15.4rem)"
-                                animateRows="false" :columnDefs="columnDefs" :suppressMenuHide="false"
-                                :suppressCellFocus="true" :rowData="paymentPending" :headerHeight="35" :rowHeight="32"
-                                :defaultColDef="defaultColDef" :autoGroupColumnDef="autoGroupColumnDef"
-                                :groupDefaultExpanded="1" :suppressAggFuncInHeader="true" :groupRowTotal="true"
-                                :grandTotalRow="'bottom'"></ag-grid-vue>
+                            <ag-grid-vue
+                                class="ag-theme-quartz"
+                                style="height: calc(100vh - 15.4rem)"
+                                animateRows="false"
+                                :columnDefs="columnDefs"
+                                :suppressMenuHide="false"
+                                :suppressCellFocus="true"
+                                :rowData="paymentPending"
+                                :headerHeight="35"
+                                :rowHeight="32"
+                                :defaultColDef="defaultColDef"
+                                :autoGroupColumnDef="autoGroupColumnDef"
+                                :groupDefaultExpanded="1"
+                                :suppressAggFuncInHeader="true"
+                                :groupRowTotal="true"
+                                :grandTotalRow="'bottom'"
+                            ></ag-grid-vue>
                         </div>
                     </div>
                     <div class="tab-pane" id="payment-content3" role="tabpanel">
                         <div class="fa-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 15.4rem)"
-                                animateRows="false" :columnDefs="columnDefs" :suppressMenuHide="false"
-                                :suppressCellFocus="true" :rowData="paymentRequest" :headerHeight="35" :rowHeight="32"
-                                :defaultColDef="defaultColDef" :autoGroupColumnDef="autoGroupColumnDef"
-                                :groupDefaultExpanded="1" :suppressAggFuncInHeader="true" :groupRowTotal="true"
-                                :grandTotalRow="'bottom'"></ag-grid-vue>
+                            <ag-grid-vue
+                                class="ag-theme-quartz"
+                                style="height: calc(100vh - 15.4rem)"
+                                animateRows="false"
+                                :columnDefs="columnDefs"
+                                :suppressMenuHide="false"
+                                :suppressCellFocus="true"
+                                :rowData="paymentRequest"
+                                :headerHeight="35"
+                                :rowHeight="32"
+                                :defaultColDef="defaultColDef"
+                                :autoGroupColumnDef="autoGroupColumnDef"
+                                :groupDefaultExpanded="1"
+                                :suppressAggFuncInHeader="true"
+                                :groupRowTotal="true"
+                                :grandTotalRow="'bottom'"
+                            ></ag-grid-vue>
                         </div>
                     </div>
                     <div class="tab-pane" id="payment-content4" role="tabpanel">
                         <div class="fa-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 15.4rem)"
-                                animateRows="false" :columnDefs="columnDefs" :suppressMenuHide="false"
-                                :suppressCellFocus="true" :rowData="paymentApprove" :headerHeight="35" :rowHeight="32"
-                                :defaultColDef="defaultColDef" :autoGroupColumnDef="autoGroupColumnDef"
-                                :groupDefaultExpanded="1" :suppressAggFuncInHeader="true" :groupRowTotal="true"
-                                :grandTotalRow="'bottom'"></ag-grid-vue>
+                            <ag-grid-vue
+                                class="ag-theme-quartz"
+                                style="height: calc(100vh - 15.4rem)"
+                                animateRows="false"
+                                :columnDefs="columnDefs"
+                                :suppressMenuHide="false"
+                                :suppressCellFocus="true"
+                                :rowData="paymentApprove"
+                                :headerHeight="35"
+                                :rowHeight="32"
+                                :defaultColDef="defaultColDef"
+                                :autoGroupColumnDef="autoGroupColumnDef"
+                                :groupDefaultExpanded="1"
+                                :suppressAggFuncInHeader="true"
+                                :groupRowTotal="true"
+                                :grandTotalRow="'bottom'"
+                            ></ag-grid-vue>
                         </div>
                     </div>
                     <div class="tab-pane" id="payment-content5" role="tabpanel">
                         <div class="fa-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 15.4rem)"
-                                animateRows="false" :columnDefs="columnDefs" :suppressMenuHide="false"
-                                :suppressCellFocus="true" :rowData="paymentReleased" :headerHeight="35" :rowHeight="32"
-                                :defaultColDef="defaultColDef" :autoGroupColumnDef="autoGroupColumnDef"
-                                :groupDefaultExpanded="1" :suppressAggFuncInHeader="true" :groupRowTotal="true"
-                                :grandTotalRow="'bottom'"></ag-grid-vue>
+                            <ag-grid-vue
+                                class="ag-theme-quartz"
+                                style="height: calc(100vh - 15.4rem)"
+                                animateRows="false"
+                                :columnDefs="columnDefs"
+                                :suppressMenuHide="false"
+                                :suppressCellFocus="true"
+                                :rowData="paymentReleased"
+                                :headerHeight="35"
+                                :rowHeight="32"
+                                :defaultColDef="defaultColDef"
+                                :autoGroupColumnDef="autoGroupColumnDef"
+                                :groupDefaultExpanded="1"
+                                :suppressAggFuncInHeader="true"
+                                :groupRowTotal="true"
+                                :grandTotalRow="'bottom'"
+                            ></ag-grid-vue>
                         </div>
                     </div>
                 </div>
@@ -199,13 +346,21 @@
         </div>
 
         <!-- Filters -->
-        <div class="offcanvas offcanvas-end border-0" tabindex="-1" id="filter-offcanvas">
+        <div
+            class="offcanvas offcanvas-end border-0"
+            tabindex="-1"
+            id="filter-offcanvas"
+        >
             <div class="offcanvas-header bg-light">
                 <h5 class="offcanvas-title" id="offcanvasExampleLabel">
                     Payment Fliters
                 </h5>
-                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                    aria-label="Close"></button>
+                <button
+                    type="button"
+                    class="btn-close text-reset"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"
+                ></button>
             </div>
             <div class="offcanvas-body p-0">
                 <div data-simplebar class="h-100 simplebar-scrollable-y">
@@ -214,64 +369,117 @@
                             <div class="simplebar-height-auto-observer"></div>
                         </div>
                         <div class="simplebar-mask">
-                            <div class="simplebar-offset" style="right: 0px; bottom: 0px">
-                                <div class="simplebar-content-wrapper" tabindex="0" role="region"
-                                    aria-label="scrollable content" style="
+                            <div
+                                class="simplebar-offset"
+                                style="right: 0px; bottom: 0px"
+                            >
+                                <div
+                                    class="simplebar-content-wrapper"
+                                    tabindex="0"
+                                    role="region"
+                                    aria-label="scrollable content"
+                                    style="
                                         height: 100%;
                                         overflow: hidden scroll;
-                                    ">
-                                    <div class="simplebar-content" style="padding: 0px">
+                                    "
+                                >
+                                    <div
+                                        class="simplebar-content"
+                                        style="padding: 0px"
+                                    >
                                         <div class="p-4">
                                             <div class="row g-3">
                                                 <div class="col-12">
-                                                    <label for="nameInput" class="form-label col-form-label">Date | Date
-                                                        Range
+                                                    <label
+                                                        for="nameInput"
+                                                        class="form-label col-form-label"
+                                                        >Date | Date Range
                                                     </label>
-                                                    <input id="date-range" type="text"
+                                                    <input
+                                                        id="date-range"
+                                                        type="text"
                                                         class="form-control flatpickr-input flatpickr-range cursor-pointer"
-                                                        placeholder="Select a date/date range" v-model="dateRange" />
+                                                        placeholder="Select a date/date range"
+                                                        v-model="dateRange"
+                                                    />
                                                 </div>
                                                 <div class="col-12">
-                                                    <div class="form-check form-check-info mt-2">
-                                                        <label class="list-group-item">
-                                                            <input class="form-check-input" type="checkbox" v-model="selectAll
-                                                                " @click="
+                                                    <div
+                                                        class="form-check form-check-info mt-2"
+                                                    >
+                                                        <label
+                                                            class="list-group-item"
+                                                        >
+                                                            <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                v-model="
+                                                                    selectAll
+                                                                "
+                                                                @click="
                                                                     selectAllItem
-                                                                " />
-                                                            <span v-if="selectAll"
-                                                                class="cursor-pointer mg-t-2 text-danger fw-semibold">Unselect
-                                                                all
-                                                                Companies</span>
-                                                            <span v-else
-                                                                class="cursor-pointer mg-t-2 text-primary fw-semibold">Select
-                                                                all
-                                                                Companies</span>
+                                                                "
+                                                            />
+                                                            <span
+                                                                v-if="selectAll"
+                                                                class="cursor-pointer mg-t-2 text-danger fw-semibold"
+                                                                >Unselect all
+                                                                Companies</span
+                                                            >
+                                                            <span
+                                                                v-else
+                                                                class="cursor-pointer mg-t-2 text-primary fw-semibold"
+                                                                >Select all
+                                                                Companies</span
+                                                            >
                                                         </label>
                                                     </div>
                                                     <!-- <div v-else>No data</div> -->
-                                                    <ul class="ps-0" data-simplebar>
-                                                        <li v-for="(
-item, index
+                                                    <ul
+                                                        class="ps-0"
+                                                        data-simplebar
+                                                    >
+                                                        <li
+                                                            v-for="(
+                                                                item, index
                                                             ) in authoriseUser.filter(
-                                                                    (e) =>
-                                                                        e.acc == '1'
-                                                                )" :key="index"
-                                                            class="text-capitalize overflow-hidden text-truncate" style="
+                                                                (e) =>
+                                                                    e.acc == '1'
+                                                            )"
+                                                            :key="index"
+                                                            class="text-capitalize overflow-hidden text-truncate"
+                                                            style="
                                                                 list-style: none;
-                                                            ">
-                                                            <div class="form-check form-check-info">
-                                                                <label class="list-group-item pt-1" style="
+                                                            "
+                                                        >
+                                                            <div
+                                                                class="form-check form-check-info"
+                                                            >
+                                                                <label
+                                                                    class="list-group-item pt-1"
+                                                                    style="
                                                                         font-weight: 400;
-                                                                    ">
-                                                                    <input class="form-check-input" type="checkbox"
-                                                                        :value="item.company_id
-                                                                            " v-model="selectedList
-                                                                            " />
-                                                                    <span class="cursor-pointer">{{
-                                                                        item.company_code
-                                                                    }}
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        class="form-check-input"
+                                                                        type="checkbox"
+                                                                        :value="
+                                                                            item.company_id
+                                                                        "
+                                                                        v-model="
+                                                                            selectedList
+                                                                        "
+                                                                    />
+                                                                    <span
+                                                                        class="cursor-pointer"
+                                                                        >{{
+                                                                            item.company_code
+                                                                        }}
                                                                     </span>
-                                                                    <span class="text-muted">
+                                                                    <span
+                                                                        class="text-muted"
+                                                                    >
                                                                         -
                                                                         {{
                                                                             item.company_en
@@ -288,31 +496,55 @@ item, index
                                 </div>
                             </div>
                         </div>
-                        <div class="simplebar-placeholder" style="width: 400px; height: 2960px"></div>
+                        <div
+                            class="simplebar-placeholder"
+                            style="width: 400px; height: 2960px"
+                        ></div>
                     </div>
-                    <div class="simplebar-track simplebar-horizontal" style="visibility: hidden">
-                        <div class="simplebar-scrollbar" style="width: 0px; display: none"></div>
+                    <div
+                        class="simplebar-track simplebar-horizontal"
+                        style="visibility: hidden"
+                    >
+                        <div
+                            class="simplebar-scrollbar"
+                            style="width: 0px; display: none"
+                        ></div>
                     </div>
-                    <div class="simplebar-track simplebar-vertical" style="visibility: visible">
-                        <div class="simplebar-scrollbar" style="
+                    <div
+                        class="simplebar-track simplebar-vertical"
+                        style="visibility: visible"
+                    >
+                        <div
+                            class="simplebar-scrollbar"
+                            style="
                                 height: 232px;
                                 transform: translate3d(0px, 0px, 0px);
                                 display: block;
-                            "></div>
+                            "
+                        ></div>
                     </div>
                 </div>
             </div>
             <div class="offcanvas-footer border-top p-3 text-center">
                 <div class="row">
                     <div class="col-6">
-                        <button type="button" class="btn btn-light w-100" data-bs-dismiss="offcanvas"
-                            @click="clearFilter">
+                        <button
+                            type="button"
+                            class="btn btn-light w-100"
+                            data-bs-dismiss="offcanvas"
+                            @click="clearFilter"
+                        >
                             Clear Filters
                         </button>
                     </div>
                     <div class="col-6">
-                        <button type="button" class="btn btn-success w-100" data-bs-dismiss="offcanvas"
-                            :class="validateFilter" @click="filterSubmit">
+                        <button
+                            type="button"
+                            class="btn btn-success w-100"
+                            data-bs-dismiss="offcanvas"
+                            :class="validateFilter"
+                            @click="filterSubmit"
+                        >
                             Filters
                         </button>
                     </div>
@@ -321,11 +553,22 @@ item, index
         </div>
 
         <!-- Exchange Rate -->
-        <div class="offcanvas offcanvas-end border-0" tabindex="-1" id="exchange-offcanvas">
-            <div class="d-flex align-items-center bg-danger bg-gradient p-4 offcanvas-header">
+        <div
+            class="offcanvas offcanvas-end border-0"
+            tabindex="-1"
+            id="exchange-offcanvas"
+        >
+            <div
+                class="d-flex align-items-center bg-danger bg-gradient p-4 offcanvas-header"
+            >
                 <h5 class="m-0 me-2 text-white">{{ $t("exchange-rate") }}</h5>
-                <button type="button" class="btn-close btn-close-white ms-auto" id="customizerclose-btn"
-                    data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                <button
+                    type="button"
+                    class="btn-close btn-close-white ms-auto"
+                    id="customizerclose-btn"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"
+                ></button>
             </div>
             <div class="offcanvas-body p-0">
                 <div data-simplebar class="h-100 simplebar-scrollable-y">
@@ -334,23 +577,49 @@ item, index
                             <div class="simplebar-height-auto-observer"></div>
                         </div>
                         <div class="simplebar-mask">
-                            <div class="simplebar-offset" style="right: 0px; bottom: 0px">
-                                <div class="simplebar-content-wrapper" tabindex="0" role="region"
-                                    aria-label="scrollable content" style="
+                            <div
+                                class="simplebar-offset"
+                                style="right: 0px; bottom: 0px"
+                            >
+                                <div
+                                    class="simplebar-content-wrapper"
+                                    tabindex="0"
+                                    role="region"
+                                    aria-label="scrollable content"
+                                    style="
                                         height: 100%;
                                         overflow: hidden scroll;
-                                    ">
-                                    <div class="simplebar-content" style="padding: 0px">
+                                    "
+                                >
+                                    <div
+                                        class="simplebar-content"
+                                        style="padding: 0px"
+                                    >
                                         <div class="p-4">
-                                            <div v-for="(item, index) in tempExchangeRate" :key="index" class="row mb-2">
+                                            <div
+                                                v-for="(
+                                                    item, index
+                                                ) in tempExchangeRate"
+                                                :key="index"
+                                                class="row mb-2"
+                                            >
                                                 <div class="col-lg-3">
-                                                    <label for="nameInput" class="form-label col-form-label">{{
-                                                        item.currency
-                                                    }}</label>
+                                                    <label
+                                                        for="nameInput"
+                                                        class="form-label col-form-label"
+                                                        >{{
+                                                            item.currency
+                                                        }}</label
+                                                    >
                                                 </div>
                                                 <div class="col-lg-9">
-                                                    <cleave class="form-control" :options="decimal" v-model="item.exchange_rate
-                                                        " />
+                                                    <cleave
+                                                        class="form-control"
+                                                        :options="decimal"
+                                                        v-model="
+                                                            item.exchange_rate
+                                                        "
+                                                    />
                                                 </div>
                                             </div>
                                         </div>
@@ -358,31 +627,56 @@ item, index
                                 </div>
                             </div>
                         </div>
-                        <div class="simplebar-placeholder" style="width: 400px; height: 2960px"></div>
+                        <div
+                            class="simplebar-placeholder"
+                            style="width: 400px; height: 2960px"
+                        ></div>
                     </div>
-                    <div class="simplebar-track simplebar-horizontal" style="visibility: hidden">
-                        <div class="simplebar-scrollbar" style="width: 0px; display: none"></div>
+                    <div
+                        class="simplebar-track simplebar-horizontal"
+                        style="visibility: hidden"
+                    >
+                        <div
+                            class="simplebar-scrollbar"
+                            style="width: 0px; display: none"
+                        ></div>
                     </div>
-                    <div class="simplebar-track simplebar-vertical" style="visibility: visible">
-                        <div class="simplebar-scrollbar" style="
+                    <div
+                        class="simplebar-track simplebar-vertical"
+                        style="visibility: visible"
+                    >
+                        <div
+                            class="simplebar-scrollbar"
+                            style="
                                 height: 232px;
                                 transform: translate3d(0px, 0px, 0px);
                                 display: block;
-                            "></div>
+                            "
+                        ></div>
                     </div>
                 </div>
             </div>
             <div class="offcanvas-footer border-top p-3 text-center">
                 <div class="row">
                     <div class="col-6">
-                        <button type="button" class="btn btn-primary w-100" data-bs-dismiss="offcanvas"
-                            @click="updateExchange">
-                            <i class="ri-save-3-fill me-2"></i>{{ $t("save-changes") }}
+                        <button
+                            type="button"
+                            class="btn btn-primary w-100"
+                            data-bs-dismiss="offcanvas"
+                            @click="updateExchange"
+                        >
+                            <i class="ri-save-3-fill me-2"></i
+                            >{{ $t("save-changes") }}
                         </button>
                     </div>
                     <div class="col-6">
-                        <button type="button" class="btn btn-light w-100" data-bs-dismiss="offcanvas">
-                            <i class="ri-close-circle-fill me-2"></i>{{ $t("close") }}
+                        <button
+                            type="button"
+                            class="btn btn-light w-100"
+                            data-bs-dismiss="offcanvas"
+                        >
+                            <i class="ri-close-circle-fill me-2"></i
+                            >{{ $t("close") }}
                         </button>
                     </div>
                 </div>
@@ -390,9 +684,19 @@ item, index
         </div>
 
         <!-- Payment Modal -->
-        <div class="modal fade" id="payment_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            aria-modal="true" role="dialog">
-            <div id="tree-modal-size" class="modal-dialog modal-xl modal-dialog-centered">
+        <div
+            class="modal fade"
+            id="payment_modal"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+        >
+            <div
+                id="tree-modal-size"
+                class="modal-dialog modal-xl modal-dialog-centered"
+            >
                 <div class="modal-content">
                     <div class="modal-header bg-light p-3">
                         <h5 v-if="action == 'new'" class="modal-title">
@@ -401,162 +705,309 @@ item, index
                         <h5 v-if="action == 'edit'" class="modal-title">
                             {{ $t("edit") }}{{ $t("payment") }}
                         </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
                     </div>
                     <div class="modal-body">
                         <div class="row g-3">
                             <div class="col-lg-3">
-                                <label class="form-label">{{ $t("request-no") }}
+                                <label class="form-label"
+                                    >{{ $t("request-no") }}
                                     <!-- <span class="text-danger">*</span> -->
                                 </label>
-                                <input type="text" class="form-control" :placeholder="$t('enter') + $t('request-no')
-                                    " v-model.trim="frmPayment.request_no" />
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    :placeholder="
+                                        $t('enter') + $t('request-no')
+                                    "
+                                    v-model.trim="frmPayment.request_no"
+                                />
                             </div>
                             <div class="col-lg-3">
-                                <label class="form-label">{{ $t("po-no") }}
+                                <label class="form-label"
+                                    >{{ $t("po-no") }}
                                 </label>
-                                <input type="text" class="form-control"
-                                    :placeholder="$t('enter') + $t('po-no')" v-model.trim="frmPayment.po_no" />
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('po-no')"
+                                    v-model.trim="frmPayment.po_no"
+                                />
                             </div>
                             <div class="col-lg-6">
-                                <label class="form-label">{{ $t("vendor-code") }} &
+                                <label class="form-label"
+                                    >{{ $t("vendor-code") }} &
                                     {{ $t("vendor-name") }}
-                                    <span class="text-danger">*</span></label>
-                                <multiselect :searchable="true" :searchStart="false" :options="optVendorCode"
-                                    :placeholder="$t('select')" v-model="frmPayment.vendor_id" />
+                                    <span class="text-danger">*</span></label
+                                >
+                                <multiselect
+                                    :searchable="true"
+                                    :searchStart="false"
+                                    :options="optVendorCode"
+                                    :placeholder="$t('select')"
+                                    v-model="frmPayment.vendor_id"
+                                />
                             </div>
                             <div class="col-lg-12">
-                                <label class="form-label">{{ $t("payment-desc") }}
-                                    <span class="text-danger">*</span></label>
-                                <textarea class="form-control" rows="2" :placeholder="$t('enter') + $t('descr')"
-                                    v-model.trim="frmPayment.descr" maxlength="500"></textarea>
+                                <label class="form-label"
+                                    >{{ $t("payment-desc") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <textarea
+                                    class="form-control"
+                                    rows="2"
+                                    :placeholder="$t('enter') + $t('descr')"
+                                    v-model.trim="frmPayment.descr"
+                                    maxlength="500"
+                                ></textarea>
                             </div>
                             <div class="col-lg-6">
-                                <label class="form-label">{{ $t("company") }}
-                                    <span class="text-danger">*</span></label>
-                                <multiselect :searchable="true" :searchStart="false" :options="optCompany"
-                                    :placeholder="$t('select')" v-model="frmPayment.company_id" />
+                                <label class="form-label"
+                                    >{{ $t("company") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <multiselect
+                                    :searchable="true"
+                                    :searchStart="false"
+                                    :options="optCompany"
+                                    :placeholder="$t('select')"
+                                    v-model="frmPayment.company_id"
+                                />
                             </div>
 
                             <div class="col-lg-3">
-                                <label class="form-label">{{ $t("currency") }}
-                                    <span class="text-danger">*</span></label>
-                                <multiselect :searchable="true" :searchStart="true" :options="optCurrency"
-                                    :placeholder="$t('select')" v-model="frmPayment.currency"
-                                    @select="onCurrencySelected" />
+                                <label class="form-label"
+                                    >{{ $t("currency") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <multiselect
+                                    :searchable="true"
+                                    :searchStart="true"
+                                    :options="optCurrency"
+                                    :placeholder="$t('select')"
+                                    v-model="frmPayment.currency"
+                                    @select="onCurrencySelected"
+                                />
                             </div>
                             <div class="col-lg-3">
-                                <label class="form-label">{{ $t("amount") }}
-                                    <span class="text-danger">*</span></label>
-                                <cleave :options="decimal" class="form-control"
-                                    :placeholder="$t('enter') + $t('amount')" v-model="frmPayment.amount" />
+                                <label class="form-label"
+                                    >{{ $t("amount") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <cleave
+                                    :options="decimal"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('amount')"
+                                    v-model="frmPayment.amount"
+                                />
                             </div>
                             <div class="col-lg-2">
-                                <label class="form-label">{{ $t("exchange-rate") }}
+                                <label class="form-label"
+                                    >{{ $t("exchange-rate") }}
                                     <span class="text-danger">*</span>
                                 </label>
-                                <cleave id="amount" :options="decimal" class="form-control"
-                                    :placeholder="$t('enter') + $t('amount')" v-model="frmPayment.exchange_rate" />
+                                <cleave
+                                    id="amount"
+                                    :options="decimal"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('amount')"
+                                    v-model="frmPayment.exchange_rate"
+                                />
                             </div>
                             <div class="col-lg-2">
-                                <label class="form-label">{{ $t("equivalent-usd") }}
+                                <label class="form-label"
+                                    >{{ $t("equivalent-usd") }}
                                 </label>
-                                <cleave :options="decimal" class="form-control" :placeholder="$t('equivalent-usd')"
-                                    v-model="frmPayment.equivalent_usd" readonly />
+                                <cleave
+                                    :options="decimal"
+                                    class="form-control"
+                                    :placeholder="$t('equivalent-usd')"
+                                    v-model="frmPayment.equivalent_usd"
+                                    readonly
+                                />
                             </div>
                             <div class="col-lg-2">
-                                <label class="form-label">Payment {{ $t("status") }}
-                                    <span class="text-danger">*</span></label>
-                                <multiselect :searchable="false" :searchStart="true" :options="optStatus"
-                                    :placeholder="$t('select')" v-model="frmPayment.payment_status"
-                                    @select="onStatusSelected" />
+                                <label class="form-label"
+                                    >Payment {{ $t("status") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <multiselect
+                                    :searchable="false"
+                                    :searchStart="true"
+                                    :options="optStatus"
+                                    :placeholder="$t('select')"
+                                    v-model="frmPayment.payment_status"
+                                    @select="onStatusSelected"
+                                />
                             </div>
                             <div class="col-lg-3">
-                                <label class="form-label">{{ $t("requested-person") }}
-                                    <span v-if="
-                                        frmPayment.payment_status !==
-                                        'Pending'
-                                    " class="text-danger">*</span></label>
-                                <input type="text" id="requested-by" class="form-control"
-                                    :placeholder="$t('enter') + $t('request')" v-model.trim="frmPayment.requested_by" />
+                                <label class="form-label"
+                                    >{{ $t("requested-person") }}
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status !==
+                                            'Pending'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    ></label
+                                >
+                                <input
+                                    type="text"
+                                    id="requested-by"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('request')"
+                                    v-model.trim="frmPayment.requested_by"
+                                />
                             </div>
                             <div class="col-lg-3">
                                 <label class="form-label">
                                     {{ $t("request-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status !==
-                                        'Pending'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status !==
+                                            'Pending'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="requested-date" class="form-control"
-                                    v-model="frmPayment.requested_date" />
+                                <input
+                                    type="date"
+                                    id="requested-date"
+                                    class="form-control"
+                                    v-model="frmPayment.requested_date"
+                                />
                             </div>
                             <div class="col-lg-2">
-                                <div v-if="
-                                    frmPayment.payment_status !==
-                                    'Released' &&
-                                    frmPayment.payment_status !== 'Approved'
-                                ">
-                                    <label class="form-label">{{ $t("approved-by") }}
+                                <div
+                                    v-if="
+                                        frmPayment.payment_status !==
+                                            'Released' &&
+                                        frmPayment.payment_status !== 'Approved'
+                                    "
+                                >
+                                    <label class="form-label"
+                                        >{{ $t("approved-by") }}
                                     </label>
-                                    <input type="text" class="form-control" :placeholder="$t('approved-by')" disabled />
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        :placeholder="$t('approved-by')"
+                                        disabled
+                                    />
                                 </div>
-                                <div v-if="
-                                    frmPayment.payment_status ==
-                                    'Released' ||
-                                    frmPayment.payment_status == 'Approved'
-                                ">
-                                    <label class="form-label">{{ $t("approved-by") }}
-                                        <span class="text-danger">*</span></label>
-                                    <multiselect :searchable="true" :searchStart="false" :options="optApprovedBy"
-                                        :placeholder="$t('select')" v-model="frmPayment.approved_by" />
+                                <div
+                                    v-if="
+                                        frmPayment.payment_status ==
+                                            'Released' ||
+                                        frmPayment.payment_status == 'Approved'
+                                    "
+                                >
+                                    <label class="form-label"
+                                        >{{ $t("approved-by") }}
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <multiselect
+                                        :searchable="true"
+                                        :searchStart="false"
+                                        :options="optApprovedBy"
+                                        :placeholder="$t('select')"
+                                        v-model="frmPayment.approved_by"
+                                    />
                                 </div>
                             </div>
                             <div class="col-lg-2">
                                 <label class="form-label">
                                     {{ $t("approved-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status ==
-                                        'Released' ||
-                                        frmPayment.payment_status ==
-                                        'Approved'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status ==
+                                                'Released' ||
+                                            frmPayment.payment_status ==
+                                                'Approved'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="approved-date" class="form-control"
-                                    v-model="frmPayment.approved_date" />
+                                <input
+                                    type="date"
+                                    id="approved-date"
+                                    class="form-control"
+                                    v-model="frmPayment.approved_date"
+                                />
                             </div>
                             <div class="col-lg-2">
                                 <label class="form-label">
                                     {{ $t("payment-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status ==
-                                        'Released'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status ==
+                                            'Released'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="released-date" class="form-control"
-                                    v-model="frmPayment.released_date" />
+                                <input
+                                    type="date"
+                                    id="released-date"
+                                    class="form-control"
+                                    v-model="frmPayment.released_date"
+                                />
                             </div>
                             <div class="col-lg-6">
-                                <label class="form-label">{{ $t("remark") }}
+                                <label class="form-label"
+                                    >{{ $t("remark") }}
                                 </label>
-                                <textarea class="form-control" rows="1" :placeholder="$t('enter') + $t('remark')"
-                                    v-model.trim="frmPayment.remark" maxlength="250"></textarea>
+                                <textarea
+                                    class="form-control"
+                                    rows="1"
+                                    :placeholder="$t('enter') + $t('remark')"
+                                    v-model.trim="frmPayment.remark"
+                                    maxlength="250"
+                                ></textarea>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer" style="display: block">
                         <div class="hstack gap-2 justify-content-end">
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-                                <i class="ri-close-circle-fill me-2"></i>{{ $t("close") }}
+                            <button
+                                type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal"
+                            >
+                                <i class="ri-close-circle-fill me-2"></i
+                                >{{ $t("close") }}
                             </button>
-                            <button v-if="action == 'new'" type="button" class="btn btn-info"
-                                :class="validateFrmPayment" @click="addPayment">
+                            <button
+                                v-if="action == 'new'"
+                                type="button"
+                                class="btn btn-info"
+                                :class="validateFrmPayment"
+                                @click="addPayment"
+                            >
                                 <!-- {{ $t("add") }}{{ $t("payment") }} -->
-                                <i class="ri-save-3-fill me-2"></i>{{ $t("save") }}
+                                <i class="ri-save-3-fill me-2"></i
+                                >{{ $t("save") }}
                             </button>
-                            <button v-if="action == 'edit'" type="button" class="btn btn-primary"
-                                :class="validateFrmPayment" @click="updatePayment">
-                                <i class="ri-save-3-fill me-2"></i>{{ $t("save-changes") }}
+                            <button
+                                v-if="action == 'edit'"
+                                type="button"
+                                class="btn btn-primary"
+                                :class="validateFrmPayment"
+                                @click="updatePayment"
+                            >
+                                <i class="ri-save-3-fill me-2"></i
+                                >{{ $t("save-changes") }}
                             </button>
                         </div>
                     </div>
@@ -565,107 +1016,198 @@ item, index
         </div>
 
         <!-- Status-modal -->
-        <div class="modal fade zoomIn" id="status-modal" data-bs-keyboard="false" tabindex="-1" aria-modal="true"
-            role="dialog">
-            <div id="tree-modal-size" class="modal-dialog modal-md modal-dialog-centered">
+        <div
+            class="modal fade zoomIn"
+            id="status-modal"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+        >
+            <div
+                id="tree-modal-size"
+                class="modal-dialog modal-md modal-dialog-centered"
+            >
                 <div class="modal-content">
                     <div class="modal-header bg-light p-3">
                         <h5 class="modal-title">
                             <!-- Update Payment Status -->
                             {{ $t("update-payment-status") }}
                         </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
                     </div>
                     <div class="modal-body">
                         <div class="row g-3">
                             <div class="col-lg-6 col-6">
-                                <label class="form-label">{{ $t("status") + $t("payment") }}
-                                    <span class="text-danger">*</span></label>
-                                <multiselect :searchable="false" :searchStart="true" :options="optStatus"
-                                    :placeholder="$t('select')" v-model="frmPayment.payment_status"
-                                    @select="onUpdateStatusSelected" />
+                                <label class="form-label"
+                                    >{{ $t("status") + $t("payment") }}
+                                    <span class="text-danger">*</span></label
+                                >
+                                <multiselect
+                                    :searchable="false"
+                                    :searchStart="true"
+                                    :options="optStatus"
+                                    :placeholder="$t('select')"
+                                    v-model="frmPayment.payment_status"
+                                    @select="onUpdateStatusSelected"
+                                />
                             </div>
                             <div class="col-lg-6 col-6">
-                                <label class="form-label">{{ $t("requested-person") }}
-                                    <span v-if="
-                                        frmPayment.payment_status !==
-                                        'Pending'
-                                    " class="text-danger">*</span></label>
-                                <input type="text" id="update-requested-by" class="form-control"
-                                    :placeholder="$t('enter') + $t('request')" v-model.trim="frmPayment.requested_by" />
+                                <label class="form-label"
+                                    >{{ $t("requested-person") }}
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status !==
+                                            'Pending'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    ></label
+                                >
+                                <input
+                                    type="text"
+                                    id="update-requested-by"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('request')"
+                                    v-model.trim="frmPayment.requested_by"
+                                />
                             </div>
                             <div class="col-lg-6 col-6">
                                 <label class="form-label">
                                     {{ $t("request-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status !==
-                                        'Pending'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status !==
+                                            'Pending'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="update-requested-date" class="form-control"
-                                    v-model="frmPayment.requested_date" />
+                                <input
+                                    type="date"
+                                    id="update-requested-date"
+                                    class="form-control"
+                                    v-model="frmPayment.requested_date"
+                                />
                             </div>
                             <div class="col-lg-6 col-6">
-                                <div v-if="
-                                    frmPayment.payment_status !==
-                                    'Released' &&
-                                    frmPayment.payment_status !== 'Approved'
-                                ">
-                                    <label class="form-label">{{ $t("approved-by") }}
+                                <div
+                                    v-if="
+                                        frmPayment.payment_status !==
+                                            'Released' &&
+                                        frmPayment.payment_status !== 'Approved'
+                                    "
+                                >
+                                    <label class="form-label"
+                                        >{{ $t("approved-by") }}
                                     </label>
-                                    <input type="text" class="form-control" :placeholder="$t('approved-by')" disabled />
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        :placeholder="$t('approved-by')"
+                                        disabled
+                                    />
                                 </div>
-                                <div v-if="
-                                    frmPayment.payment_status ==
-                                    'Released' ||
-                                    frmPayment.payment_status == 'Approved'
-                                ">
-                                    <label class="form-label">{{ $t("approved-by") }}
-                                        <span class="text-danger">*</span></label>
-                                    <multiselect :searchable="true" :searchStart="false" :options="optApprovedBy"
-                                        :placeholder="$t('select')" v-model="frmPayment.approved_by" />
+                                <div
+                                    v-if="
+                                        frmPayment.payment_status ==
+                                            'Released' ||
+                                        frmPayment.payment_status == 'Approved'
+                                    "
+                                >
+                                    <label class="form-label"
+                                        >{{ $t("approved-by") }}
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <multiselect
+                                        :searchable="true"
+                                        :searchStart="false"
+                                        :options="optApprovedBy"
+                                        :placeholder="$t('select')"
+                                        v-model="frmPayment.approved_by"
+                                    />
                                 </div>
                             </div>
                             <div class="col-lg-6 col-6">
                                 <label class="form-label">
                                     {{ $t("approved-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status ==
-                                        'Released' ||
-                                        frmPayment.payment_status ==
-                                        'Approved'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status ==
+                                                'Released' ||
+                                            frmPayment.payment_status ==
+                                                'Approved'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="update-approved-date" class="form-control"
-                                    v-model="frmPayment.approved_date" />
+                                <input
+                                    type="date"
+                                    id="update-approved-date"
+                                    class="form-control"
+                                    v-model="frmPayment.approved_date"
+                                />
                             </div>
                             <div class="col-lg-6 col-6">
                                 <label class="form-label">
                                     {{ $t("payment-date") }}
-                                    <span v-if="
-                                        frmPayment.payment_status ==
-                                        'Released'
-                                    " class="text-danger">*</span>
+                                    <span
+                                        v-if="
+                                            frmPayment.payment_status ==
+                                            'Released'
+                                        "
+                                        class="text-danger"
+                                        >*</span
+                                    >
                                 </label>
-                                <input type="date" id="update-released-date" class="form-control"
-                                    v-model="frmPayment.released_date" />
+                                <input
+                                    type="date"
+                                    id="update-released-date"
+                                    class="form-control"
+                                    v-model="frmPayment.released_date"
+                                />
                             </div>
                             <div class="col-lg-12 col-12">
-                                <label class="form-label">{{ $t("remark") }}
+                                <label class="form-label"
+                                    >{{ $t("remark") }}
                                 </label>
-                                <textarea class="form-control" rows="1" :placeholder="$t('enter') + $t('remark')"
-                                    v-model.trim="frmPayment.remark" maxlength="250"></textarea>
+                                <textarea
+                                    class="form-control"
+                                    rows="1"
+                                    :placeholder="$t('enter') + $t('remark')"
+                                    v-model.trim="frmPayment.remark"
+                                    maxlength="250"
+                                ></textarea>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer" style="display: block">
                         <div class="hstack gap-2 justify-content-end">
-                            <button type="button" class="btn btn-primary" :class="validateStatusUpdate"
-                                @click="updatePaymentStatus">
-                                <i class="ri-save-3-fill me-2"></i>{{ $t("save-changes") }}
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                :class="validateStatusUpdate"
+                                @click="updatePaymentStatus"
+                            >
+                                <i class="ri-save-3-fill me-2"></i
+                                >{{ $t("save-changes") }}
                             </button>
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-                                <i class="ri-close-circle-fill me-2"></i>{{ $t("close") }}
+                            <button
+                                type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal"
+                            >
+                                <i class="ri-close-circle-fill me-2"></i
+                                >{{ $t("close") }}
                             </button>
                         </div>
                     </div>
@@ -674,13 +1216,24 @@ item, index
         </div>
 
         <!-- Delete Confirm Modal -->
-        <div class="modal fade zoomIn" id="delete-modal" data-bs-keyboard="false" tabindex="-1" aria-modal="true"
-            role="dialog" aria-hidden="true">
+        <div
+            class="modal fade zoomIn"
+            id="delete-modal"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+            aria-hidden="true"
+        >
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-body text-center p-5">
-                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
-                            colors="primary:#405189,secondary:#f06548" style="width: 90px; height: 90px"></lord-icon>
+                        <lord-icon
+                            src="https://cdn.lordicon.com/gsqxdxog.json"
+                            trigger="loop"
+                            colors="primary:#405189,secondary:#f06548"
+                            style="width: 90px; height: 90px"
+                        ></lord-icon>
                         <div class="text-center">
                             <h4 class="fs-semibold">
                                 {{ $t("asking") }}
@@ -688,12 +1241,22 @@ item, index
                             <p class="text-muted fs-14 mb-4 pt-1">
                                 {{ $t("asking-message-delete") }}
                             </p>
-                            <div class="hstack gap-2 justify-content-center remove">
-                                <button class="btn btn-soft-danger" @click="deleteConfirm">
-                                    <i class="ri-delete-bin-5-fill me-2"></i>{{ $t("yes") }}, {{ $t("delete") }}
+                            <div
+                                class="hstack gap-2 justify-content-center remove"
+                            >
+                                <button
+                                    class="btn btn-soft-danger"
+                                    @click="deleteConfirm"
+                                >
+                                    <i class="ri-delete-bin-5-fill me-2"></i
+                                    >{{ $t("yes") }}, {{ $t("delete") }}
                                 </button>
-                                <button class="btn btn-light" data-bs-dismiss="modal">
-                                    <i class="ri-close-circle-fill me-2"></i>{{ $t("cancel") }}
+                                <button
+                                    class="btn btn-light"
+                                    data-bs-dismiss="modal"
+                                >
+                                    <i class="ri-close-circle-fill me-2"></i
+                                    >{{ $t("cancel") }}
                                 </button>
                             </div>
                         </div>
@@ -826,7 +1389,7 @@ export default {
     watch: {
         selectedList(newVal) {
             newVal.length > 0 &&
-                newVal.length ==
+            newVal.length ==
                 this.authoriseUser.filter((e) => e.acc == "1").length
                 ? (this.selectAll = true)
                 : (this.selectAll = false);
@@ -913,21 +1476,21 @@ export default {
                 f.payment_status == "Requested"
                     ? ["requested_by", "requested_date"]
                     : f.payment_status == "Approved"
-                        ? [
-                            "requested_by",
-                            "requested_date",
-                            "approved_by",
-                            "approved_date",
-                        ]
-                        : f.payment_status == "Released"
-                            ? [
-                                "requested_by",
-                                "requested_date",
-                                "approved_by",
-                                "approved_date",
-                                "released_date",
-                            ]
-                            : [];
+                    ? [
+                          "requested_by",
+                          "requested_date",
+                          "approved_by",
+                          "approved_date",
+                      ]
+                    : f.payment_status == "Released"
+                    ? [
+                          "requested_by",
+                          "requested_date",
+                          "approved_by",
+                          "approved_date",
+                          "released_date",
+                      ]
+                    : [];
             return requiredFields.concat(extraFields).every((key) => f[key])
                 ? ""
                 : "disabled";
@@ -940,21 +1503,21 @@ export default {
                 f.payment_status == "Requested"
                     ? ["requested_by", "requested_date"]
                     : f.payment_status == "Approved"
-                        ? [
-                            "requested_by",
-                            "requested_date",
-                            "approved_by",
-                            "approved_date",
-                        ]
-                        : f.payment_status == "Released"
-                            ? [
-                                "requested_by",
-                                "requested_date",
-                                "approved_by",
-                                "approved_date",
-                                "released_date",
-                            ]
-                            : [];
+                    ? [
+                          "requested_by",
+                          "requested_date",
+                          "approved_by",
+                          "approved_date",
+                      ]
+                    : f.payment_status == "Released"
+                    ? [
+                          "requested_by",
+                          "requested_date",
+                          "approved_by",
+                          "approved_date",
+                          "released_date",
+                      ]
+                    : [];
             return requiredFields.concat(extraFields).every((key) => f[key])
                 ? ""
                 : "disabled";
@@ -968,12 +1531,12 @@ export default {
             const currencySet = new Set(
                 this.paymentAll.length
                     ? Object.keys(this.paymentAll[0]).filter(
-                        (key) =>
-                            this.lkpCode.some(
-                                (e) =>
-                                    e.category == "Currency" && e.code == key
-                            ) && !currencyDefault.includes(key)
-                    )
+                          (key) =>
+                              this.lkpCode.some(
+                                  (e) =>
+                                      e.category == "Currency" && e.code == key
+                              ) && !currencyDefault.includes(key)
+                      )
                     : []
             );
             const currency = currencyDefault.concat(Array.from(currencySet));
@@ -1035,12 +1598,12 @@ export default {
                             status == "Pending"
                                 ? "bg-danger-subtle text-danger"
                                 : status == "Requested"
-                                    ? "bg-primary-subtle text-primary"
-                                    : status == "Approved"
-                                        ? "bg-info-subtle text-info"
-                                        : status == "Released"
-                                            ? "bg-success-subtle text-success"
-                                            : "";
+                                ? "bg-primary-subtle text-primary"
+                                : status == "Approved"
+                                ? "bg-info-subtle text-info"
+                                : status == "Released"
+                                ? "bg-success-subtle text-success"
+                                : "";
 
                         const link = document.createElement("a");
                         link.className =

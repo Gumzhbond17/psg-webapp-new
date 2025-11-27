@@ -38,12 +38,6 @@ const routes = [
         meta: { requiresAuth: true },
     },
     {
-        path: "/affected_peoples",
-        name: "affected_peoples",
-        component: () => import("../pages/affected_list.vue"),
-        meta: { requiresAuth: true },
-    },
-    {
         path: "/affected-name",
         name: "affectedNamePage",
         component: () => import("../pages/affected_name.vue"),
@@ -64,7 +58,6 @@ const routes = [
     {
         path: "/setting",
         name: "settingPage",
-        // component: () => import("../pages/setting.vue"),
         component: () => import("../pages/lookup_code.vue"),
         meta: { requiresAuth: true },
     },
@@ -72,18 +65,6 @@ const routes = [
         path: "/fa-payment",
         name: "paymentPage",
         component: () => import("../pages/fa_payment.vue"),
-        meta: { requiresAuth: true },
-    },
-    {
-        path: "/fa-payment-record",
-        name: "paymentRecordPage",
-        component: () => import("../pages/fa_payment_record.vue"),
-        meta: { requiresAuth: true },
-    },
-    {
-        path: "/fa-payment-records",
-        name: "paymentRecordPages",
-        component: () => import("../pages/fa_payment_record2.vue"),
         meta: { requiresAuth: true },
     },
     {

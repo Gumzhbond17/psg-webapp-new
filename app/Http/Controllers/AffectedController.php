@@ -8,6 +8,27 @@ use Illuminate\Support\Str;
 
 class AffectedController extends Controller
 {
+    // 1. Define private properties to store the processed SQL lists
+    private string $affectedTypeList;
+    private string $provinceList;
+    private string $districtList;
+
+    /**
+     * Constructor: Runs before any controller method.
+     */
+    public function __construct(Request $request)
+    {
+        // 2. Process the incoming request data and store it in properties.
+        // We ensure the request parameters exist before processing them.
+        
+        $this->affectedTypeList = toSqlInList($request->input('affectedType', ''));
+        $this->provinceList = toSqlInList($request->input('province', ''));
+        $this->districtList = toSqlInList($request->input('district', ''));
+        
+        // Optional: If you want to require the data, you can add middleware here 
+        // using $this->middleware(...) but constructor is fine for setting properties.
+    }
+
     public function districtLookup()
     {
         $district = DB::select("
@@ -48,24 +69,29 @@ class AffectedController extends Controller
         return response()->json($village);
     }
 
-    public function affectedData(Request $request) 
+    public function affectedData() 
     {
+        // $affectedType = toSqlInList($request->affectedType);
+        // $province = toSqlInList($request->province);
+        // $district = toSqlInList($request->district);
+        // echo $province;
+
         $affected = DB::select("
             SELECT 
                 *
             FROM 
                 es_affected_name
             WHERE
-                residence_note IN($request->affectedType)
-                AND affected_province IN ($request->province)
-                AND affected_district IN ($request->district)
+                residence_note IN({$this->affectedTypeList})
+                AND affected_province IN({$this->provinceList})
+                AND affected_district IN({$this->districtList})
             ORDER BY 
                 affected_id DESC
         ");
         return response()->json($affected);
     }
 
-    public function affectedFileData(Request $request)
+    public function affectedFileData()
     {
         $affectedFile = DB::select("
             SELECT
@@ -74,9 +100,9 @@ class AffectedController extends Controller
                 es_affected_name a
                 INNER JOIN es_affected_name_file b ON b.affected_id = a.affected_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 b.file_name
@@ -292,7 +318,7 @@ class AffectedController extends Controller
         }
     }
 
-    public function landData(Request $request)
+    public function landData()
     {
         $land = DB::select("
             SELECT
@@ -301,9 +327,9 @@ class AffectedController extends Controller
                 dbo.es_affected_name a
                 INNER JOIN dbo.es_land b ON b.affected_id = a.affected_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 b.land_id
@@ -311,7 +337,7 @@ class AffectedController extends Controller
         return response()->json($land);
     }
 
-    public function landFileData(Request $request) 
+    public function landFileData() 
     {
         $landFile = DB::select("
             SELECT
@@ -321,9 +347,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_land b ON b.affected_id = a.affected_id
                 INNER JOIN dbo.es_land_file c ON c.land_id = b.land_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 b.land_id,
@@ -332,7 +358,153 @@ class AffectedController extends Controller
         return response()->json($landFile);
     }
 
-    public function landDetailData(Request $request) 
+    public function addLand(Request $request)
+    {
+        $check = DB::table('es_land')
+            ->where('affected_id', $request->affected_id)
+            ->where('land_code', $request->land_code);
+
+        if ($check->count()) {
+            $success = false;
+            $message = 'ຂໍ້ມູນນີ້ມີຢູ່ໃນຖານຂໍ້ມູນແລ້ວ!';
+        } else {
+
+            // Add land
+            $newId = DB::table('es_land')->max('land_id') + 1;
+            DB::table('es_land')
+            ->insert([
+                "land_id" => $newId,
+                "affected_id" => $request->affected_id,
+                "land_code" => Str::upper($request->land_code),
+                "docs_type" => $request->docs_type,
+                "docs_area" => $request->docs_area,
+                "landowner" => $request->landowner,
+                "total_affected_area" => $request->total_affected_area,
+                "collected_by" => $request->collected_by,
+                "location" => $request->location,
+                "remark" => $request->remark,
+                "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                "created_by" => Str::lower(auth()->user()->username)
+            ]);
+
+            // Add land detail
+            if ($request->landDetail){
+                foreach($request->landDetail as $item) {
+                    $new_dt_id = DB::table("es_land_detail")->max('land_dt_id') + 1;
+                    DB::table("es_land_detail")
+                    ->insert([
+                        "land_dt_id" => $new_dt_id,
+                        "land_id" => $newId,
+                        "land_dt_code" => Str::upper($item["land_dt_code"]),
+                        "com_type" => $item["com_type"],
+                        "tower_no" => $item["tower_no"],
+                        "land_type" => $item["land_type"],
+                        "land_category" => $item["land_category"],
+                        "pay_type" => $item["pay_type"],
+                        "affected_area" => $item["affected_area"],
+                        "unit_price" => $item["unit_price"],
+                        "amount" => $item["amount"],
+                        "coordinate" => $item["coordinate"] == "null" ? null : $item["coordinate"],
+                        "remark" => $item["remark"] == "null" ? null : $item["remark"],
+                        "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                        "created_by" => Str::lower(auth()->user()->username)
+                    ]);
+                }
+            }
+
+            // Add attachments
+            if ($request->hasFile('files')) {
+                foreach ($request->file('files') as $file) {
+                    $fileName = $newId . '-' . $file->getClientOriginalName();
+                    $file->move('assets/images/land_file/', $fileName);
+                    $fileSize = (round(filesize('assets/images/land_file/' . $fileName) / 1024, 0)) . ' KB';
+
+                    DB::table('es_land_file')
+                        ->insert([
+                            'land_id' => $newId,
+                            'file_name' => $file->getClientOriginalName(),
+                            'file_path' => $fileName,
+                            'file_type' => strtolower($file->getClientOriginalExtension()),
+                            'size' => $fileSize
+                        ]);
+                }
+            }
+
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateLand(Request $request)
+    {
+        DB::table('es_land')
+        ->where('land_id', $request->land_id)
+        ->update([
+            "land_code" => Str::upper($request->land_code),
+            "docs_type" => $request->docs_type,
+            "docs_area" => $request->docs_area,
+            "landowner" => $request->landowner,
+            "total_affected_area" => $request->total_affected_area,
+            "location" => $request->location,
+            "collected_by" => $request->collected_by,
+            "remark" => $request->remark,
+            "updated_at" => now('Asia/Bangkok')->toDateTimeString(),
+            "updated_by" => Str::lower(auth()->user()->username)
+        ]);
+
+        // Add attachments
+        if ($request->hasFile('files')) {
+            foreach ($request->file('files') as $file) {
+                $fileName = $request->land_id . '-' . $file->getClientOriginalName();
+                $file->move('assets/images/land_file/', $fileName);
+                $fileSize = (round(filesize('assets/images/land_file/' . $fileName) / 1024, 0)) . ' KB';
+
+                DB::table('es_land_file')
+                ->insert([
+                    'land_id' => $request->land_id,
+                    'file_name' => $file->getClientOriginalName(),
+                    'file_path' => $fileName,
+                    'file_type' => strtolower($file->getClientOriginalExtension()),
+                    'size' => $fileSize
+                ]);
+            }
+        }
+    }
+
+    public function deleteLand(Request $request)
+    {
+        DB::table('es_land_file')
+            ->where('land_id', $request->land_id)
+            ->delete();
+
+        DB::table('es_land')
+            ->where('land_id', $request->land_id)
+            ->delete();
+
+        foreach ($request->fileList as $list) {
+            if (file_exists('assets/images/land_file/' . $list['file_path'])) {
+                unlink('assets/images/land_file/' . $list['file_path']);
+            };
+        };
+    }
+
+    public function deleteLandFile(Request $request)
+    {
+        DB::table('es_land_file')
+            ->where('id', $request->id)
+            ->delete();
+
+        if (file_exists('assets/images/land_file/' . $request->file_path)) {
+            unlink('assets/images/land_file/' . $request->file_path);
+        }
+    }
+
+    public function landDetailData() 
     {
         $landDetail = DB::select("
             SELECT
@@ -347,9 +519,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_land b ON b.affected_id = a.affected_id
                 INNER JOIN dbo.es_land_detail c ON c.land_id = b.land_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 b.land_id,
@@ -358,7 +530,69 @@ class AffectedController extends Controller
         return response()->json($landDetail);
     }
 
-    public function treePlantData(Request $request) 
+    public function addLandDetail(Request $request)
+    {
+        foreach ($request->dataList as $item) {
+            $newId = DB::table("es_land_detail")->max('land_dt_id') + 1;
+
+            DB::table("es_land_detail")
+            ->insert([
+                "land_dt_id" => $newId,
+                "land_id" => $item["land_id"],
+                "land_dt_code" => Str::upper($item["land_dt_code"]),
+                "com_type" => $item["com_type"],
+                "tower_no" => $item["tower_no"],
+                "land_type" => $item["land_type"],
+                "land_category" => $item["land_category"],
+                "pay_type" => $item["pay_type"],
+                "affected_area" => $item["affected_area"],
+                "unit_price" => $item["unit_price"],
+                "amount" => $item["amount"],
+                "coordinate" => $item["coordinate"],
+                "remark" => $item["remark"],
+                "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                "created_by" => Str::lower(auth()->user()->username)
+            ]);
+
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateLandDetail(Request $request)
+    {
+        DB::table('es_land_detail')
+        ->where('land_dt_id', $request->land_dt_id)
+        ->update([
+            "land_dt_code" => Str::upper($request->land_dt_code),
+            "com_type" => $request->com_type,
+            "tower_no" => $request->tower_no,
+            "land_type" => $request->land_type,
+            "land_category" => $request->land_category,
+            "pay_type" => $request->pay_type,
+            "affected_area" => $request->affected_area,
+            "unit_price" => $request->unit_price,
+            "amount" => $request->amount,
+            "coordinate" => $request->coordinate,
+            "remark" => $request->remark,
+            "updated_at" => now('Asia/Bangkok')->toDateTimeString(),
+            "updated_by" => Str::lower(auth()->user()->username)
+        ]);
+    }
+
+    public function deleteLandDetail(Request $request)
+    {
+        DB::table('es_land_detail')
+        ->where('land_dt_id', $request->id)
+        ->delete();
+    }
+
+    public function treePlantData() 
     {
         $treePlant = DB::select("
             SELECT
@@ -374,9 +608,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_land_detail c ON c.land_id = b.land_id
                 INNER JOIN dbo.es_tree_plant d ON d.land_dt_id = c.land_dt_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 c.land_dt_code,
@@ -386,7 +620,61 @@ class AffectedController extends Controller
         return response()->json($treePlant);
     }
 
-    public function riceProductData(Request $request) 
+    public function addTreePlant(Request $request)
+    {
+        foreach ($request->dataList as $item) {
+            DB::table("es_tree_plant")
+            ->insert([
+                "land_dt_id" => $item["land_dt_id"],
+                "category" => $item["category"],
+                "item" => $item["item"],
+                "type" => $item["type"],
+                "qty" => $item["qty"],
+                "unit" => $item["unit"],
+                "unit_price" => $item["unit_price"],
+                "amount" => $item["amount"],
+                "remark" => $item["remark"],
+                "created_at" => now("Asia/Bangkok")->toDateTimeString(),
+                "created_by" => Str::lower(auth()->user()->username)
+            ]);
+
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateTreePlant(Request $request)
+    {
+        DB::table("es_tree_plant")
+            ->where("id", $request->id)
+            ->update([
+                "land_dt_id" => $request->land_dt_id,
+                "category" => $request->category,
+                "item" => $request->item,
+                "type" => $request->type,
+                "qty" => $request->qty,
+                "unit" => $request->unit,
+                "unit_price" => $request->unit_price,
+                "amount" => $request->amount,
+                "remark" => $request->remark,
+                "updated_at" => now("Asia/Bangkok")->toDateTimeString(),
+                "updated_by" => Str::lower(auth()->user()->username)
+            ]);
+    }
+
+    public function deleteTreePlant(Request $request)
+    {
+        DB::table("es_tree_plant")
+            ->where("id", $request->id)
+            ->delete();
+    }
+
+    public function riceProductData() 
     {
         $riceProduct = DB::select("
             SELECT
@@ -402,9 +690,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_land_detail c ON c.land_id = b.land_id
                 INNER JOIN dbo.es_rice_product d ON d.land_dt_id = c.land_dt_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 c.land_dt_code,
@@ -413,7 +701,63 @@ class AffectedController extends Controller
         return response()->json($riceProduct);
     }
 
-    public function buildingData(Request $request) 
+    public function addRiceProduct(Request $request)
+    {
+        foreach ($request->dataList as $item) {
+            DB::table("es_rice_product")
+            ->insert([
+                "land_dt_id" => $item["land_dt_id"],
+                "rice_field" => $item["rice_field"],
+                "docs_area_ha" => $item["docs_area_ha"],
+                "actual_area_m2" => $item["actual_area_m2"],
+                "actual_area_ha" => $item["actual_area_ha"],
+                "yield_ton_ha_year" => $item["yield_ton_ha_year"],
+                "rice_price_ton" => $item["rice_price_ton"],
+                "recovery_period_year" => $item["recovery_period_year"],
+                "amount" => $item["amount"],
+                "remark" => $item["remark"],
+                "created_at" => now("Asia/Bangkok")->toDateTimeString(),
+                "created_by" => Str::lower(auth()->user()->username)
+            ]);
+
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateRiceProduct(Request $request)
+    {
+        DB::table("es_rice_product")
+            ->where("id", $request->id)
+            ->update([
+                "land_dt_id" => $request->land_dt_id,
+                "rice_field" => $request->rice_field,
+                "docs_area_ha" => $request->docs_area_ha,
+                "actual_area_m2" => $request->actual_area_m2,
+                "actual_area_ha" => $request->actual_area_ha,
+                "yield_ton_ha_year" => $request->yield_ton_ha_year,
+                "rice_price_ton" => $request->rice_price_ton,
+                "recovery_period_year" => $request->recovery_period_year,
+                "amount" => $request->amount,
+                "remark" => $request->remark,
+                "updated_at" => now("Asia/Bangkok")->toDateTimeString(),
+                "updated_by" => Str::lower(auth()->user()->username)
+            ]);
+    }
+
+    public function deleteRiceProduct(Request $request)
+    {
+        DB::table("es_rice_product")
+            ->where("id", $request->id)
+            ->delete();
+    }
+
+    public function buildingData() 
     {
         $building = DB::select("
             SELECT
@@ -428,9 +772,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_land_detail c ON c.land_id = b.land_id
                 INNER JOIN dbo.es_building d ON d.land_dt_id = c.land_dt_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id, 
                 c.land_dt_code, 
@@ -440,7 +784,136 @@ class AffectedController extends Controller
         return response()->json($building);
     }
 
-    public function buildingFileData(Request $request) 
+    public function addBuilding(Request $request)
+    {
+        $check = DB::table("es_building")
+            ->where("land_dt_id", $request->land_dt_id)
+            ->where("building_code", $request->building_code);
+
+        if ($check->count()) {
+            $success = false;
+            $message = 'ຂໍ້ມູນນີ້ມີຢູ່ໃນຖານຂໍ້ມູນແລ້ວ!';
+        } else {
+
+            // Add building
+            $newId = DB::table("es_building")->max("building_id") + 1;
+            DB::table("es_building")
+            ->insert([
+                "building_id" => $newId,
+                "land_dt_id" => $request->land_dt_id,
+                "building_code" => Str::upper($request->building_code),
+                "building_type" => $request->building_type,
+                "easting" => $request->easting,
+                "northing" => $request->northing,
+                "remark" => $request->remark,
+                "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                "created_by" => Str::lower(auth()->user()->username)
+            ]);
+
+            // Add building detail
+            if ($request->buildingDetail){
+                foreach($request->buildingDetail as $item) {
+                    DB::table("es_building_detail")
+                    ->insert([
+                        "building_id" => $newId,
+                        "building_type" => $item["building_type"],
+                        "item" => $item["item"],
+                        "unit" => $item["unit"],
+                        "width_m" => $item["width_m"] == "null" ? null : $item["width_m"],
+                        "length_m" => $item["length_m"],
+                        "height_m" => $item["height_m"] == "null" ? null : $item["height_m"],
+                        "area_m2" => $item["area_m2"] == "null" ? null : $item["area_m2"],
+                        "volume_m3" => $item["volume_m3"] == "null" ? null : $item["volume_m3"],
+                        "rate" => $item["rate"] == "null" ? null : $item["rate"],
+                        "unit_price" => $item["unit_price"],
+                        "amount" => $item["amount"],
+                        "remark" => $item["remark"] == "null" ? null : $item["remark"],
+                        "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                        "created_by" => Str::lower(auth()->user()->username)
+                    ]);
+                }
+            }
+
+            // Add attachments
+            if ($request->hasFile('files')) {
+                foreach ($request->file('files') as $file) {
+                    $fileName = $newId . '-' . $file->getClientOriginalName();
+                    $file->move('assets/images/building_file/', $fileName);
+                    $fileSize = (round(filesize('assets/images/building_file/' . $fileName) / 1024, 0)) . ' KB';
+
+                    DB::table("es_building_file")
+                        ->insert([
+                            'building_id' => $newId,
+                            'file_name' => $file->getClientOriginalName(),
+                            'file_path' => $fileName,
+                            'file_type' => strtolower($file->getClientOriginalExtension()),
+                            'size' => $fileSize
+                        ]);
+                }
+            }
+
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateBuilding(Request $request)
+    {
+        DB::table("es_building")
+        ->where('building_id', $request->building_id)
+        ->update([
+            "land_dt_id" => $request->land_dt_id,
+            "building_code" => Str::upper($request->building_code),
+            "building_type" => $request->building_type,
+            "easting" => $request->easting,
+            "northing" => $request->northing,
+            "remark" => $request->remark,
+            "updated_at" => now('Asia/Bangkok')->toDateTimeString(),
+            "updated_by" => Str::lower(auth()->user()->username)
+        ]);
+
+        // Add attachments
+        if ($request->hasFile('files')) {
+            foreach ($request->file('files') as $file) {
+                $fileName = $request->building_id . '-' . $file->getClientOriginalName();
+                $file->move('assets/images/building_file/', $fileName);
+                $fileSize = (round(filesize('assets/images/building_file/' . $fileName) / 1024, 0)) . ' KB';
+
+                DB::table("es_building_file")
+                ->insert([
+                    'building_id' => $request->building_id,
+                    'file_name' => $file->getClientOriginalName(),
+                    'file_path' => $fileName,
+                    'file_type' => strtolower($file->getClientOriginalExtension()),
+                    'size' => $fileSize
+                ]);
+            }
+        }
+    }
+
+    public function deleteBuilding(Request $request)
+    {
+        DB::table("es_building_file")
+            ->where("building_id", $request->building_id)
+            ->delete();
+
+        DB::table("es_building")
+            ->where("building_id", $request->building_id)
+            ->delete();
+
+        foreach ($request->fileList as $list) {
+            if (file_exists('assets/images/building_file/' . $list['file_path'])) {
+                unlink('assets/images/building_file/' . $list['file_path']);
+            };
+        };
+    }
+
+    public function buildingFileData() 
     {
         $buildingFile = DB::select("
             SELECT
@@ -452,9 +925,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_building d ON d.land_dt_id = c.land_dt_id
 				INNER JOIN dbo.es_building_file e ON e.building_id = d.building_id
             WHERE
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
                 e.building_id, 
@@ -463,7 +936,18 @@ class AffectedController extends Controller
         return response()->json($buildingFile);
     }
 
-    public function buildingDetailData(Request $request) 
+    public function deleteBuildingFile(Request $request)
+    {
+        DB::table("es_building_file")
+            ->where("id", $request->id)
+            ->delete();
+
+        if (file_exists('assets/images/building_file/' . $request->file_path)) {
+            unlink('assets/images/building_file/' . $request->file_path);
+        }
+    }
+
+    public function buildingDetailData() 
     {
         $buildingDetail = DB::select("
             SELECT
@@ -478,9 +962,9 @@ class AffectedController extends Controller
                 INNER JOIN dbo.es_building d ON d.land_dt_id = c.land_dt_id
 				INNER JOIN dbo.es_building_detail e ON e.building_id = d.building_id
             WHERE 
-                a.residence_note IN($request->affectedType)
-                AND a.affected_province IN ($request->province)
-                AND a.affected_district IN ($request->district)
+                a.residence_note IN({$this->affectedTypeList})
+                AND a.affected_province IN({$this->provinceList})
+                AND a.affected_district IN({$this->districtList})
             ORDER BY 
                 a.affected_id, 
                 c.land_dt_code, 
@@ -489,6 +973,68 @@ class AffectedController extends Controller
                 e.item 
         ");
         return response()->json($buildingDetail);
+    }
+
+    public function addBuildingDetail(Request $request)
+    {
+        if ($request->dataList){
+            foreach($request->dataList as $item) {
+                DB::table("es_building_detail")
+                ->insert([
+                    "building_id" => $item["building_id"],
+                    "building_type" => $item["building_type"],
+                    "item" => $item["item"],
+                    "unit" => $item["unit"],
+                    "width_m" => $item["width_m"] == "null" ? null : $item["width_m"],
+                    "length_m" => $item["length_m"],
+                    "height_m" => $item["height_m"] == "null" ? null : $item["height_m"],
+                    "area_m2" => $item["area_m2"] == "null" ? null : $item["area_m2"],
+                    "volume_m3" => $item["volume_m3"] == "null" ? null : $item["volume_m3"],
+                    "rate" => $item["rate"] == "null" ? null : $item["rate"],
+                    "unit_price" => $item["unit_price"],
+                    "amount" => $item["amount"],
+                    "remark" => $item["remark"] == "null" ? null : $item["remark"],
+                    "created_at" => now('Asia/Bangkok')->toDateTimeString(),
+                    "created_by" => Str::lower(auth()->user()->username)
+                ]);
+            }
+            $success = true;
+            $message = 'Insert completed!';
+        }
+        $response = [
+            'success' => $success,
+            'message' => $message
+        ];
+        return response()->json($response);
+    }
+
+    public function updateBuildingDetail(Request $request)
+    {
+        DB::table("es_building_detail")
+        ->where("id", $request->id)
+        ->update([
+            "building_type" => $request->building_type,
+            "item" => $request->item,
+            "unit" => $request->unit,
+            "width_m" => $request->width_m,
+            "length_m" => $request->length_m,
+            "height_m" => $request->height_m,
+            "area_m2" => $request->area_m2,
+            "volume_m3" => $request->volume_m3,
+            "rate" => $request->rate,
+            "unit_price" => $request->unit_price,
+            "amount" => $request->amount,
+            "remark" => $request->remark,
+            "updated_at" => now("Asia/Bangkok")->toDateTimeString(),
+            "updated_by" => Str::lower(auth()->user()->username)
+        ]);
+    }
+
+    public function deleteBuildingDetail(Request $request)
+    {
+        DB::table("es_building_detail")
+            ->where("id", $request->id)
+            ->delete();
     }
 
 

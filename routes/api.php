@@ -65,51 +65,51 @@ Route::prefix('admin')->middleware(['auth:api'])->group(function () {
 });
 
 // Affected People
-Route::prefix('affected')->middleware(['auth:api'])->group(function () {
-    Route::get('/affected_detail', [affected_controller::class, 'affected_detail']);
-    Route::post('/add_affected', [affected_controller::class, 'add_affected']);
-    Route::post('/update_affected', [affected_controller::class, 'update_affected']);
-    Route::post('/delete_affected', [affected_controller::class, 'delete_affected']);
+// Route::prefix('affected')->middleware(['auth:api'])->group(function () {
+//     Route::get('/affected_detail', [affected_controller::class, 'affected_detail']);
+//     Route::post('/add_affected', [affected_controller::class, 'add_affected']);
+//     Route::post('/update_affected', [affected_controller::class, 'update_affected']);
+//     Route::post('/delete_affected', [affected_controller::class, 'delete_affected']);
 
-    Route::get('/affected_file_detail', [affected_controller::class, 'affected_file_detail']);
-    Route::post('/delete_affected_file', [affected_controller::class, 'delete_affected_file']);
+//     Route::get('/affected_file_detail', [affected_controller::class, 'affected_file_detail']);
+//     Route::post('/delete_affected_file', [affected_controller::class, 'delete_affected_file']);
 
-    Route::get('/land_detail', [affected_controller::class, 'land_detail']);
-    Route::post('/add_land', [affected_controller::class, 'add_land']);
-    Route::post('/update_land', [affected_controller::class, 'update_land']);
-    Route::post('/delete_land', [affected_controller::class, 'delete_land']);
+//     Route::get('/land_detail', [affected_controller::class, 'land_detail']);
+//     Route::post('/add_land', [affected_controller::class, 'add_land']);
+//     Route::post('/update_land', [affected_controller::class, 'update_land']);
+//     Route::post('/delete_land', [affected_controller::class, 'delete_land']);
 
-    Route::get('/land_file_detail', [affected_controller::class, 'land_file_detail']);
-    Route::post('/delete_land_file', [affected_controller::class, 'delete_land_file']);
+//     Route::get('/land_file_detail', [affected_controller::class, 'land_file_detail']);
+//     Route::post('/delete_land_file', [affected_controller::class, 'delete_land_file']);
 
-    Route::get('/land_detail_detail', [affected_controller::class, 'land_detail_detail']);
-    Route::post('/add_land_detail', [affected_controller::class, 'add_land_detail']);
-    Route::post('/update_land_detail', [affected_controller::class, 'update_land_detail']);
-    Route::post('/delete_land_detail', [affected_controller::class, 'delete_land_detail']);
+//     Route::get('/land_detail_detail', [affected_controller::class, 'land_detail_detail']);
+//     Route::post('/add_land_detail', [affected_controller::class, 'add_land_detail']);
+//     Route::post('/update_land_detail', [affected_controller::class, 'update_land_detail']);
+//     Route::post('/delete_land_detail', [affected_controller::class, 'delete_land_detail']);
 
-    Route::get('/tree_plant_detail', [affected_controller::class, 'tree_plant_detail']);
-    Route::post('/add_tree_plant', [affected_controller::class, 'add_tree_plant']);
-    Route::post('/update_tree_plant', [affected_controller::class, 'update_tree_plant']);
-    Route::post('/delete_tree_plant', [affected_controller::class, 'delete_tree_plant']);
+//     Route::get('/tree_plant_detail', [affected_controller::class, 'tree_plant_detail']);
+//     Route::post('/add_tree_plant', [affected_controller::class, 'add_tree_plant']);
+//     Route::post('/update_tree_plant', [affected_controller::class, 'update_tree_plant']);
+//     Route::post('/delete_tree_plant', [affected_controller::class, 'delete_tree_plant']);
 
-    Route::get('/rice_product_detail', [affected_controller::class, 'rice_product_detail']);
-    Route::post('/add_rice_product', [affected_controller::class, 'add_rice_product']);
-    Route::post('/update_rice_product', [affected_controller::class, 'update_rice_product']);
-    Route::post('/delete_rice_product', [affected_controller::class, 'delete_rice_product']);
+//     Route::get('/rice_product_detail', [affected_controller::class, 'rice_product_detail']);
+//     Route::post('/add_rice_product', [affected_controller::class, 'add_rice_product']);
+//     Route::post('/update_rice_product', [affected_controller::class, 'update_rice_product']);
+//     Route::post('/delete_rice_product', [affected_controller::class, 'delete_rice_product']);
 
-    Route::get('/building_detail', [affected_controller::class, 'building_detail']);
-    Route::post('/add_building', [affected_controller::class, 'add_building']);
-    Route::post('/update_building', [affected_controller::class, 'update_building']);
-    Route::post('/delete_building', [affected_controller::class, 'delete_building']);
+//     Route::get('/building_detail', [affected_controller::class, 'building_detail']);
+//     Route::post('/add_building', [affected_controller::class, 'add_building']);
+//     Route::post('/update_building', [affected_controller::class, 'update_building']);
+//     Route::post('/delete_building', [affected_controller::class, 'delete_building']);
 
-    Route::get('/building_file_detail', [affected_controller::class, 'building_file_detail']);
-    Route::post('/delete_building_file', [affected_controller::class, 'delete_building_file']);
+//     Route::get('/building_file_detail', [affected_controller::class, 'building_file_detail']);
+//     Route::post('/delete_building_file', [affected_controller::class, 'delete_building_file']);
 
-    Route::get('/building_detail_detail', [affected_controller::class, 'building_detail_detail']);
-    Route::post('/add_building_detail', [affected_controller::class, 'add_building_detail']);
-    Route::post('/update_building_detail', [affected_controller::class, 'update_building_detail']);
-    Route::post('/delete_building_detail', [affected_controller::class, 'delete_building_detail']);
-});
+//     Route::get('/building_detail_detail', [affected_controller::class, 'building_detail_detail']);
+//     Route::post('/add_building_detail', [affected_controller::class, 'add_building_detail']);
+//     Route::post('/update_building_detail', [affected_controller::class, 'update_building_detail']);
+//     Route::post('/delete_building_detail', [affected_controller::class, 'delete_building_detail']);
+// });
 
 Route::prefix("affected")->middleware(["auth:api"])->group(function () {
     Route::get("/district-lookup", [AffectedController::class, "districtLookup"]);
@@ -121,20 +121,43 @@ Route::prefix("affected")->middleware(["auth:api"])->group(function () {
     Route::post("/delete-affected", [AffectedController::class, "deleteAffected"]);
 
     Route::get("/affected-file-data", [AffectedController::class, "affectedFileData"]);
-
-
+    Route::post("/delete-affected-file", [AffectedController::class, "deleteAffectedFile"]);
 
     Route::get("/land-data", [AffectedController::class, "landData"]);
+    Route::post("/add-land", [AffectedController::class, "addLand"]);
+    Route::post("/update-land", [AffectedController::class, "updateLand"]);
+    Route::post("/delete-land", [AffectedController::class, "deleteLand"]);
+
     Route::get("/land-file-data", [AffectedController::class, "landFileData"]);
+    Route::post("/delete-land-file", [AffectedController::class, "deleteLandFile"]);
+
     Route::get("/land-detail-data", [AffectedController::class, "landDetailData"]);
+    Route::post("/add-land-detail", [AffectedController::class, "addLandDetail"]);
+    Route::post("/update-land-detail", [AffectedController::class, "updateLandDetail"]);
+    Route::post("/delete-land-detail", [AffectedController::class, "deleteLandDetail"]);
+
     Route::get("/tree-plant-data", [AffectedController::class, "treePlantData"]);
+    Route::post("/add-tree-plant", [AffectedController::class, "addTreePlant"]);
+    Route::post("/update-tree-plant", [AffectedController::class, "updateTreePlant"]);
+    Route::post("/delete-tree-plant", [AffectedController::class, "deleteTreePlant"]);
+
     Route::get("/rice-product-data", [AffectedController::class, "riceProductData"]);
+    Route::post("/add-rice-product", [AffectedController::class, "addRiceProduct"]);
+    Route::post("/update-rice-product", [AffectedController::class, "updateRiceProduct"]);
+    Route::post("/delete-rice-product", [AffectedController::class, "deleteRiceProduct"]);
+
     Route::get("/building-data", [AffectedController::class, "buildingData"]);
+    Route::post("/add-building", [AffectedController::class, "addBuilding"]);
+    Route::post("/update-building", [AffectedController::class, "updateBuilding"]);
+    Route::post("/delete-building", [AffectedController::class, "deleteBuilding"]);
+
     Route::get("/building-file-data", [AffectedController::class, "buildingFileData"]);
+    Route::post("/delete-building-file", [AffectedController::class, "deleteBuildingFile"]);
+
     Route::get("/building-detail-data", [AffectedController::class, "buildingDetailData"]);
-    
-
-
+    Route::post("/add-building-detail", [AffectedController::class, "addBuildingDetail"]);
+    Route::post("/update-building-detail", [AffectedController::class, "updateBuildingDetail"]);
+    Route::post("/delete-building-detail", [AffectedController::class, "deleteBuildingDetail"]);
 });
 
 // Cemetery Scared

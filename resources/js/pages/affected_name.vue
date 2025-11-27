@@ -165,15 +165,23 @@
             <div class="row">
                 <div class="col-xxl-3 col-lg-4 d-print-none">
                     <div class="card card-height-100">
-                        <div
-                            class="d-flex align-items-center cursor-pointer"
-                            @click="
-                                view = 'name';
-                                buildingForm.building_id = '';
-                                activeTab = '';
-                            "
-                        >
+                        <div class="d-flex align-items-center p-3 pb-0">
                             <button
+                                type="button"
+                                class="btn btn-light btn-label previestab"
+                                data-previous="pills-bill-info-tab"
+                                @click="
+                                    view = 'name';
+                                    buildingForm.building_id = '';
+                                    activeTab = '';
+                                "
+                            >
+                                <i
+                                    class="ri-arrow-left-line label-icon align-middle fs-16 me-2"
+                                ></i
+                                >{{ $t("back") }}
+                            </button>
+                            <!-- <button
                                 type="button"
                                 class="btn btn-sm pe-0 fs-16 header-item material-shadow-none"
                             >
@@ -185,7 +193,7 @@
                             </button>
                             <span class="link-secondary text-body">{{
                                 $t("back")
-                            }}</span>
+                            }}</span> -->
                         </div>
 
                         <div class="card-body text-center">
@@ -208,7 +216,7 @@
                                     />
                                 </div>
                             </div>
-                            <h5 class="mt-3 mb-1">
+                            <h5 class="mt-3 mb-1 fw-semibold">
                                 {{ affectedForm.affected_fullname_1st }}
                             </h5>
                             <p>{{ affectedForm.data_id }}</p>
@@ -3239,14 +3247,25 @@
                                             >*</span
                                         ></label
                                     >
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') + $t('affected-code')
-                                        "
-                                        v-model.trim="affectedForm.data_id"
-                                    />
+                                    <div>
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            :placeholder="
+                                                $t('enter') +
+                                                $t('affected-code')
+                                            "
+                                            v-model.trim="affectedForm.data_id"
+                                        />
+                                    </div>
+                                    <!-- <div v-if="action == 'update'">
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            v-model="affectedForm.data_id"
+                                            disabled
+                                        />
+                                    </div> -->
                                 </div>
                                 <div class="col-xl-10 col-lg-9">
                                     <div class="row g-3">
@@ -3257,23 +3276,36 @@
                                                     >*</span
                                                 ></label
                                             >
-                                            <multiselect
-                                                :searchable="false"
-                                                :searchStart="true"
-                                                :options="optProvince"
-                                                :placeholder="
-                                                    $t('select') + $t('prov')
-                                                "
-                                                v-model="
-                                                    affectedForm.affected_province
-                                                "
-                                                @select="
-                                                    affectedForm.affected_district =
-                                                        null;
-                                                    affectedForm.affected_village =
-                                                        null;
-                                                "
-                                            />
+                                            <div>
+                                                <multiselect
+                                                    :searchable="false"
+                                                    :searchStart="true"
+                                                    :options="optProvince"
+                                                    :placeholder="
+                                                        $t('select') +
+                                                        $t('prov')
+                                                    "
+                                                    v-model="
+                                                        affectedForm.affected_province
+                                                    "
+                                                    @select="
+                                                        affectedForm.affected_district =
+                                                            null;
+                                                        affectedForm.affected_village =
+                                                            null;
+                                                    "
+                                                />
+                                            </div>
+                                            <!-- <div v-if="action == 'update'">
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    v-model="
+                                                        affectedForm.affected_province
+                                                    "
+                                                    disabled
+                                                />
+                                            </div> -->
                                         </div>
                                         <div class="col-xl-4 col-lg-4 col-6">
                                             <label class="form-label"
@@ -3282,21 +3314,34 @@
                                                     >*</span
                                                 ></label
                                             >
-                                            <multiselect
-                                                :searchable="true"
-                                                :searchStart="false"
-                                                :options="optDistrict"
-                                                :placeholder="
-                                                    $t('select') + $t('dist')
-                                                "
-                                                v-model="
-                                                    affectedForm.affected_district
-                                                "
-                                                @select="
-                                                    affectedForm.affected_village =
-                                                        null
-                                                "
-                                            />
+                                            <div>
+                                                <multiselect
+                                                    :searchable="true"
+                                                    :searchStart="false"
+                                                    :options="optDistrict"
+                                                    :placeholder="
+                                                        $t('select') +
+                                                        $t('dist')
+                                                    "
+                                                    v-model="
+                                                        affectedForm.affected_district
+                                                    "
+                                                    @select="
+                                                        affectedForm.affected_village =
+                                                            null
+                                                    "
+                                                />
+                                            </div>
+                                            <!-- <div v-if="action == 'update'">
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    v-model="
+                                                        affectedForm.affected_district
+                                                    "
+                                                    disabled
+                                                />
+                                            </div> -->
                                         </div>
                                         <div class="col-xl-4 col-lg-4">
                                             <label class="form-label"
@@ -4032,7 +4077,6 @@
                             <div class="row g-3">
                                 <div class="col-lg-3 col-6">
                                     <label class="form-label">
-                                        <!-- ລະຫັດຕອນດິນ -->
                                         {{ $t("land-code") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4047,7 +4091,6 @@
                                 </div>
                                 <div class="col-lg-3 col-6">
                                     <label class="form-label">
-                                        <!-- ປະເພດການນຳໃຊ້ໃບຕາດິນ -->
                                         {{ $t("land-title-type") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4072,37 +4115,6 @@
                                 </div>
                                 <div class="col-lg-2 col-6">
                                     <label class="form-label">
-                                        <!-- ເນື້ອທີ່ທັງໝົດໃນໃບຕາດິນ(ມ2) -->
-                                        {{ $t("area-land-title-deed") }}
-                                    </label>
-                                    <cleave
-                                        :options="decimal"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') +
-                                            $t('area-land-title-deed')
-                                        "
-                                        v-model="landForm.docs_area"
-                                    />
-                                </div>
-                                <div class="col-lg-2 col-6">
-                                    <label class="form-label">
-                                        <!-- ເນື້ອທີ່ຖືກຜົນກະທົບທັງໝົດ(ມ2) -->
-                                        {{ $t("total-affected-area") }}
-                                    </label>
-                                    <cleave
-                                        :options="decimal"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') +
-                                            $t('total-affected-area')
-                                        "
-                                        v-model="landForm.total_affected_area"
-                                    />
-                                </div>
-                                <div class="col-lg-2 col-6">
-                                    <label class="form-label">
-                                        <!-- ທີ່ຕັ້ງຂອງດິນ -->
                                         {{ $t("land-location") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4125,9 +4137,36 @@
                                         />
                                     </div>
                                 </div>
+                                <div class="col-lg-2 col-6">
+                                    <label class="form-label">
+                                        {{ $t("area-land-title-deed") }}
+                                    </label>
+                                    <cleave
+                                        :options="decimal"
+                                        class="form-control"
+                                        :placeholder="
+                                            $t('enter') +
+                                            $t('area-land-title-deed')
+                                        "
+                                        v-model="landForm.docs_area"
+                                    />
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <label class="form-label">
+                                        {{ $t("total-affected-area") }}
+                                    </label>
+                                    <cleave
+                                        :options="decimal"
+                                        class="form-control"
+                                        :placeholder="
+                                            $t('enter') +
+                                            $t('total-affected-area')
+                                        "
+                                        v-model="landForm.total_affected_area"
+                                    />
+                                </div>
                                 <div class="col-lg-3 col-6">
                                     <label class="form-label">
-                                        <!-- ຊື່ເຈົ້າຂອງທີ່ດິນ -->
                                         {{ $t("land-owner") }}
                                     </label>
                                     <input
@@ -4141,7 +4180,6 @@
                                 </div>
                                 <div class="col-lg-3 col-6">
                                     <label class="form-label">
-                                        <!-- ຜູ້ເກັບກຳຂໍ້ມູນ -->
                                         {{ $t("collected-by") }}
                                     </label>
                                     <input
@@ -4155,7 +4193,6 @@
                                 </div>
                                 <div class="col-lg-6 col-6">
                                     <label class="form-label">
-                                        <!-- ໝາຍເຫດ -->
                                         {{ $t("remark") }}
                                     </label>
                                     <textarea
@@ -4176,7 +4213,7 @@
                             role="tabpanel"
                         >
                             <div class="row g-3">
-                                <div class="col-xl-3 col-6">
+                                <div class="col-xl-2 col-6">
                                     <label class="form-label">
                                         <!-- ລະຫັດປະເພດຕອນດິນ -->
                                         {{ $t("land-dt-code") }}
@@ -4193,23 +4230,8 @@
                                         "
                                     />
                                 </div>
-                                <div class="col-xl-2 col-6">
-                                    <label class="form-label">
-                                        <!-- ປະເພດທີ່ຖືກຜົນກະທົບ -->
-                                        {{ $t("affected-type") }}
-                                        <span class="text-danger">*</span>
-                                    </label>
-                                    <multiselect
-                                        :searchable="false"
-                                        :searchStart="false"
-                                        :options="optComType"
-                                        :placeholder="$t('select')"
-                                        v-model="landDetailForm.com_type"
-                                    />
-                                </div>
                                 <div class="col-xl-3 col-6">
                                     <label class="form-label">
-                                        <!-- ປະເພດທີ່ດິນ -->
                                         {{ $t("land-type") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4221,26 +4243,21 @@
                                         v-model="landDetailForm.land_type"
                                     />
                                 </div>
-                                <div class="col-xl-2 col-6">
+                                <div class="col-xl-3 col-6">
                                     <label class="form-label">
-                                        <!-- ການຊົດເຊີຍ -->
-                                        {{ $t("pay-type") }}
+                                        {{ $t("affected-type") }}
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') + $t('pay-type')
-                                        "
-                                        v-model.trim="landDetailForm.pay_type"
-                                        disabled
+                                    <multiselect
+                                        :searchable="false"
+                                        :searchStart="false"
+                                        :options="optComType"
+                                        :placeholder="$t('select')"
+                                        v-model="landDetailForm.com_type"
                                     />
                                 </div>
-
                                 <div class="col-lg-2 col-6">
                                     <label class="form-label">
-                                        <!-- ເນື້ອທີ່ຖືກຜົນກະທົບຕົວຈິງ (ມ2) -->
                                         {{ $t("actual-affected-area") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4254,9 +4271,20 @@
                                         @keyup.enter="addLandDetailToTemp"
                                     />
                                 </div>
-                                <div class="col-xl-3 col-6">
+                                <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        <!-- ຈຸດພິກັດ (GPS)  -->
+                                        ເສົານ້ຳເບີ
+                                    </label>
+                                    <multiselect
+                                        :searchable="true"
+                                        :searchStart="false"
+                                        :options="optTowerNo"
+                                        :placeholder="$t('select')"
+                                        v-model="landDetailForm.tower_no"
+                                    />
+                                </div>
+                                <div class="col-xl-2 col-6">
+                                    <label class="form-label">
                                         {{ $t("coordinate") }}
                                     </label>
                                     <input
@@ -4266,6 +4294,19 @@
                                             $t('enter') + $t('coordinate')
                                         "
                                         v-model.trim="landDetailForm.coordinate"
+                                    />
+                                </div>
+                                <div class="col-xl-2 col-6">
+                                    <label class="form-label">
+                                        {{ $t("pay-type") }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        :placeholder="$t('pay-type')"
+                                        v-model.trim="landDetailForm.pay_type"
+                                        disabled
                                     />
                                 </div>
                                 <div class="col-xl-2 col-6">
@@ -4282,7 +4323,7 @@
                                         disabled
                                     />
                                 </div>
-                                <div class="col-xl-3 col-6">
+                                <div class="col-xl-2 col-6">
                                     <label class="form-label">
                                         <!-- ລວມມູນຄ່າ  -->
                                         {{ $t("total-amount") }}
@@ -7522,6 +7563,7 @@ export default {
                 land_id: null,
                 land_dt_code: null,
                 com_type: null,
+                tower_no: null,
                 land_type: null,
                 land_category: null,
                 pay_type: null,
@@ -7631,11 +7673,11 @@ export default {
             treeCategory: null,
 
             isSelectAllAffectedType: false,
-            selectedAffectedType: null,
+            selectedAffectedType: [],
             isSelectAllProvince: false,
-            selectedProvince: null,
+            selectedProvince: [],
             isSelectAllDistrict: false,
-            selectedDistrict: null,
+            selectedDistrict: [],
 
             authAffected: {},
             authBuilding: {},
@@ -7724,51 +7766,32 @@ export default {
             );
 
             // affected type
-            const defaultAffectedType = this.affectedTypeData
-                .map((value) => value)
-                .join("', N'");
-
+            const defaultAffectedType = this.affectedTypeData.map(
+                (value) => value
+            );
             const filteredAffectedType = localStorage.getItem(
                 "filtered-affected-type"
-            )
-                ? JSON.parse(localStorage.getItem("filtered-affected-type"))
-                : [];
-
+            );
             this.selectedAffectedType =
-                filteredAffectedType.length > 0
-                    ? `N'${filteredAffectedType.join("', N'")}'`
-                    : `N'${defaultAffectedType}'`;
+                JSON.parse(filteredAffectedType) || defaultAffectedType;
 
             // province
             const defaultProvince = this.lkpProvince
                 .filter((e) => e.active == "1")
-                .map((e) => e.province_la)
-                .join("', N'");
-
-            const filteredProvince = localStorage.getItem("filtered-province")
-                ? JSON.parse(localStorage.getItem("filtered-province"))
-                : [];
-
+                .map((e) => e.province_la);
+            const filteredProvince = localStorage.getItem("filtered-province");
             this.selectedProvince =
-                filteredProvince.length > 0
-                    ? `N'${filteredProvince.join("', N'")}'`
-                    : `N'${defaultProvince}'`;
+                JSON.parse(filteredProvince) || defaultProvince;
 
             // district
             const defaultDistrict = this.lkpDistrict
                 .filter((e) => e.active == "1")
-                .map((e) => e.district_la)
-                .join("', N'");
-
-            const filteredDistrict = localStorage.getItem("filtered-district")
-                ? JSON.parse(localStorage.getItem("filtered-district"))
-                : [];
-
+                .map((e) => e.district_la);
+            const filteredDistrict = localStorage.getItem("filtered-district");
             this.selectedDistrict =
-                filteredDistrict.length > 0
-                    ? `N'${filteredDistrict.join("', N'")}'`
-                    : `N'${defaultDistrict}'`;
+                JSON.parse(filteredDistrict) || defaultDistrict;
 
+            // send request
             const promises = [
                 this.fetchDataFunction("affected-data"),
                 this.fetchDataFunction("affected-file-data"),
@@ -7951,6 +7974,26 @@ export default {
         },
 
         async updateAffected() {
+            // check if province changed
+            const origProvince =
+                this.affectedData.find(
+                    (e) => e.affected_id == this.affectedForm.affected_id
+                )?.affected_province || "";
+
+            const landDetail = this.landDetailData.filter(
+                (e) => e.affected_id == this.affectedForm.affected_id
+            ).length;
+
+            // check if province changed and there is land detail
+            if (
+                origProvince !== this.affectedForm.affected_province &&
+                landDetail > 0
+            ) {
+                return toastr.warning(
+                    "ທ່ານບໍ່ສາມາດປ່ຽນຊື່ແຂວງທີ່ຖືກຜົນກະທົບໄດ້ເນືອງຈາກວ່າທ່ານໄດ້ມີຂໍ້ມູນການຄິດໄລ່ໃນລາຍການຕ່າງໆຕາມແຂວງນີ້ແລ້ວເພາະວ່າຫົວໜ່ວຍລາຄາຂອງແຕ່ລະແຂວງມີຄວາມແຕກຕ່າງກັນ."
+                );
+            }
+
             const confirm = window.confirm("ທ່ານຕ້ອງການແກ້ໄຂຂໍ້ມູນນີ້ແທ້ບໍ່?");
             if (confirm) {
                 let fd = new FormData();
@@ -7984,8 +8027,8 @@ export default {
                     );
 
                     await Promise.all([
-                        this.fetchFunction("affected"),
-                        this.fetchFunction("affected_file"),
+                        this.fetchDataFunction("affected-data"),
+                        this.fetchDataFunction("affected-file-data"),
                     ]);
 
                     $("#affected_modal").modal("hide");
@@ -7999,7 +8042,7 @@ export default {
         async deleteAffected() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_affected",
+                    "/api/affected/delete-affected",
                     {
                         affected_id: this.affectedForm.affected_id,
                         fileList: this.tempFile,
@@ -8012,8 +8055,8 @@ export default {
                 );
 
                 await Promise.all([
-                    this.fetchFunction("affected"),
-                    this.fetchFunction("affected_file"),
+                    this.fetchDataFunction("affected-data"),
+                    this.fetchDataFunction("affected-file-data"),
                 ]);
 
                 $("#delete-modal").modal("hide");
@@ -8030,7 +8073,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/delete_affected_file",
+                        "/api/affected/delete-affected-file",
                         {
                             id: id,
                             file_path: path,
@@ -8043,7 +8086,7 @@ export default {
                         }
                     );
                     this.tempFile.splice(inx, 1);
-                    await this.fetchFunction("affected_file");
+                    await this.fetchDataFunction("affected-file-data");
                 } catch (err) {
                     toastr.error(`${err}`);
                 }
@@ -8064,9 +8107,9 @@ export default {
                     ສິ່ງປຸກສ້າງ: this.authBuilding,
                 };
 
-                this.authNew = auth[tab].new == "1";
-                this.authEdit = auth[tab].edit == "1";
-                this.authDelete = auth[tab].del == "1";
+                this.authNew = auth[tab].new == true;
+                this.authEdit = auth[tab].edit == true;
+                this.authDelete = auth[tab].del == true;
             }
         },
 
@@ -8595,7 +8638,7 @@ export default {
             });
 
             // send request to insert data
-            const response = await axios.post("/api/affected/add_land", fd, {
+            const response = await axios.post("/api/affected/add-land", fd, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                     Authorization: "Bearer " + this.authStore.getToken,
@@ -8608,9 +8651,9 @@ export default {
             $("#land_modal").modal("hide");
             this.isFetchLoading = true;
             await Promise.all([
-                this.fetchFunction("land"),
-                this.fetchFunction("land_detail"),
-                this.fetchFunction("land_file"),
+                this.fetchDataFunction("land-data"),
+                this.fetchDataFunction("land-detail-data"),
+                this.fetchDataFunction("land-file-data"),
             ]);
             this.isFetchLoading = false;
             toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8634,7 +8677,7 @@ export default {
 
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_land",
+                        "/api/affected/update-land",
                         fd,
                         {
                             headers: {
@@ -8648,9 +8691,9 @@ export default {
                     $("#land_modal").modal("hide");
                     this.isFetchLoading = true;
                     await Promise.all([
-                        this.fetchFunction("land"),
-                        this.fetchFunction("land_file"),
-                        this.fetchFunction("land_detail"),
+                        this.fetchDataFunction("land-data"),
+                        this.fetchDataFunction("land-file-data"),
+                        this.fetchDataFunction("land-detail-data"),
                     ]);
                     this.isFetchLoading = false;
                     toastr.success("ອັບເດດຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8663,7 +8706,7 @@ export default {
         async deleteLand() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_land",
+                    "/api/affected/delete-land",
                     {
                         land_id: this.landForm.land_id,
                         fileList: this.tempFile,
@@ -8678,13 +8721,13 @@ export default {
                 $("#delete-modal").modal("hide");
                 this.isFetchLoading = true;
                 await Promise.all([
-                    this.fetchFunction("land"),
-                    this.fetchFunction("land_file"),
-                    this.fetchFunction("land_detail"),
-                    this.fetchFunction("tree_plant"),
-                    this.fetchFunction("rice_product"),
-                    this.fetchFunction("building"),
-                    this.fetchFunction("building_detail"),
+                    this.fetchDataFunction("land-data"),
+                    this.fetchDataFunction("land-file-data"),
+                    this.fetchDataFunction("land-detail-data"),
+                    this.fetchDataFunction("tree-plant-data"),
+                    this.fetchDataFunction("rice-product-data"),
+                    this.fetchDataFunction("building-data"),
+                    this.fetchDataFunction("building-detail-data"),
                 ]);
                 this.isFetchLoading = false;
                 toastr.success("ການລົບຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8700,7 +8743,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/delete_land_file",
+                        "/api/affected/delete-land-file",
                         {
                             id: id,
                             file_path: path,
@@ -8713,7 +8756,7 @@ export default {
                         }
                     );
                     this.tempFile.splice(inx, 1);
-                    await this.fetchFunction("land_file");
+                    await this.fetchDataFunction("land-file-data");
                 } catch (err) {
                     toastr.error(`${err}`);
                 }
@@ -8726,7 +8769,7 @@ export default {
                     return toastr.warning("ບໍ່ມີລະຫັດຂອງຜູ້ຖືກກະທົບ.");
 
                 const response = await axios.post(
-                    "api/affected/add_land_detail",
+                    "api/affected/add-land-detail",
                     {
                         dataList: this.tempList,
                     },
@@ -8742,8 +8785,8 @@ export default {
 
                 $("#land_modal").modal("hide");
                 this.isFetchLoading = true;
-                await this.fetchFunction("land_detail"),
-                    (this.isFetchLoading = false);
+                await this.fetchDataFunction("land-detail-data");
+                this.isFetchLoading = false;
                 toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
             } catch (error) {
                 console.error("Error! Creating data", error);
@@ -8755,7 +8798,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_land_detail",
+                        "/api/affected/update-land-detail",
                         this.landDetailForm,
                         {
                             headers: {
@@ -8767,13 +8810,19 @@ export default {
                     );
 
                     $("#land_modal").modal("hide");
+                    console.log(this.selectedAffectedType);
+                    console.log(this.selectedProvince);
+                    console.log(this.selectedDistrict);
+
+                    await this.fetchDataFunction("land-detail-data");
+
                     this.isFetchLoading = true;
                     await Promise.all([
-                        this.fetchFunction("land_detail"),
-                        this.fetchFunction("tree_plant"),
-                        this.fetchFunction("rice_product"),
-                        this.fetchFunction("building"),
-                        this.fetchFunction("building_detail"),
+                        this.fetchDataFunction("land-detail-data"),
+                        this.fetchDataFunction("tree-plant-data"),
+                        this.fetchDataFunction("rice-product-data"),
+                        this.fetchDataFunction("building-data"),
+                        this.fetchDataFunction("building-detail-data"),
                     ]);
                     this.isFetchLoading = false;
                     toastr.success("ອັບເດດຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8807,7 +8856,7 @@ export default {
 
             // send request to insert data
             const response = await axios.post(
-                "/api/affected/add_building",
+                "/api/affected/add-building",
                 fd,
                 {
                     headers: {
@@ -8823,9 +8872,9 @@ export default {
             $("#building_modal").modal("hide");
             this.isFetchLoading = true;
             await Promise.all([
-                this.fetchFunction("building"),
-                this.fetchFunction("building_detail"),
-                this.fetchFunction("building_file"),
+                this.fetchDataFunction("building-data"),
+                this.fetchDataFunction("building-detail-data"),
+                this.fetchDataFunction("building-file-data"),
             ]);
             this.isFetchLoading = false;
             toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8849,7 +8898,7 @@ export default {
 
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_building",
+                        "/api/affected/update-building",
                         fd,
                         {
                             headers: {
@@ -8863,9 +8912,9 @@ export default {
                     $("#building_modal").modal("hide");
                     this.isFetchLoading = true;
                     await Promise.all([
-                        this.fetchFunction("building"),
-                        this.fetchFunction("building_detail"),
-                        this.fetchFunction("building_file"),
+                        this.fetchDataFunction("building-data"),
+                        this.fetchDataFunction("building-detail-data"),
+                        this.fetchDataFunction("building-file-data"),
                     ]);
                     this.isFetchLoading = false;
                     toastr.success("ອັບເດດຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8878,7 +8927,7 @@ export default {
         async deleteBuilding() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_building",
+                    "/api/affected/delete-building",
                     {
                         building_id: this.buildingForm.building_id,
                         fileList: this.tempFile,
@@ -8892,9 +8941,9 @@ export default {
                 $("#delete-modal").modal("hide");
                 this.isFetchLoading = true;
                 await Promise.all([
-                    this.fetchFunction("building"),
-                    this.fetchFunction("building_detail"),
-                    this.fetchFunction("building_file"),
+                    this.fetchDataFunction("building-data"),
+                    this.fetchDataFunction("building-detail-data"),
+                    this.fetchDataFunction("building-file-data"),
                 ]);
                 this.isFetchLoading = false;
                 toastr.success("ການລົບຂໍ້ມູນສຳເລັດແລ້ວ");
@@ -8909,7 +8958,7 @@ export default {
                     return toastr.warning("ບໍ່ມີລະຫັດຂອງຜູ້ຖືກກະທົບ.");
 
                 const response = await axios.post(
-                    "api/affected/add_building_detail",
+                    "api/affected/add-building-detail",
                     {
                         dataList: this.tempList,
                     },
@@ -8925,8 +8974,8 @@ export default {
 
                 $("#building_modal").modal("hide");
                 this.isFetchLoading = true;
-                await this.fetchFunction("building_detail"),
-                    (this.isFetchLoading = false);
+                await this.fetchDataFunction("building-detail-data");
+                this.isFetchLoading = false;
                 toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
             } catch (error) {
                 console.error("Error! Creating data", error);
@@ -8938,7 +8987,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_building_detail",
+                        "/api/affected/update-building-detail",
                         this.buildingDetailForm,
                         {
                             headers: {
@@ -8950,7 +8999,7 @@ export default {
 
                     $("#building_modal").modal("hide");
                     this.isFetchLoading = true;
-                    await this.fetchFunction("building_detail");
+                    await this.fetchDataFunction("building-detail-data");
                     this.isFetchLoading = false;
                     toastr.success("ແກ້ໄຂຂໍ້ມູນສົມເລັດແລ້ວ!");
                 } catch (error) {
@@ -8962,7 +9011,7 @@ export default {
         async deleteBuildingDetail() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_building_detail",
+                    "/api/affected/delete-building-detail",
                     {
                         id: this.buildingDetailForm.id,
                     },
@@ -8975,7 +9024,7 @@ export default {
 
                 $("#delete-modal").modal("hide");
                 this.isFetchLoading = true;
-                await this.fetchFunction("building_detail");
+                await this.fetchDataFunction("building-detail-data");
                 this.isFetchLoading = false;
                 toastr.success("ການລົບຂໍ້ມູນສຳເລັດແລ້ວ");
             } catch (error) {
@@ -9017,7 +9066,7 @@ export default {
                     return toastr.warning("ບໍ່ມີລະຫັດຂອງຜູ້ຖືກກະທົບ.");
 
                 const response = await axios.post(
-                    "api/affected/add_rice_product",
+                    "api/affected/add-rice-product",
                     {
                         dataList: this.tempList,
                     },
@@ -9031,8 +9080,8 @@ export default {
                 if (!response.data.success)
                     return toastr.error(response.data.message);
 
-                await this.fetchFunction("rice_product"),
-                    $("#rice_product_modal").modal("hide");
+                await this.fetchDataFunction("rice-product-data");
+                $("#rice_product_modal").modal("hide");
                 toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
             } catch (error) {
                 console.error("Error! Creating data", error);
@@ -9044,7 +9093,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_rice_product",
+                        "/api/affected/update-rice-product",
                         this.riceProductForm,
                         {
                             headers: {
@@ -9056,7 +9105,7 @@ export default {
 
                     $("#rice_product_modal").modal("hide");
                     this.isFetchLoading = true;
-                    await this.fetchFunction("rice_product");
+                    await this.fetchDataFunction("rice-product-data");
                     this.isFetchLoading = false;
                     toastr.success("ແກ້ໄຂຂໍ້ມູນສົມເລັດແລ້ວ!");
                 } catch (error) {
@@ -9068,7 +9117,7 @@ export default {
         async deleteRiceProduct() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_rice_product",
+                    "/api/affected/delete-rice-product",
                     { id: this.riceProductForm.id },
                     {
                         headers: {
@@ -9076,7 +9125,7 @@ export default {
                         },
                     }
                 );
-                await this.fetchFunction("rice_product");
+                await this.fetchDataFunction("rice-product-data");
 
                 $("#delete-modal").modal("hide");
                 toastr.success("ລົບຂໍ້ມູນສຳເລັດແລ້ວ.");
@@ -9088,7 +9137,7 @@ export default {
         async deleteLandDetail() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_land_detail",
+                    "/api/affected/delete-land-detail",
                     { id: this.landDetailForm.land_dt_id },
                     {
                         headers: {
@@ -9096,7 +9145,7 @@ export default {
                         },
                     }
                 );
-                await this.fetchFunction("land_detail");
+                await this.fetchDataFunction("land-detail-data");
 
                 $("#delete-modal").modal("hide");
                 toastr.success("ລົບຂໍ້ມູນສຳເລັດແລ້ວ.");
@@ -9401,7 +9450,7 @@ export default {
                     return toastr.warning("ບໍ່ມີລະຫັດຂອງຜູ້ຖືກກະທົບ.");
 
                 const response = await axios.post(
-                    "api/affected/add_tree_plant",
+                    "api/affected/add-tree-plant",
                     {
                         affectedId: this.affectedForm.affected_id,
                         dataList: this.tempList,
@@ -9418,7 +9467,7 @@ export default {
 
                 $("#tree_plant_modal").modal("hide");
                 this.isFetchLoading = true;
-                await this.fetchFunction("tree_plant");
+                await this.fetchDataFunction("tree-plant-data");
                 this.isFetchLoading = false;
                 toastr.success("ບັນທຶກຂໍ້ມູນສຳເລັດແລ້ວ");
             } catch (error) {
@@ -9431,7 +9480,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/update_tree_plant",
+                        "/api/affected/update-tree-plant",
                         this.treePlantForm,
                         {
                             headers: {
@@ -9443,7 +9492,7 @@ export default {
 
                     $("#tree_plant_modal").modal("hide");
                     this.isFetchLoading = true;
-                    await this.fetchFunction("tree_plant");
+                    await this.fetchDataFunction("tree-plant-data");
                     this.isFetchLoading = false;
                     toastr.success("ແກ້ໄຂຂໍ້ມູນສົມເລັດແລ້ວ!");
                 } catch (error) {
@@ -9455,7 +9504,7 @@ export default {
         async deleteTreePlant() {
             try {
                 const response = await axios.post(
-                    "/api/affected/delete_tree_plant",
+                    "/api/affected/delete-tree-plant",
                     { id: this.treePlantForm.id },
                     {
                         headers: {
@@ -9464,7 +9513,7 @@ export default {
                     }
                 );
 
-                await this.fetchFunction("tree_plant");
+                await this.fetchDataFunction("tree-plant-data");
                 $("#delete-modal").modal("hide");
                 toastr.success("ລົບຂໍ້ມູນສຳເລັດແລ້ວ.");
             } catch (error) {
@@ -9488,14 +9537,14 @@ export default {
             });
         },
 
-        async fetchFunction(item) {
-            const response = await axios.get(`/api/affected/${item}_detail`, {
-                headers: {
-                    Authorization: "Bearer " + this.authStore.getToken,
-                },
-            });
-            this[`${this.formatItem(item)}Data`] = response.data;
-        },
+        // async fetchFunction(item) {
+        //     const response = await axios.get(`/api/affected/${item}_detail`, {
+        //         headers: {
+        //             Authorization: "Bearer " + this.authStore.getToken,
+        //         },
+        //     });
+        //     this[`${this.formatItem(item)}Data`] = response.data;
+        // },
 
         summaryFunction(cate, groupBy, sum1, sum2, unit, data) {
             const acc = [];
@@ -9542,7 +9591,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/delete_land_file",
+                        "/api/affected/delete-land-file",
                         {
                             id: id,
                             file_path: path,
@@ -9555,7 +9604,7 @@ export default {
                         }
                     );
                     this.tempFile.splice(inx, 1);
-                    await this.fetchFunction("land_file");
+                    await this.fetchDataFunction("land-file-data");
                 } catch (err) {
                     toastr.error(`${err}`);
                 }
@@ -9581,7 +9630,7 @@ export default {
             if (confirm) {
                 try {
                     const response = await axios.post(
-                        "/api/affected/delete_building_file",
+                        "/api/affected/delete-building-file",
                         {
                             id: id,
                             file_path: path,
@@ -9594,7 +9643,7 @@ export default {
                         }
                     );
                     this.tempFile.splice(inx, 1);
-                    await this.fetchFunction("building_file");
+                    await this.fetchDataFunction("building-file-data");
                 } catch (err) {
                     toastr.error(`${err}`);
                 }
@@ -9761,15 +9810,6 @@ export default {
 
         filterOpen() {
             // this.searchDivision = "";
-            const defaultProvince = this.optProvince.map((value) => value);
-            const filteredProvince = localStorage.getItem("filtered-province");
-            this.selectedProvince =
-                JSON.parse(filteredProvince) || defaultProvince;
-
-            const defaultDistrict = this.districtList.map((value) => value);
-            const filteredDistrict = localStorage.getItem("filtered-district");
-            this.selectedDistrict =
-                JSON.parse(filteredDistrict) || defaultDistrict;
 
             const defaultAffectedType = this.affectedTypeData.map(
                 (value) => value
@@ -9779,6 +9819,16 @@ export default {
             );
             this.selectedAffectedType =
                 JSON.parse(filteredAffectedType) || defaultAffectedType;
+
+            const defaultProvince = this.optProvince.map((value) => value);
+            const filteredProvince = localStorage.getItem("filtered-province");
+            this.selectedProvince =
+                JSON.parse(filteredProvince) || defaultProvince;
+
+            const defaultDistrict = this.districtList.map((value) => value);
+            const filteredDistrict = localStorage.getItem("filtered-district");
+            this.selectedDistrict =
+                JSON.parse(filteredDistrict) || defaultDistrict;
 
             $("#filter-offcanvas").offcanvas("show");
         },
@@ -9798,12 +9848,6 @@ export default {
                 "filtered-district",
                 JSON.stringify(this.selectedDistrict)
             );
-
-            this.selectedAffectedType = `N'${this.selectedAffectedType.join(
-                "', N'"
-            )}'`;
-            this.selectedProvince = `N'${this.selectedProvince.join("', N'")}'`;
-            this.selectedDistrict = `N'${this.selectedDistrict.join("', N'")}'`;
 
             this.isLoading = true;
             const promises = [
@@ -9826,25 +9870,17 @@ export default {
             localStorage.removeItem("filtered-province");
             localStorage.removeItem("filtered-district");
 
-            // affected type
-            const defaultAffectedType = this.affectedTypeData
-                .map((value) => value)
-                .join("', N'");
-            this.selectedAffectedType = `N'${defaultAffectedType}'`;
+            this.selectedAffectedType = this.affectedTypeData.map(
+                (value) => value
+            );
 
-            // province
-            const defaultProvince = this.lkpProvince
+            this.selectedProvince = this.lkpProvince
                 .filter((e) => e.active == "1")
-                .map((e) => e.province_la)
-                .join("', N'");
-            this.selectedProvince = `N'${defaultProvince}'`;
+                .map((e) => e.province_la);
 
-            // district
-            const defaultDistrict = this.lkpDistrict
+            this.selectedDistrict = this.lkpDistrict
                 .filter((e) => e.active == "1")
-                .map((e) => e.district_la)
-                .join("', N'");
-            this.selectedDistrict = `N'${defaultDistrict}'`;
+                .map((e) => e.district_la);
 
             this.isLoading = true;
             const promises = [
@@ -9863,8 +9899,12 @@ export default {
         },
 
         async fetchDataFunction(item) {
+            const affectedType = this.selectedAffectedType;
+            const province = this.selectedProvince;
+            const district = this.selectedDistrict;
+
             const response = await axios.get(
-                `/api/affected/${item}?affectedType=${this.selectedAffectedType}&province=${this.selectedProvince}&district=${this.selectedDistrict}`,
+                `/api/affected/${item}?affectedType=${affectedType}&province=${province}&district=${district}`,
                 {
                     headers: {
                         Authorization: `Bearer  ${this.authStore.getToken}`,
@@ -9876,11 +9916,7 @@ export default {
     },
 
     async created() {
-        // await this.fetchAuth();
         await this.fetchData();
-        // await this.fetchAuthAccess();
-        // await this.fetchLookup();
-        // await this.fetchPrice();
     },
 
     watch: {
@@ -9890,7 +9926,7 @@ export default {
                 : (this.isSelectAllAffectedType = false);
         },
 
-        selectedProvince(newVal, oldVal) {
+        selectedProvince(newVal) {
             newVal?.length > 0 && newVal.length == this.optProvince.length
                 ? (this.isSelectAllProvince = true)
                 : (this.isSelectAllProvince = false);
@@ -9913,8 +9949,6 @@ export default {
                 ? (this.isSelectAllDistrict = true)
                 : (this.isSelectAllDistrict = false);
         },
-
-        residenceValue() {},
 
         landCategory(newVal) {
             this.landDetailForm.land_category = newVal;
@@ -9960,6 +9994,41 @@ export default {
             this.riceProductForm.yield_ton_year = newVal;
         },
 
+        "affectedForm.affected_province"(newVal) {
+            this.affectedForm.residence_note === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                ? (this.affectedForm.residence_province = newVal)
+                : null;
+        },
+
+        "affectedForm.affected_district"(newVal) {
+            this.affectedForm.residence_note === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                ? (this.affectedForm.residence_district = newVal)
+                : null;
+        },
+
+        "affectedForm.affected_village"(newVal) {
+            this.affectedForm.residence_note === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                ? (this.affectedForm.residence_village = newVal)
+                : null;
+        },
+
+        "affectedForm.residence_note"(newVal) {
+            this.affectedForm.residence_province =
+                newVal === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                    ? this.affectedForm.affected_province
+                    : null;
+
+            this.affectedForm.residence_district =
+                newVal === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                    ? this.affectedForm.affected_district
+                    : null;
+
+            this.affectedForm.residence_village =
+                newVal === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
+                    ? this.affectedForm.affected_village
+                    : null;
+        },
+
         "riceProductForm.rice_field"(newVal) {
             const data =
                 this.priceRiceProduct.find(
@@ -9973,6 +10042,7 @@ export default {
             this.riceProductForm.rice_price_ton = data.rice_price_ton || "";
             this.riceProductForm.yield_ton_ha_year =
                 data.yield_ton_ha_year || "";
+
             this.riceProductForm.recovery_period_year =
                 data.recovery_period_year || "";
         },
@@ -10066,16 +10136,6 @@ export default {
                 .map((e) => e.district_la);
         },
 
-        residenceValue() {
-            if (this.affectedForm.residence_note == "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ") {
-                Object.assign(this.affectedForm, {
-                    residence_province: this.affectedForm.affected_province,
-                    residence_district: this.affectedForm.affected_district,
-                    residence_village: this.affectedForm.affected_village,
-                });
-            }
-        },
-
         optProvince() {
             return this.lkpProvince
                 .filter((e) => e.active == "1")
@@ -10129,18 +10189,35 @@ export default {
             );
         },
 
-        optLandLocation() {
-            return this.lkpCode
-                .filter((e) => e.category == "ເຂດທີ່ຕັ້ງຂອງດິນ")
-                .map((e) => e.code);
+        optLandDocs() {
+            const uniqueDocs = [
+                ...new Set(
+                    this.priceLand
+                        .filter(
+                            (e) =>
+                                e.province ==
+                                this.affectedForm.affected_province
+                        )
+                        .map((e) => e.docs_type)
+                ),
+            ];
+            return _.sortBy(uniqueDocs);
         },
 
-        optLandDocs() {
-            return this.lkpCode
-                .filter(
-                    (e) => e.category == "ສິດນຳໃຊ້ທີ່ດິນ" && e.active == "1"
-                )
-                .map((e) => e.code);
+        optLandLocation() {
+            const uniqueLocation = [
+                ...new Set(
+                    this.priceLand
+                        .filter(
+                            (e) =>
+                                e.province ==
+                                    this.affectedForm.affected_province &&
+                                e.docs_type == this.landForm.docs_type
+                        )
+                        .map((e) => e.location)
+                ),
+            ];
+            return _.sortBy(uniqueLocation);
         },
 
         optLandId() {
@@ -10162,7 +10239,29 @@ export default {
         },
 
         optComType() {
-            const uniqueItems = [
+            const uniqueCompact = [
+                ...new Set(
+                    this.priceLand
+                        .filter(
+                            (e) =>
+                                e.province ==
+                                    this.affectedForm.affected_province &&
+                                e.docs_type == this.landForm.docs_type &&
+                                e.location == this.landForm.location &&
+                                e.land_type == this.landDetailForm.land_type
+                        )
+                        .map((e) => e.com_type)
+                ),
+            ];
+            return _.sortBy(uniqueCompact);
+        },
+
+        optTowerNo() {
+            return ["AT-001", "AT-002", "AT-003", "AT-004", "AT-005"];
+        },
+
+        optLandType() {
+            const uniqueLandType = [
                 ...new Set(
                     this.priceLand
                         .filter(
@@ -10172,28 +10271,22 @@ export default {
                                 e.docs_type == this.landForm.docs_type &&
                                 e.location == this.landForm.location
                         )
-                        .map((e) => e.com_type)
-                ),
-            ];
-            return _.sortBy(uniqueItems);
-        },
-
-        optLandType() {
-            const uniqueItems = [
-                ...new Set(
-                    this.priceLand
-                        .filter(
-                            (e) =>
-                                e.province ==
-                                    this.affectedForm.affected_province &&
-                                e.docs_type == this.landForm.docs_type &&
-                                e.location == this.landForm.location &&
-                                e.com_type == this.landDetailForm.com_type
-                        )
                         .map((e) => e.land_type)
                 ),
             ];
-            return _.sortBy(uniqueItems);
+            return _.sortBy(uniqueLandType);
+        },
+
+        landCategory() {
+            return (
+                this.priceLand.find(
+                    (e) =>
+                        e.province == this.affectedForm.affected_province &&
+                        e.docs_type == this.landForm.docs_type &&
+                        e.location == this.landForm.location &&
+                        e.land_type == this.landDetailForm.land_type
+                )?.category || ""
+            );
         },
 
         payType() {
@@ -10201,20 +10294,12 @@ export default {
                 this.priceLand.find(
                     (e) =>
                         e.province == this.affectedForm.affected_province &&
-                        e.category == this.landDetailForm.land_category &&
-                        e.land_type == this.landDetailForm.land_type &&
                         e.docs_type == this.landForm.docs_type &&
                         e.location == this.landForm.location &&
+                        e.category == this.landDetailForm.land_category &&
+                        e.land_type == this.landDetailForm.land_type &&
                         e.com_type == this.landDetailForm.com_type
                 )?.pay_type || null
-            );
-        },
-
-        landCategory() {
-            return (
-                this.priceLand.find(
-                    (e) => e.land_type == this.landDetailForm.land_type
-                )?.category || ""
             );
         },
 
