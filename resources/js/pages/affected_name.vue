@@ -4141,28 +4141,30 @@
                                     <label class="form-label">
                                         {{ $t("area-land-title-deed") }}
                                     </label>
-                                    <cleave
-                                        :options="decimal"
+                                    <input
+                                        type="number"
                                         class="form-control"
                                         :placeholder="
                                             $t('enter') +
                                             $t('area-land-title-deed')
                                         "
-                                        v-model="landForm.docs_area"
+                                        v-model.number="landForm.docs_area"
                                     />
                                 </div>
                                 <div class="col-lg-2 col-6">
                                     <label class="form-label">
                                         {{ $t("total-affected-area") }}
                                     </label>
-                                    <cleave
-                                        :options="decimal"
+                                    <input
+                                        type="number"
                                         class="form-control"
                                         :placeholder="
                                             $t('enter') +
                                             $t('total-affected-area')
                                         "
-                                        v-model="landForm.total_affected_area"
+                                        v-model.number="
+                                            landForm.total_affected_area
+                                        "
                                     />
                                 </div>
                                 <div class="col-lg-3 col-6">
@@ -4175,7 +4177,7 @@
                                         :placeholder="
                                             $t('enter') + $t('land-owner')
                                         "
-                                        v-model="landForm.landowner"
+                                        v-model.trim="landForm.landowner"
                                     />
                                 </div>
                                 <div class="col-lg-3 col-6">
@@ -4188,7 +4190,7 @@
                                         :placeholder="
                                             $t('enter') + $t('collected-by')
                                         "
-                                        v-model="landForm.collected_by"
+                                        v-model.trim="landForm.collected_by"
                                     />
                                 </div>
                                 <div class="col-lg-6 col-6">
@@ -4201,7 +4203,8 @@
                                         :placeholder="
                                             $t('enter') + $t('remark')
                                         "
-                                        v-model="landForm.remark"
+                                        v-model.trim="landForm.remark"
+                                        maxlength="255"
                                     ></textarea>
                                 </div>
                             </div>
@@ -4215,7 +4218,6 @@
                             <div class="row g-3">
                                 <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        <!-- ລະຫັດປະເພດຕອນດິນ -->
                                         {{ $t("land-dt-code") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4232,6 +4234,19 @@
                                 </div>
                                 <div class="col-xl-3 col-6">
                                     <label class="form-label">
+                                        ປະເພດການນຳໃຊ້ໃບຕາດິນ
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        :placeholder="$t('pay-type')"
+                                        v-model.trim="landForm.docs_type"
+                                        disabled
+                                    />
+                                </div>
+                                <div class="col-xl-3 col-6">
+                                    <label class="form-label">
                                         {{ $t("land-type") }}
                                         <span class="text-danger">*</span>
                                     </label>
@@ -4243,7 +4258,7 @@
                                         v-model="landDetailForm.land_type"
                                     />
                                 </div>
-                                <div class="col-xl-3 col-6">
+                                <div class="col-xl-2 col-6">
                                     <label class="form-label">
                                         {{ $t("affected-type") }}
                                         <span class="text-danger">*</span>
@@ -4256,47 +4271,37 @@
                                         v-model="landDetailForm.com_type"
                                     />
                                 </div>
+                                <div class="col-xl-2 col-6">
+                                    <label class="form-label">
+                                        ປະເພດການຊົດເຊີຍ
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <multiselect
+                                        :searchable="false"
+                                        :searchStart="false"
+                                        :options="optPayType"
+                                        :placeholder="$t('select')"
+                                        v-model="landDetailForm.pay_type"
+                                        @select="onLandPayTypeChange"
+                                    />
+                                </div>
                                 <div class="col-lg-2 col-6">
                                     <label class="form-label">
                                         {{ $t("actual-affected-area") }}
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <cleave
-                                        :options="decimal"
+                                    <input
+                                        type="number"
                                         class="form-control"
                                         :placeholder="
                                             $t('enter') + $t('square')
                                         "
-                                        v-model="landDetailForm.affected_area"
-                                        @keyup.enter="addLandDetailToTemp"
-                                    />
-                                </div>
-                                <div class="col-xl-2 col-6">
-                                    <label class="form-label">
-                                        ເສົານ້ຳເບີ
-                                    </label>
-                                    <multiselect
-                                        :searchable="true"
-                                        :searchStart="false"
-                                        :options="optTowerNo"
-                                        :placeholder="$t('select')"
-                                        v-model="landDetailForm.tower_no"
-                                    />
-                                </div>
-                                <div class="col-xl-2 col-6">
-                                    <label class="form-label">
-                                        {{ $t("coordinate") }}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') + $t('coordinate')
+                                        v-model.number="
+                                            landDetailForm.affected_area
                                         "
-                                        v-model.trim="landDetailForm.coordinate"
                                     />
                                 </div>
-                                <div class="col-xl-2 col-6">
+                                <!-- <div class="col-xl-2 col-6">
                                     <label class="form-label">
                                         {{ $t("pay-type") }}
                                         <span class="text-danger">*</span>
@@ -4308,11 +4313,10 @@
                                         v-model.trim="landDetailForm.pay_type"
                                         disabled
                                     />
-                                </div>
+                                </div> -->
                                 <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        <!-- ລາຄາຕໍ່ຫົວໜ່ວຍ -->
-                                        {{ $t("unit-price") }}
+                                        {{ $t("unit-price") }} (ກີບ/ມ²)
                                         <span class="text-danger">*</span>
                                     </label>
                                     <cleave
@@ -4325,7 +4329,6 @@
                                 </div>
                                 <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        <!-- ລວມມູນຄ່າ  -->
                                         {{ $t("total-amount") }}
                                     </label>
                                     <cleave
@@ -4336,9 +4339,32 @@
                                         disabled
                                     />
                                 </div>
-                                <div class="col-xl-4 col-12">
+                                <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        <!-- ໝາຍເຫດ -->
+                                        ເສົານ້ຳເບີ
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="ປ້ອນ ນ້ຳເບີເສົາ"
+                                        v-model.trim="landDetailForm.tower_no"
+                                    />
+                                </div>
+                                <div class="col-xl-4 col-6">
+                                    <label class="form-label">
+                                        {{ $t("coordinate") }}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        :placeholder="
+                                            $t('enter') + $t('coordinate')
+                                        "
+                                        v-model.trim="landDetailForm.coordinate"
+                                    />
+                                </div>
+                                <div class="col-xl-12 col-12">
+                                    <label class="form-label">
                                         {{ $t("remark") }}
                                     </label>
                                     <div v-if="action == 'edit-land-detail'">
@@ -4374,15 +4400,13 @@
                                             "
                                             @click="addLandDetailToTemp"
                                         >
-                                            <!-- ເພີ່ມ -->
+                                            <i
+                                                class="ri-add-circle-fill me-1"
+                                            ></i>
                                             {{ $t("add") }}
                                         </button>
                                     </div>
                                 </div>
-
-                                <!-- {{ landDetailForm }} -->
-
-                                <!-- ຂໍ້ມູນລາຄາທີ່ດິນ -->
                                 <div class="col-12" v-if="landPriceData">
                                     <h2
                                         class="accordion-header"
@@ -4399,7 +4423,6 @@
                                             <i
                                                 class="ri-information-line fs-15 align-middle text-success me-2"
                                             ></i>
-                                            <!-- ຂໍ້ມູນຫົວໜ່ວຍລາຄາທີ່ດິນ -->
                                             {{ $t("land-price-unit-data") }}
                                         </button>
                                     </h2>
@@ -5005,7 +5028,6 @@
                         </div>
                         <div class="col-lg-4 col-6">
                             <label class="form-label">
-                                <!-- ລາຍການຕົ້ນໄມ້ -->
                                 {{ $t("tree-item") }}
                                 <span class="text-danger">*</span>
                             </label>
@@ -5020,7 +5042,6 @@
                         </div>
                         <div class="col-lg-2 col-6">
                             <label class="form-label">
-                                <!-- ປະເພດ -->
                                 {{ $t("type") }}
                                 <span class="text-danger">*</span>
                             </label>
@@ -5033,24 +5054,57 @@
                                 @select="onTreeTypeSelected"
                             />
                         </div>
-                        <div class="col-lg-2 col-6">
+                        <div
+                            class="col-lg-2 col-6"
+                            v-if="treePlantForm.item != 'ມັນຕົ້ນດິບ'"
+                        >
                             <label class="form-label">
-                                <!-- ຈຳນວນ -->
-                                {{ $t("qty") }}
+                                {{ $t("qty") }} ({{ treePlantForm.unit }})
                                 <span class="text-danger">*</span>
                             </label>
-                            <cleave
+                            <input
                                 id="tree-qty"
-                                :options="decimal"
+                                type="number"
                                 class="form-control"
                                 placeholder="ຈຳນວນ"
                                 v-model.number="treePlantForm.qty"
                                 @keyup.enter="addTreePlantToTemp"
                             />
                         </div>
-                        <div class="col-lg-2 col-6">
+                        <div
+                            class="col-lg-2 col-6"
+                            v-if="treePlantForm.item == 'ມັນຕົ້ນດິບ'"
+                        >
                             <label class="form-label">
-                                <!-- ຫົວໜ່ວຍ -->
+                                ເນື້ອທີ່ (ມ²)
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                placeholder="ເນື້ອທີ່"
+                                v-model.number="treePlantForm.area_m2"
+                                @input="calcActualProductKg"
+                            />
+                        </div>
+                        <div
+                            class="col-lg-2 col-6"
+                            v-if="treePlantForm.item == 'ມັນຕົ້ນດິບ'"
+                        >
+                            <label class="form-label">
+                                ຜົນຜະລິດຕົວຈິງ (ກິໂລ)
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="ຜົນຜະລິດຕົວຈິງ"
+                                v-model="treePlantForm.qty"
+                                disabled
+                            />
+                        </div>
+                        <!-- <div class="col-lg-2 col-6">
+                            <label class="form-label">
                                 {{ $t("unit") }}
                                 <span class="text-danger">*</span>
                             </label>
@@ -5061,11 +5115,12 @@
                                 v-model="treePlantForm.unit"
                                 disabled
                             />
-                        </div>
+                        </div> -->
                         <div class="col-lg-2 col-6">
                             <label class="form-label">
-                                <!-- ລາຄາຕໍ່ຫົວໜ່ວຍ -->
-                                {{ $t("unit-price") }}
+                                {{ $t("unit-price") }} (ກີບ/{{
+                                    treePlantForm.unit
+                                }})
                                 <span class="text-danger">*</span>
                             </label>
                             <div v-if="treePlantForm.type !== '>20 ຊມ'">
@@ -5078,8 +5133,8 @@
                                 />
                             </div>
                             <div v-if="treePlantForm.type == '>20 ຊມ'">
-                                <cleave
-                                    :options="decimal"
+                                <input
+                                    type="number"
                                     class="form-control"
                                     :placeholder="
                                         $t('enter') + $t('unit-price')
@@ -5090,7 +5145,6 @@
                         </div>
                         <div class="col-lg-2 col-6">
                             <label class="form-label">
-                                <!-- ລວມມູນຄ່າ  -->
                                 {{ $t("total-amount") }}
                             </label>
                             <cleave
@@ -5101,9 +5155,14 @@
                                 disabled
                             />
                         </div>
-                        <div class="col-lg-4 col-12">
+                        <div
+                            :class="
+                                treePlantForm.item == 'ມັນຕົ້ນດິບ'
+                                    ? 'col-lg-4 col-12'
+                                    : 'col-lg-6 col-12'
+                            "
+                        >
                             <label class="form-label">
-                                <!-- ໝາຍເຫດ -->
                                 {{ $t("remark") }}
                             </label>
                             <div v-if="action == 'update'">
@@ -5133,7 +5192,7 @@
                                     "
                                     @click="addTreePlantToTemp"
                                 >
-                                    <!-- ເພີ່ມ -->
+                                    <i class="ri-add-circle-fill me-1"></i>
                                     {{ $t("add") }}
                                 </button>
                             </div>
@@ -5233,6 +5292,7 @@
                                             <th class="fw-500">
                                                 {{ $t("age-type") }}
                                             </th>
+                                            <th class="fw-500">ເນື້ອທີ່</th>
                                             <th class="fw-500">
                                                 {{ $t("sub-table-head-qty") }}
                                             </th>
@@ -5265,6 +5325,9 @@
                                             <td>{{ item.category }}</td>
                                             <td>{{ item.item }}</td>
                                             <td>{{ item.type }}</td>
+                                            <td>
+                                                {{ store.numInt(item.area_m2) }}
+                                            </td>
                                             <td>
                                                 {{ store.numInt(item.qty) }}
                                             </td>
@@ -5405,20 +5468,6 @@
                             </div>
                             <div class="col-lg-2 col-6">
                                 <label class="form-label">
-                                    <!-- ເນື້ອທີ່ໃນໃບຕາດິນ (ເຮັກຕາ) -->
-                                    {{ $t("area-land-title-deed-ha") }}
-                                </label>
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    :placeholder="$t('enter') + $t('square')"
-                                    v-model.number="
-                                        riceProductForm.docs_area_ha
-                                    "
-                                />
-                            </div>
-                            <div class="col-lg-2 col-6">
-                                <label class="form-label">
                                     <!-- ເນື້ອທີ່ກະທົບຕົວຈິງ (ຕາແມັດ) -->
                                     {{ $t("actual-affected-area") }}
                                     <span class="text-danger">*</span>
@@ -5430,48 +5479,43 @@
                                     v-model.number="
                                         riceProductForm.actual_area_m2
                                     "
+                                    @input="calculateAreaHa"
                                     @keyup.enter="addRiceProductToTemp"
                                 />
-                                <!-- @input="calculateAreaHa" -->
                             </div>
                             <div class="col-lg-2 col-6">
                                 <label class="form-label">
-                                    ຜົນຜະລິດຕໍ່ປີ (ໂຕນ)
-                                    <!-- {{ $t("actual-affected-area") }} -->
+                                    {{ $t("actual-affected-area-ha") }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     type="number"
                                     class="form-control"
+                                    :placeholder="$t('enter') + $t('ha')"
+                                    v-model.number="
+                                        riceProductForm.actual_area_ha
+                                    "
+                                    @input="calculateAreaM2"
+                                    @keyup.enter="addRiceProductToTemp"
+                                    disabled
+                                />
+                            </div>
+                            <div class="col-lg-2 col-6">
+                                <label class="form-label">
+                                    ຜົນຜະລິດຕໍ່ປີ (ໂຕນ)
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    placeholder="ຜົນຜະລິດຕໍ່ປີ (ໂຕນ)"
                                     v-model.number="
                                         riceProductForm.yield_ton_year
                                     "
-                                    readonly
+                                    disabled
                                 />
                             </div>
-
-                            {{ riceProductForm }}
-
-                            <!-- <div class="col-lg-2 col-6">
-                                    <label class="form-label">
-                                        {{ $t("actual-affected-area-ha") }}
-                                        <span class="text-danger">*</span>
-                                    </label>
-                                    <input
-                                        type="number"
-                                        class="form-control"
-                                        :placeholder="
-                                            $t('enter') + $t('ha')
-                                        "
-                                        v-model.number="
-                                            riceProductForm.actual_area_ha
-                                        "
-                                        @input="calculateAreaM2"
-                                        @keyup.enter="addRiceProductToTemp"
-                                    />
-                                </div> -->
-
-                            <div class="col-lg-4 col-6">
+                            <div class="col-lg-3 col-6">
                                 <label class="form-label">
                                     <!-- ລວມມູນຄ່າ -->
                                     {{ $t("total-value") }}
@@ -5485,7 +5529,21 @@
                                     disabled
                                 />
                             </div>
-                            <div class="col-lg-8 col-12">
+                            <div class="col-lg-3 col-6">
+                                <label class="form-label">
+                                    <!-- ເນື້ອທີ່ໃນໃບຕາດິນ (ເຮັກຕາ) -->
+                                    {{ $t("area-land-title-deed-ha") }}
+                                </label>
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    :placeholder="$t('enter') + $t('square')"
+                                    v-model.number="
+                                        riceProductForm.docs_area_ha
+                                    "
+                                />
+                            </div>
+                            <div class="col-lg-6 col-12">
                                 <label class="form-label">
                                     <!-- ໝາຍເຫດ -->
                                     {{ $t("remark") }}
@@ -5521,7 +5579,7 @@
                                         "
                                         @click="addRiceProductToTemp"
                                     >
-                                        <!-- ເພີ່ມ -->
+                                        <i class="ri-add-circle-fill me-1"></i>
                                         {{ $t("add") }}
                                     </button>
                                 </div>
@@ -5561,8 +5619,8 @@
                                         "
                                     >
                                         <div class="mt-2">
-                                            <p class="mb-0">ສູດຄິດໄລ່:</p>
-                                            <div>
+                                            <!-- <p class="mb-0">ສູດຄິດໄລ່:</p> -->
+                                            <!-- <div>
                                                 <p class="mb-2">
                                                     ສະມັດຕະພາບເຂົ້າສະເລຍ
                                                     <span class="text-muted"
@@ -5581,9 +5639,9 @@
                                                         >(ປີ)</span
                                                     >
                                                 </p>
-                                            </div>
-                                            <p class="mb-0">ແທນຄ່າຕາມສູດ:</p>
-                                            <div>
+                                            </div> -->
+                                            <!-- <p class="mb-0">ແທນຄ່າຕາມສູດ:</p> -->
+                                            <!-- <div>
                                                 <p class="">
                                                     {{
                                                         ricePriceData.yield_ton_ha_year
@@ -5607,7 +5665,7 @@
                                                         )
                                                     }}
                                                 </p>
-                                            </div>
+                                            </div> -->
 
                                             <div
                                                 v-for="(
@@ -5675,6 +5733,9 @@
                                                     }}
                                                 </th>
                                                 <th class="fw-500">
+                                                    ຜົນຜະລິດຕໍ່ປີ (ໂຕນ)
+                                                </th>
+                                                <th class="fw-500">
                                                     {{ $t("rice-price-ton") }}
                                                 </th>
                                                 <th class="fw-500">
@@ -5724,6 +5785,9 @@
                                                 </td>
                                                 <td>
                                                     {{ item.yield_ton_ha_year }}
+                                                </td>
+                                                <td>
+                                                    {{ item.yield_ton_year }}
                                                 </td>
                                                 <td>
                                                     {{
@@ -5962,11 +6026,11 @@
                                         <!-- ຈຸດພິກັດ E -->
                                         {{ $t("east") }}
                                     </label>
-                                    <cleave
-                                        :options="integer"
+                                    <input
+                                        type="text"
                                         class="form-control"
                                         :placeholder="$t('enter') + $t('east')"
-                                        v-model="buildingForm.easting"
+                                        v-model.trim="buildingForm.easting"
                                     />
                                 </div>
                                 <div class="col-lg-3 col-6">
@@ -5974,11 +6038,11 @@
                                         <!-- ຈຸດພິກັດ N -->
                                         {{ $t("north") }}
                                     </label>
-                                    <cleave
-                                        :options="integer"
+                                    <input
+                                        type="text"
                                         class="form-control"
                                         :placeholder="$t('enter') + $t('north')"
-                                        v-model="buildingForm.northing"
+                                        v-model.trim="buildingForm.northing"
                                     />
                                 </div>
                                 <div class="col-lg-6 col-12">
@@ -6181,14 +6245,16 @@
                                         <!-- ຄວາມກ້ວາງ -->
                                         {{ $t("width") }}
                                     </label>
-                                    <cleave
+                                    <input
                                         id="buildWidth"
-                                        :options="decimal"
+                                        type="number"
                                         class="form-control"
                                         :placeholder="$t('width')"
                                         maxlength="5"
                                         title="Enter to insert"
-                                        v-model="buildingDetailForm.width_m"
+                                        v-model.number="
+                                            buildingDetailForm.width_m
+                                        "
                                         @keyup.enter="addBuildingDetailToTemp"
                                         disabled
                                     />
@@ -6198,13 +6264,15 @@
                                         <!-- ຄວາມຍາວ -->
                                         {{ $t("length") }}
                                     </label>
-                                    <cleave
+                                    <input
                                         id="buildLength"
-                                        :options="decimal"
+                                        type="number"
                                         class="form-control"
                                         :placeholder="$t('length')"
                                         maxlength="5"
-                                        v-model="buildingDetailForm.length_m"
+                                        v-model.number="
+                                            buildingDetailForm.length_m
+                                        "
                                         @keyup.enter="addBuildingDetailToTemp"
                                         disabled
                                     />
@@ -6214,13 +6282,15 @@
                                         <!-- ຄວາມສູງ -->
                                         {{ $t("height") }}
                                     </label>
-                                    <cleave
+                                    <input
                                         id="buildHeight"
-                                        :options="decimal"
+                                        type="number"
                                         class="form-control"
                                         :placeholder="$t('height')"
                                         maxlength="3"
-                                        v-model="buildingDetailForm.height_m"
+                                        v-model.number="
+                                            buildingDetailForm.height_m
+                                        "
                                         @keyup.enter="addBuildingDetailToTemp"
                                         disabled
                                     />
@@ -6230,11 +6300,13 @@
                                         <!-- ເນື້ອທີ່ -->
                                         {{ $t("square") }}
                                     </label>
-                                    <cleave
-                                        :options="decimal"
+                                    <input
+                                        type="number"
                                         class="form-control"
                                         :placeholder="$t('square')"
-                                        v-model="buildingDetailForm.area_m2"
+                                        v-model.number="
+                                            buildingDetailForm.area_m2
+                                        "
                                         disabled
                                     />
                                 </div>
@@ -6246,11 +6318,11 @@
                                                 <!-- ບໍລິມາດ -->
                                                 {{ $t("volume") }}
                                             </label>
-                                            <cleave
-                                                :options="decimal"
+                                            <input
+                                                type="number"
                                                 class="form-control"
                                                 :placeholder="$t('volume')"
-                                                v-model="
+                                                v-model.number="
                                                     buildingDetailForm.volume_m3
                                                 "
                                                 disabled
@@ -7355,7 +7427,7 @@ import { useStore } from "../stores/store.js";
 import { useAuthStore } from "../stores/auth.js";
 import { useGlobalParamStore } from "../stores/globalParam";
 import { format } from "numerable";
-import _ from "lodash";
+import _, { set } from "lodash";
 
 import Starter from "../components/starter.vue";
 
@@ -7580,11 +7652,13 @@ export default {
                 category: null,
                 item: null,
                 type: null,
+                area_m2: null,
                 qty: null,
                 unit: null,
                 unit_price: null,
                 amount: null,
                 remark: null,
+                product_kg_ha: null,
             },
 
             riceProductForm: {
@@ -7989,7 +8063,7 @@ export default {
                 origProvince !== this.affectedForm.affected_province &&
                 landDetail > 0
             ) {
-                return toastr.warning(
+                return toastr.error(
                     "ທ່ານບໍ່ສາມາດປ່ຽນຊື່ແຂວງທີ່ຖືກຜົນກະທົບໄດ້ເນືອງຈາກວ່າທ່ານໄດ້ມີຂໍ້ມູນການຄິດໄລ່ໃນລາຍການຕ່າງໆຕາມແຂວງນີ້ແລ້ວເພາະວ່າຫົວໜ່ວຍລາຄາຂອງແຕ່ລະແຂວງມີຄວາມແຕກຕ່າງກັນ."
                 );
             }
@@ -8157,6 +8231,7 @@ export default {
 
                     this.resetForm("landForm");
                     this.resetForm("landDetailForm");
+                    this.landDetailForm.tower_no = "AT-";
                     this.tempFile = [];
                     this.tempList = [];
                     this.$refs.fileInput.value = null;
@@ -8279,6 +8354,7 @@ export default {
                         });
 
                     this.resetForm("landDetailForm");
+                    this.landDetailForm.tower_no = "AT-";
                     this.tempList = [];
 
                     this.fillForm("landForm", params.data);
@@ -8368,21 +8444,26 @@ export default {
 
                 case "ຕົ້ນໄມ້ ແລະ ພືດຕ່າງໆ":
                     this.tempList = [];
-
-                    console.log(data.category);
-
                     this.treeCategory = data.category.startsWith(
                         "ຕົ້ນໄມ້ກະສິກຳ"
                     )
                         ? "ຕົ້ນໄມ້ກະສິກຳ"
                         : data.category;
 
-                    console.log("category: ", this.treeCategory);
-
                     document.getElementById("tree-modal-title").textContent =
                         "ແກ້ໄຂລາຍການ" + data.category;
 
                     this.fillForm("treePlantForm", data);
+
+                    const product_kg_ha =
+                        this.priceStarchPlant.find(
+                            (e) =>
+                                e.province ==
+                                    this.affectedForm.affected_province &&
+                                e.item == this.treePlantForm.item
+                        )?.product_kg_ha || null;
+                    this.treePlantForm.product_kg_ha = product_kg_ha;
+
                     $("#tree_plant_modal").modal("show");
                     break;
 
@@ -9033,13 +9114,6 @@ export default {
         },
 
         calculateAreaHa() {
-            // const f = this.riceProductForm;
-            // const requiredFields = ["actual_area_m2", "yield_ton_ha_year"];
-
-            // if (!requiredFields.every((field) => f[field])) {
-            //     return;
-            // }
-
             this.riceProductForm.actual_area_ha = this.riceProductForm
                 .actual_area_m2
                 ? this.riceProductForm.actual_area_m2 / 10000
@@ -9058,6 +9132,13 @@ export default {
                 .actual_area_ha
                 ? this.riceProductForm.actual_area_ha * 10000
                 : null;
+        },
+
+        calcActualProductKg() {
+            const calc =
+                (this.treePlantForm.product_kg_ha / 10000) *
+                this.treePlantForm.area_m2;
+            this.treePlantForm.qty = Math.round(calc * 10000) / 10000;
         },
 
         async addRiceProduct() {
@@ -9268,6 +9349,7 @@ export default {
             ) {
                 Object.assign(f, {
                     item: null,
+                    area_m2: null,
                     qty: null,
                     remark: null,
                 });
@@ -9421,6 +9503,8 @@ export default {
 
         onTreeCategorySelected() {
             this.treePlantForm.item = null;
+            this.treePlantForm.qty = null;
+
             this.treePlantForm.type =
                 this.treeCategory == "ພືດທາດແປ້ງ" ||
                 this.treeCategory == "ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ"
@@ -9429,6 +9513,8 @@ export default {
         },
 
         onTreeItemSelected() {
+            this.treePlantForm.qty = null;
+
             if (
                 this.treeCategory == "ພືດທາດແປ້ງ" ||
                 this.treeCategory == "ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ"
@@ -9648,6 +9734,15 @@ export default {
                     toastr.error(`${err}`);
                 }
             }
+        },
+
+        onLandPayTypeChange() {
+            setTimeout(() => {
+                if (!this.landDetailForm.unit_price)
+                    return toastr.warning(
+                        "ບໍ່ມີຂໍ້ມູນຫົວໜ່ວຍລາຄາສຳລັບລາຍການນີ້."
+                    );
+            }, 500);
         },
 
         notSupportedView() {
@@ -9954,9 +10049,9 @@ export default {
             this.landDetailForm.land_category = newVal;
         },
 
-        payType(newVal) {
-            this.landDetailForm.pay_type = newVal;
-        },
+        // payType(newVal) {
+        //     this.landDetailForm.pay_type = newVal;
+        // },
 
         landUnitPrice(newVal) {
             this.landDetailForm.unit_price = newVal;
@@ -9975,7 +10070,11 @@ export default {
         },
 
         treePlantUnitPrice(newVal) {
-            newVal ? (this.treePlantForm.unit_price = newVal) : "";
+            newVal ? (this.treePlantForm.unit_price = newVal) : null;
+        },
+
+        treePlantProduct(newVal) {
+            this.treePlantForm.product_kg_ha = newVal;
         },
 
         treePlantAmountCalc(newVal) {
@@ -9986,13 +10085,13 @@ export default {
             this.riceProductForm.amount = newVal;
         },
 
-        areaHectareCalc(newVal) {
-            this.riceProductForm.actual_area_ha = newVal;
-        },
+        // areaHectareCalc(newVal) {
+        //     this.riceProductForm.actual_area_ha = newVal;
+        // },
 
-        actualRiceYieldCalc(newVal) {
-            this.riceProductForm.yield_ton_year = newVal;
-        },
+        // actualRiceYieldCalc(newVal) {
+        //     this.riceProductForm.yield_ton_year = newVal;
+        // },
 
         "affectedForm.affected_province"(newVal) {
             this.affectedForm.residence_note === "ຢູ່ໃນບ້ານຖືກຜົນກະທົບ"
@@ -10211,8 +10310,7 @@ export default {
                         .filter(
                             (e) =>
                                 e.province ==
-                                    this.affectedForm.affected_province &&
-                                e.docs_type == this.landForm.docs_type
+                                this.affectedForm.affected_province
                         )
                         .map((e) => e.location)
                 ),
@@ -10245,19 +10343,12 @@ export default {
                         .filter(
                             (e) =>
                                 e.province ==
-                                    this.affectedForm.affected_province &&
-                                e.docs_type == this.landForm.docs_type &&
-                                e.location == this.landForm.location &&
-                                e.land_type == this.landDetailForm.land_type
+                                this.affectedForm.affected_province
                         )
                         .map((e) => e.com_type)
                 ),
             ];
             return _.sortBy(uniqueCompact);
-        },
-
-        optTowerNo() {
-            return ["AT-001", "AT-002", "AT-003", "AT-004", "AT-005"];
         },
 
         optLandType() {
@@ -10267,9 +10358,7 @@ export default {
                         .filter(
                             (e) =>
                                 e.province ==
-                                    this.affectedForm.affected_province &&
-                                e.docs_type == this.landForm.docs_type &&
-                                e.location == this.landForm.location
+                                this.affectedForm.affected_province
                         )
                         .map((e) => e.land_type)
                 ),
@@ -10282,51 +10371,59 @@ export default {
                 this.priceLand.find(
                     (e) =>
                         e.province == this.affectedForm.affected_province &&
-                        e.docs_type == this.landForm.docs_type &&
-                        e.location == this.landForm.location &&
                         e.land_type == this.landDetailForm.land_type
                 )?.category || ""
             );
         },
 
-        payType() {
-            return (
-                this.priceLand.find(
-                    (e) =>
-                        e.province == this.affectedForm.affected_province &&
-                        e.docs_type == this.landForm.docs_type &&
-                        e.location == this.landForm.location &&
-                        e.category == this.landDetailForm.land_category &&
-                        e.land_type == this.landDetailForm.land_type &&
-                        e.com_type == this.landDetailForm.com_type
-                )?.pay_type || null
-            );
+        // payType() {
+        //     return (
+        //         this.priceLand.find(
+        //             (e) =>
+        //                 e.province == this.affectedForm.affected_province &&
+        //                 e.com_type == this.landDetailForm.com_type
+        //         )?.pay_type || null
+        //     );
+        // },
+
+        optPayType() {
+            return this.lkpCode
+                .filter((e) => e.category == "ການຊົດເຊີຍ" && e.active == "1")
+                .map((e) => e.code);
         },
 
         landUnitPrice() {
-            return (
-                this.priceLand.find(
-                    (e) =>
-                        e.province == this.affectedForm.affected_province &&
-                        e.docs_type == this.landForm.docs_type &&
-                        e.location == this.landForm.location &&
-                        e.category == this.landDetailForm.land_category &&
-                        e.land_type == this.landDetailForm.land_type &&
-                        e.com_type == this.landDetailForm.com_type &&
-                        e.pay_type == this.landDetailForm.pay_type
-                )?.unit_price || ""
-            );
+            if (this.landDetailForm.pay_type === "ບໍ່ຊົດເຊີຍ") {
+                return 0;
+            } else {
+                return (
+                    this.priceLand.find(
+                        (e) =>
+                            e.province == this.affectedForm.affected_province &&
+                            e.docs_type == this.landForm.docs_type &&
+                            e.location == this.landForm.location &&
+                            e.category == this.landDetailForm.land_category &&
+                            e.land_type == this.landDetailForm.land_type &&
+                            e.com_type == this.landDetailForm.com_type &&
+                            e.pay_type == this.landDetailForm.pay_type
+                    )?.unit_price || ""
+                );
+            }
         },
 
         landAmountCalc() {
-            const rawCalc =
-                this.landDetailForm.affected_area &&
-                this.landDetailForm.unit_price
-                    ? this.landDetailForm.affected_area *
-                      this.landDetailForm.unit_price
-                    : "";
+            if (this.landDetailForm.pay_type === "ບໍ່ຊົດເຊີຍ") {
+                return 0;
+            } else {
+                const rawCalc =
+                    this.landDetailForm.affected_area &&
+                    this.landDetailForm.unit_price
+                        ? this.landDetailForm.affected_area *
+                          this.landDetailForm.unit_price
+                        : "";
 
-            return Math.round(rawCalc * 100) / 100;
+                return Math.round(rawCalc * 100) / 100;
+            }
         },
 
         landPriceData() {
@@ -10437,6 +10534,16 @@ export default {
             return uniqueUnit || null;
         },
 
+        treePlantProduct() {
+            return (
+                this.priceStarchPlant.find(
+                    (e) =>
+                        e.province == this.affectedForm.affected_province &&
+                        e.item == this.treePlantForm.item
+                )?.product_kg_ha || null
+            );
+        },
+
         treePlantUnitPrice() {
             const data =
                 {
@@ -10496,25 +10603,25 @@ export default {
                       this.riceProductForm.yield_ton_ha_year *
                       this.riceProductForm.recovery_period_year *
                       this.riceProductForm.rice_price_ton
-                    : "";
+                    : null;
             return Math.round(rawCalc * 100) / 100;
         },
 
-        areaHectareCalc() {
-            return this.riceProductForm.actual_area_m2
-                ? this.riceProductForm.actual_area_m2 / 10000
-                : null;
-        },
+        // areaHectareCalc() {
+        //     return this.riceProductForm.actual_area_m2
+        //         ? this.riceProductForm.actual_area_m2 / 10000
+        //         : null;
+        // },
 
-        actualRiceYieldCalc() {
-            const rawCalc =
-                this.riceProductForm.actual_area_m2 &&
-                this.riceProductForm.yield_ton_ha_year
-                    ? (this.riceProductForm.actual_area_m2 / 10000) *
-                      this.riceProductForm.yield_ton_ha_year
-                    : null;
-            return Math.round(rawCalc * 1000000) / 1000000;
-        },
+        // actualRiceYieldCalc() {
+        //     const rawCalc =
+        //         this.riceProductForm.actual_area_m2 &&
+        //         this.riceProductForm.yield_ton_ha_year
+        //             ? (this.riceProductForm.actual_area_m2 / 10000) *
+        //               this.riceProductForm.yield_ton_ha_year
+        //             : null;
+        //     return Math.round(rawCalc * 1000000) / 1000000;
+        // },
 
         ricePriceData() {
             const data = this.priceRiceProduct.find(
