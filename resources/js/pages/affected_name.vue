@@ -103,38 +103,38 @@
                                                     </a>
                                                 </li> -->
                                             <!-- <li class="dropdown-divider"></li> -->
+                                            <li
+                                                v-for="value in items"
+                                                :key="value"
+                                            >
+                                                <router-link
+                                                    class="dropdown-item"
+                                                    :to="value.to"
+                                                    :class="
+                                                        value.auth
+                                                            ? ''
+                                                            : 'disabled'
+                                                    "
+                                                >
+                                                    {{ $t(value.label) }}
+                                                </router-link>
+                                            </li>
                                             <!-- <li>
-                                                    <router-link
-                                                        class="dropdown-item"
-                                                        :to="items[0].to"
-                                                        :class="
-                                                            items[0].auth
-                                                                ? ''
-                                                                : 'disabled'
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ri-calendar-2-line align-bottom me-2 text-muted"
-                                                        ></i>
-                                                        {{ $t("roster") }}
-                                                    </router-link>
-                                                </li>
-                                                <li>
-                                                    <router-link
-                                                        class="dropdown-item"
-                                                        :to="items[1].to"
-                                                        :class="
-                                                            items[1].auth
-                                                                ? ''
-                                                                : 'disabled'
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="ri-fingerprint-2-fill align-bottom me-2 text-muted"
-                                                        ></i>
-                                                        {{ $t("fingerscan") }}
-                                                    </router-link>
-                                                </li> -->
+                                                <router-link
+                                                    class="dropdown-item"
+                                                    :to="items[1].to"
+                                                    :class="
+                                                        items[1].auth
+                                                            ? ''
+                                                            : 'disabled'
+                                                    "
+                                                >
+                                                    <i
+                                                        class="ri-fingerprint-2-fill align-bottom me-2 text-muted"
+                                                    ></i>
+                                                    {{ items[1].label }}
+                                                </router-link>
+                                            </li> -->
                                         </ul>
                                     </div>
                                 </div>
@@ -198,23 +198,24 @@
 
                         <div class="card-body text-center">
                             <div class="position-relative d-inline-block">
-                                <div v-if="affectedForm.photo_path">
-                                    <img
-                                        :src="
-                                            'assets/images/affected_people/' +
-                                            affectedForm.photo_path
-                                        "
-                                        alt=""
-                                        class="avatar-lg rounded-circle img-thumbnail material-shadow"
-                                    />
-                                </div>
-                                <div v-else>
-                                    <img
-                                        :src="displayPhoto"
-                                        alt=""
-                                        class="avatar-lg rounded-circle img-thumbnail material-shadow"
-                                    />
-                                </div>
+                                <img
+                                    :src="displayPhoto"
+                                    alt=""
+                                    class="avatar-lg rounded-circle img-thumbnail material-shadow"
+                                    :class="
+                                        affectedForm.photo
+                                            ? 'cursor-pointer'
+                                            : ''
+                                    "
+                                    :title="
+                                        affectedForm.photo ? 'ເບີ່ງຮູບພາບ' : ''
+                                    "
+                                    @click="
+                                        affectedForm.photo
+                                            ? (visibleImg = true)
+                                            : ''
+                                    "
+                                />
                             </div>
                             <h5 class="mt-3 mb-1 fw-semibold">
                                 {{ affectedForm.affected_fullname_1st }}
@@ -2267,28 +2268,16 @@
                                                                 $t("rice-field")
                                                             }}
                                                         </th>
-                                                        <th
+                                                        <!-- <th
                                                             scope="col"
                                                             class="text-center align-middle text-wrap"
                                                         >
-                                                            <!-- ຜົນຜະລິດ (ໂຕນ/ເຮັກຕາ/ປີ) -->
                                                             {{
                                                                 $t(
                                                                     "yield-ton-ha-year"
                                                                 )
                                                             }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາເຂົ້າ (ກີບ/ໂຕນ) -->
-                                                            {{
-                                                                $t(
-                                                                    "rice-price-ton"
-                                                                )
-                                                            }}
-                                                        </th>
+                                                        </th> -->
                                                         <th
                                                             scope="col"
                                                             class="text-center align-middle text-wrap"
@@ -2304,10 +2293,10 @@
                                                             scope="col"
                                                             class="text-center align-middle text-wrap"
                                                         >
-                                                            <!-- ເນື້ອທີ່ (ເຮັກຕາ) -->
+                                                            <!-- ເນື້ອທີ່ (ມ2) -->
                                                             {{
                                                                 $t(
-                                                                    "actual-area-ha"
+                                                                    "actual-area-m2"
                                                                 )
                                                             }}
                                                         </th>
@@ -2315,10 +2304,17 @@
                                                             scope="col"
                                                             class="text-center align-middle text-wrap"
                                                         >
-                                                            <!-- ເນື້ອທີ່ (ມ2) -->
+                                                            <!-- ເນື້ອທີ່ (ເຮັກຕາ) -->
+                                                            ຜົນຜະລິດຕົວຈິງ (ໂຕນ)
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle text-wrap"
+                                                        >
+                                                            <!-- ລາຄາເຂົ້າ (ກີບ/ໂຕນ) -->
                                                             {{
                                                                 $t(
-                                                                    "actual-area-m2"
+                                                                    "rice-price-ton"
                                                                 )
                                                             }}
                                                         </th>
@@ -2346,18 +2342,11 @@
                                                                 item.rice_field
                                                             }}
                                                         </td>
-                                                        <td class="text-center">
+                                                        <!-- <td class="text-center">
                                                             {{
                                                                 item.yield_ton_ha_year
                                                             }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.rice_price_ton
-                                                                )
-                                                            }}
-                                                        </td>
+                                                        </td> -->
                                                         <td class="text-center">
                                                             {{
                                                                 item.recovery_period_year
@@ -2365,15 +2354,22 @@
                                                         </td>
                                                         <td class="text-end">
                                                             {{
-                                                                store.numDec(
-                                                                    item.actual_area_ha
+                                                                store.numInt(
+                                                                    item.actual_area_m2
                                                                 )
                                                             }}
                                                         </td>
                                                         <td class="text-end">
                                                             {{
+                                                                parseFloat(
+                                                                    item.yield_ton_year
+                                                                ).toFixed(4)
+                                                            }}
+                                                        </td>
+                                                        <td class="text-end">
+                                                            {{
                                                                 store.numInt(
-                                                                    item.actual_area_m2
+                                                                    item.rice_price_ton
                                                                 )
                                                             }}
                                                         </td>
@@ -2395,7 +2391,7 @@
                                                 >
                                                     <tr>
                                                         <td
-                                                            colspan="7"
+                                                            colspan="6"
                                                             class="fw-bold"
                                                         >
                                                             <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
@@ -2422,7 +2418,7 @@
                                                 >
                                                     <tr>
                                                         <td
-                                                            colspan="9"
+                                                            colspan="8"
                                                             class="fw-medium text-center text-danger"
                                                         >
                                                             <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
@@ -3054,7 +3050,7 @@
                                 href="#affected-modal-cont2"
                                 role="tab"
                                 aria-selected="true"
-                                >ທີ່ຢູ່ປະຈຸບັນ ແລະ ບັນຊີທະນາຄານ</a
+                                >{{ $t("current-bank-tab") }}</a
                             >
                         </li>
                         <li class="nav-item" role="presentation">
@@ -3657,8 +3653,8 @@
                                     />
                                 </div>
                                 <div class="col-lg-4 col-12">
-                                    <label class="form-label">
-                                        ຊື່ທະນາຄານ
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("bank_name") }}
                                     </label>
                                     <multiselect
                                         :searchable="true"
@@ -3669,22 +3665,28 @@
                                     />
                                 </div>
                                 <div class="col-lg-4 col-6">
-                                    <label class="form-label">
-                                        ຊື່ເຈົ້າຂອງບັນຊີ
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("account_name") }}
                                     </label>
                                     <input
                                         type="text"
                                         class="form-control"
-                                        placeholder="ປ້ອນ ຂໍ້ມູນຊື່ເຈົ້າຂອງບັນຊີ"
+                                        :placeholder="
+                                            $t('enter') + $t('account_name')
+                                        "
                                         v-model="affectedForm.account_name"
                                     />
                                 </div>
                                 <div class="col-lg-4 col-6">
-                                    <label class="form-label"> ເລກບັນຊີ </label>
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("account_no") }}
+                                    </label>
                                     <input
                                         type="text"
                                         class="form-control"
-                                        placeholder="ປ້ອນ ຂໍ້ມູນເລກບັນຊີ"
+                                        :placeholder="
+                                            $t('enter') + $t('account_no')
+                                        "
                                         v-model="affectedForm.account_no"
                                     />
                                 </div>
@@ -3702,7 +3704,7 @@
                                 <div class="flex-shrink-0">
                                     <button
                                         type="button"
-                                        class="btn btn-soft-info btn-sm"
+                                        class="btn btn-soft-info btn-sm me-2"
                                         @click="newFile()"
                                     >
                                         <i
@@ -3717,8 +3719,20 @@
                                         multiple
                                         @change="addNewFile()"
                                     />
+                                    <button
+                                        type="button"
+                                        class="btn btn-soft-success btn-sm"
+                                        @click="multipleImg = true"
+                                        v-if="multiplePhoto?.length > 0"
+                                    >
+                                        <i
+                                            class="ri-image-line me-1 align-bottom"
+                                        ></i>
+                                        {{ $t("view-photo") }}
+                                    </button>
                                 </div>
                             </div>
+
                             <div
                                 v-if="tempFile.length > 0"
                                 class="table-responsive border"
@@ -4233,8 +4247,8 @@
                                     />
                                 </div>
                                 <div class="col-xl-3 col-6">
-                                    <label class="form-label">
-                                        ປະເພດການນຳໃຊ້ໃບຕາດິນ
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("docs_type") }}
                                         <span class="text-danger">*</span>
                                     </label>
                                     <input
@@ -4272,8 +4286,8 @@
                                     />
                                 </div>
                                 <div class="col-xl-2 col-6">
-                                    <label class="form-label">
-                                        ປະເພດການຊົດເຊີຍ
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("pay_type") }}
                                         <span class="text-danger">*</span>
                                     </label>
                                     <multiselect
@@ -4316,7 +4330,7 @@
                                 </div> -->
                                 <div class="col-xl-2 col-6">
                                     <label class="form-label">
-                                        {{ $t("unit-price") }} (ກີບ/ມ²)
+                                        {{ $t("unit-price") }}
                                         <span class="text-danger">*</span>
                                     </label>
                                     <cleave
@@ -4340,8 +4354,8 @@
                                     />
                                 </div>
                                 <div class="col-xl-2 col-6">
-                                    <label class="form-label">
-                                        ເສົານ້ຳເບີ
+                                    <label class="form-label text-capitalize">
+                                        {{ $t("tower_no") }}
                                     </label>
                                     <input
                                         type="text"
@@ -5501,8 +5515,8 @@
                                 />
                             </div>
                             <div class="col-lg-2 col-6">
-                                <label class="form-label">
-                                    ຜົນຜະລິດຕໍ່ປີ (ໂຕນ)
+                                <label class="form-label text-capitalize">
+                                    {{ $t("yield_ton_year") }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input
@@ -7417,6 +7431,21 @@
             </div>
         </div>
     </div>
+
+    <!-- Lightbox -->
+    <vue-easy-lightbox
+        :visible="visibleImg"
+        :imgs="displayPhoto"
+        :index="0"
+        @hide="visibleImg = false"
+    ></vue-easy-lightbox>
+
+    <vue-easy-lightbox
+        :visible="multipleImg"
+        :imgs="multiplePhoto"
+        :index="0"
+        @hide="multipleImg = false"
+    ></vue-easy-lightbox>
 </template>
 
 <script>
@@ -7427,7 +7456,7 @@ import { useStore } from "../stores/store.js";
 import { useAuthStore } from "../stores/auth.js";
 import { useGlobalParamStore } from "../stores/globalParam";
 import { format } from "numerable";
-import _, { set } from "lodash";
+import _ from "lodash";
 
 import Starter from "../components/starter.vue";
 
@@ -7448,29 +7477,29 @@ export default {
     data() {
         return {
             items: [
-                {
-                    // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
-                    label: this.$t("menu-affected-data"),
-                    to: "/affected-name",
-                    auth: "0",
-                },
+                // {
+                //     // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
+                //     label: this.$t("menu-affected-data"),
+                //     to: "/affected-name",
+                //     auth: false,
+                // },
                 {
                     // label: "ຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ",
-                    label: this.$t("menu-cemetery"),
+                    label: "menu-cemetery",
                     to: "/cemetery-sacred",
-                    auth: "1",
+                    auth: false,
                 },
                 {
                     // label: "ຂໍ້ມູນເຂດສະຫງວນ 3 ປະເພດປ່າ",
-                    label: this.$t("menu-forest-reserves"),
+                    label: "menu-forest-reserves",
                     to: "/forest-reserves",
-                    auth: "1",
+                    auth: false,
                 },
                 {
                     // label: "ຈັດການຂໍ້ມູນລະບົບ",
-                    label: this.$t("menu-setting"),
+                    label: "menu-setting",
                     to: "/setting",
-                    auth: "1",
+                    auth: false,
                 },
             ],
 
@@ -7506,85 +7535,6 @@ export default {
                 numeralDecimalScale: 0,
                 numeralDecimalMark: ".",
                 delimiter: ",",
-            },
-
-            columnMapping: {
-                project: this.$t("project"),
-                affected_id: this.$t("affected-id"),
-                data_id: this.$t("data-id"),
-                affected_fullname_1st: this.$t("affected-person-1"),
-                affected_fullname_2nd: this.$t("affected-person-2"),
-                interviewee_1st: this.$t("interviewees-1"),
-                relationship_1st: this.$t("relationship-1"),
-                interviewee_2nd: this.$t("interviewees-2"),
-                relationship_2nd: this.$t("relationship-2"),
-                residence_census_no: this.$t("census-no"),
-                residence_house_no: this.$t("house-no"),
-                residence_house_unit: this.$t("unit"),
-                affected_province: this.$t("affected-province"),
-                affected_district: this.$t("affected-district"),
-                affected_village: this.$t("affected-village"),
-                residence_province: this.$t("current-province"),
-                residence_district: this.$t("current-district"),
-                residence_village: this.$t("current-village"),
-                residence_note: this.$t("current-address"),
-                phone_no: this.$t("phone-number"),
-                remark: this.$t("remark"),
-                interviewer: this.$t("interviewer"),
-                interview_date: this.$t("interview-date"),
-                photo_path: this.$t("photo-path"),
-                land_id: this.$t("land-id"),
-                land_code: this.$t("land-code"),
-                land_dt_id: this.$t("land-dt-id"),
-                land_dt_code: this.$t("land-dt-code"),
-                land_category: this.$t("land-category"),
-                land_type: this.$t("land-type"),
-                landowner: this.$t("land-owner"),
-                com_type: this.$t("affected-type"),
-                pay_type: this.$t("pay-type"),
-                total_affected_area: this.$t("total-affected-area"),
-                affected_area: this.$t("actual-affected-area"),
-                collected_by: this.$t("collected-by"),
-                coordinate: this.$t("coordinate"),
-                type: this.$t("type"),
-
-                category: this.$t("tree-type"),
-                plant_category: this.$t("plant-type"),
-                tree_item: this.$t("tree-item"),
-                plant_item: this.$t("plant-item"),
-                location: this.$t("land-location"),
-                docs_type: this.$t("land-title-type"),
-                docs_area: this.$t("area-land-title-deed"),
-                docs_area_ha: this.$t("area-land-title-deed-ha"),
-                actual_area: this.$t("actual-area"),
-
-                unit_price: this.$t("unit-price"),
-                amount: this.$t("amount"),
-                building_type: this.$t("build-type"),
-                building_code: this.$t("build-code"),
-                easting: this.$t("east"),
-                northing: this.$t("north"),
-                width_m: this.$t("width"),
-                length_m: this.$t("length"),
-                height_m: this.$t("height"),
-
-                item: this.$t("sub-table-head-item"),
-                qty: this.$t("qty"),
-                unit: this.$t("unit"),
-                rate: this.$t("rate"),
-                area_m2: this.$t("square"),
-                volume_m3: this.$t("volume"),
-
-                rice_field: this.$t("rice-field"),
-                actual_area_ha: this.$t("actual-area-ha"),
-                actual_area_m2: this.$t("actual-area-m2"),
-                yield_ton_ha_year: this.$t("yield-ton-ha-year"),
-                recovery_period_year: this.$t("recovery-period-year"),
-                rice_price_ton: this.$t("rice-price-ton"),
-                created_at: this.$t("created-at"),
-                created_by: this.$t("created-by"),
-                updated_at: this.$t("updated-at"),
-                updated_by: this.$t("updated-by"),
             },
 
             affectedForm: {
@@ -7735,8 +7685,12 @@ export default {
 
             displayPhoto:
                 window.location.origin + "/assets/images/users/avatar-1.jpg",
-            isLoading: false,
+            visibleImg: false,
 
+            multipleImg: false,
+            multiplePhoto: [],
+
+            isLoading: false,
             affectedTypeData: ["ຢູ່ໃນບ້ານຖືກຜົນກະທົບ", "ຢູ່ນອກບ້ານຖືກຜົນກະທົບ"],
 
             interviewerText: "",
@@ -7795,9 +7749,9 @@ export default {
 
         async fetchAuthAccess() {
             const acc = await this.$api.fetchAuthAccess();
-            this.items[0].auth = !!parseInt(acc.M01S01);
-            this.items[1].auth = !!parseInt(acc.M01S07);
-            this.items[2].auth = !!parseInt(acc.M01S08);
+            this.items[0].auth = !!parseInt(acc.M01S06); //ຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ
+            this.items[1].auth = !!parseInt(acc.M01S09); //ຂໍ້ມູນເຂດສະຫງວນ 3 ປະເພດປ່າ
+            this.items[2].auth = !!parseInt(acc.M01S07); //ຈັດການຂໍ້ມູນລະບົບ
         },
 
         async fetchLookup() {
@@ -7879,7 +7833,6 @@ export default {
                 this.fetchDataFunction("building-detail-data"),
             ];
             await Promise.all(promises);
-
             this.isLoading = false;
 
             await this.fetchLookup();
@@ -8043,6 +7996,23 @@ export default {
                     },
                 ],
             });
+
+            //set multiple photo
+            this.multiplePhoto = this.tempFile
+                .filter((e) =>
+                    ["jpeg", "jpg", "png", "gif", "svg"].includes(e.file_type)
+                )
+                .map((e) => ({
+                    title:
+                        "ລະຫັດຜູຸ້ືກຜົນກະທົບ: " +
+                        this.affectedForm.data_id +
+                        " - " +
+                        e.file_name,
+                    src:
+                        window.location.origin +
+                        "/assets/images/affected_file/" +
+                        e.file_path,
+                }));
 
             $("#affected_modal").modal("show");
         },
@@ -10008,6 +9978,14 @@ export default {
             );
             this[this.$api.formatItem(item)] = response.data;
         },
+
+        viewImage(params) {
+            this.visibleImg = true;
+            this.displayPhoto =
+                window.location.origin +
+                "/assets/images/affected_people/" +
+                params.data.photo;
+        },
     },
 
     async created() {
@@ -10289,18 +10267,11 @@ export default {
         },
 
         optLandDocs() {
-            const uniqueDocs = [
-                ...new Set(
-                    this.priceLand
-                        .filter(
-                            (e) =>
-                                e.province ==
-                                this.affectedForm.affected_province
-                        )
-                        .map((e) => e.docs_type)
-                ),
-            ];
-            return _.sortBy(uniqueDocs);
+            return this.lkpCode
+                .filter(
+                    (e) => e.category == "ສິດນຳໃຊ້ທີ່ດິນ" && e.active == "1"
+                )
+                .map((e) => e.code);
         },
 
         optLandLocation() {
@@ -11084,7 +11055,12 @@ export default {
                             const img = document.createElement("img");
                             img.src = `assets/images/affected_people/${params.data.photo}`;
                             img.alt = "";
-                            img.className = "avatar-xs rounded-circle";
+                            img.className =
+                                "avatar-xs rounded-circle cursor-pointer";
+                            img.title = "ເບິ່ງຮູບພາບ";
+                            img.addEventListener("click", () =>
+                                this.viewImage(params)
+                            );
                             photoContainer.appendChild(img);
                         } else {
                             const avatarTitle = document.createElement("div");
@@ -11219,12 +11195,14 @@ export default {
                     },
                 },
                 ...keys.map((key) => {
-                    const headerName =
-                        this.columnMapping?.[key] || this.formatHeaderName(key);
+                    const headerName = this.formatHeaderName(this.$t(key));
 
                     return {
                         headerName,
-                        field: key,
+                        field: key.replace(
+                            /_(en|la)$/,
+                            `_${this.$i18n.locale}`
+                        ),
                         sortable: true,
                         filter: true,
                         minWidth:
@@ -11342,12 +11320,14 @@ export default {
                     },
                 },
                 ...keys.map((key) => {
-                    const headerName =
-                        this.columnMapping?.[key] || this.formatHeaderName(key);
+                    const headerName = this.formatHeaderName(this.$t(key));
 
                     return {
                         headerName,
-                        field: key,
+                        field: key.replace(
+                            /_(en|la)$/,
+                            `_${this.$i18n.locale}`
+                        ),
                         sortable: true,
                         filter: true,
                         minWidth:

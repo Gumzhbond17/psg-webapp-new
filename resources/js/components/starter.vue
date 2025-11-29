@@ -28,7 +28,7 @@
                                             item.auth == '1' ? '' : 'disabled'
                                         "
                                     >
-                                        {{ item.label }}
+                                        {{ $t(item.label) }}
                                     </router-link>
                                 </li>
                             </ul>

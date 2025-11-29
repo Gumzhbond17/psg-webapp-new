@@ -15,6 +15,7 @@ import loading from "./components/loading.vue";
 
 import pagination from "./components/pagination.vue";
 import multiselect from "@vueform/multiselect";
+import VueEasyLightbox from "vue-easy-lightbox";
 import { AgGridVue } from 'ag-grid-vue3';
 import { createApiService } from './stores/apiService';
 
@@ -40,6 +41,7 @@ app.use(router);
 app.use(pinia);
 app.use(i18n);
 app.use(VueSweetalert2);
+app.use(VueEasyLightbox);
 app.use(Cleave);
 app.component("loading", loading);
 app.component("sidebar", sidebar);

@@ -632,4 +632,8 @@ export default {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px; */
 }
+
+.vel-modal {
+    background: rgb(0 0 0 / 90%) !important;
+}
 </style>

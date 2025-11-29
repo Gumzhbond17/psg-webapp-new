@@ -500,25 +500,25 @@ export default {
             items: [
                 {
                     // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
-                    label: this.$t('menu-affected-data'),
+                    label: 'menu-affected-data',
                     to: "/affected-name",
                     auth: "1",
                 },
                 {
                     // label: "ຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ",
-                    label: this.$t('menu-cemetery'),
+                    label: 'menu-cemetery',
                     to: "/cemetery-sacred",
                     auth: "1",
                 },
                 {
                     // label: "ຂໍ້ມູນເຂດສະຫງວນ 3 ປະເພດປ່າ",
-                    label: this.$t('menu-forest-reserves'),
+                    label: 'menu-forest-reserves',
                     to: "/forest-reserves",
                     auth: "0",
                 },
                 {
                     // label: "ຈັດການຂໍ້ມູນລະບົບ",
-                    label: this.$t('menu-setting'),
+                    label: 'menu-setting',
                     to: "/setting",
                     auth: "1",
                 },
