@@ -6,7 +6,7 @@
             </h5>
         </div>
         <div v-if="auth.acc == '1'">
-            <div v-if="isLoading">
+            <div class="d-flex justify-content-center align-items-center vh-100" v-if="isLoading">
                 <loading />
             </div>
             <div v-else>

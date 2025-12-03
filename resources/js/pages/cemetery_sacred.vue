@@ -2,64 +2,101 @@
     <div>
         <div v-if="auth.acc == '0'">
             <h5 class="text-danger">
-                {{ $t('not-allowed') }}
+                {{ $t("not-allowed") }}
             </h5>
         </div>
         <div v-if="auth.acc == '1'">
             <starter
-            :title="$t('cemeteries-sacred-list')"
-            :menu="$t('xtppl-affected-project')"
-            :submenu="$t('cemetery-sacred-info')"
-            :items="items"></starter>
-            <div v-if="isLoading">
+                :title="$t('cemeteries-sacred-list')"
+                :menu="$t('xtppl-affected-project')"
+                :submenu="$t('cemetery-sacred-info')"
+                :items="items"
+            ></starter>
+            <div
+                class="d-flex justify-content-center align-items-center vh-100"
+                v-if="isLoading"
+            >
                 <loading />
             </div>
             <div v-else>
                 <!-- <div v-if="view == 'name'"> -->
-                    <div class="card">
-                        <div class="card-header border-0">
-                            <div class="row g-4 align-items-center">
-                                <div class="col-sm-auto d-inline-block">
-                                    <form class="app-search d-md-block py-0 ps-0">
-                                        <div class="position-relative">
-                                            <input type="text" class="form-control" :placeholder="$t('search')"
-                                                v-model="search" />
-                                            <span class="ri-search-line search-icon search-widget-icon fs-14"></span>
-                                            <span v-if="search"
-                                                class="mdi mdi-close-circle search-widget-icon search-widget-icon-close cursor-pointer"
-                                                @click="search = ''"></span>
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="col-sm-auto ms-auto">
-                                    <div class="hstack gap-2">
-                                        <button v-if="auth.new == '1'" type="button" class="btn btn-info add-btn"
-                                            id="create-btn" @click="newCemetery">
-                                            <i class="ri-add-line align-bottom me-2"></i>
-                                            <!-- ເພີ່ມຂໍ້ມູນໃໝ່ -->
-                                            {{ $t("add-new") }}
-                                        </button>
+                <div class="card">
+                    <div class="card-header border-0">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-sm-auto d-inline-block">
+                                <form class="app-search d-md-block py-0 ps-0">
+                                    <div class="position-relative">
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            :placeholder="$t('search')"
+                                            v-model="search"
+                                        />
+                                        <span
+                                            class="ri-search-line search-icon search-widget-icon fs-14"
+                                        ></span>
+                                        <span
+                                            v-if="search"
+                                            class="mdi mdi-close-circle search-widget-icon search-widget-icon-close cursor-pointer"
+                                            @click="search = ''"
+                                        ></span>
                                     </div>
+                                </form>
+                            </div>
+                            <div class="col-sm-auto ms-auto">
+                                <div class="hstack gap-2">
+                                    <button
+                                        v-if="auth.new == '1'"
+                                        type="button"
+                                        class="btn btn-info add-btn"
+                                        id="create-btn"
+                                        @click="newCemetery"
+                                    >
+                                        <i
+                                            class="ri-add-line align-bottom me-2"
+                                        ></i>
+                                        <!-- ເພີ່ມຂໍ້ມູນໃໝ່ -->
+                                        {{ $t("add-new") }}
+                                    </button>
                                 </div>
                             </div>
                         </div>
-                        <div class="ag-custom-grid pb-2">
-                            <ag-grid-vue class="ag-theme-quartz" style="height: calc(100vh - 14.8rem)"
-                                animateRows="false" rowSelection="single" :columnDefs="defaultColDefs"
-                                :rowData="cemeteryList" :defaultColDef="defaultColDef" :suppressMenuHide="false"
-                                :suppressCellFocus="true" @cellDoubleClicked="viewAttachment"></ag-grid-vue>
-                        </div>
                     </div>
+                    <div class="ag-custom-grid pb-2">
+                        <ag-grid-vue
+                            class="ag-theme-quartz"
+                            style="height: calc(100vh - 14.8rem)"
+                            animateRows="false"
+                            rowSelection="single"
+                            :columnDefs="defaultColDefs"
+                            :rowData="cemeteryList"
+                            :defaultColDef="defaultColDef"
+                            :suppressMenuHide="false"
+                            :suppressCellFocus="true"
+                            @cellDoubleClicked="viewAttachment"
+                        ></ag-grid-vue>
+                    </div>
+                </div>
                 <!-- </div> -->
             </div>
         </div>
 
         <!-- Cemetery Modal -->
-        <div class="modal fade" id="cemetery_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            aria-modal="true" role="dialog">
+        <div
+            class="modal fade"
+            id="cemetery_modal"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+        >
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
-                    <div class="modal-header p-3" style="padding-left: 20px !important">
+                    <div
+                        class="modal-header p-3"
+                        style="padding-left: 20px !important"
+                    >
                         <h5 v-if="action == 'add'" class="modal-title">
                             <!-- ເພີ່ມຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ -->
                             {{ $t("add-cemetery-sacred-info") }}
@@ -68,30 +105,55 @@
                             <!-- ແກ້ໄຂຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ -->
                             {{ $t("edit-cemetery-sacred-info") }}
                         </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
                     </div>
                     <div class="modal-content border-0">
-                        <ul class="nav nav-tabs nav-tabs-custom nav-success p-2 pb-0 bg-light" role="tablist">
+                        <ul
+                            class="nav nav-tabs nav-tabs-custom nav-success p-2 pb-0 bg-light"
+                            role="tablist"
+                        >
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link active" id="cemetery-modal-tab1" data-bs-toggle="tab"
-                                    href="#cemetery-modal-content1" role="tab" aria-selected="true">
+                                <a
+                                    class="nav-link active"
+                                    id="cemetery-modal-tab1"
+                                    data-bs-toggle="tab"
+                                    href="#cemetery-modal-content1"
+                                    role="tab"
+                                    aria-selected="true"
+                                >
                                     <!-- ລາຍລະອຽດ -->
-                                    {{ $t('detail') }}
+                                    {{ $t("detail") }}
                                 </a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="cemetery-modal-tab2" data-bs-toggle="tab"
-                                    href="#cemetery-modal-content2" role="tab" aria-selected="false" tabindex="-1"
-                                    :class="cemeteryFormValid">
+                                <a
+                                    class="nav-link"
+                                    id="cemetery-modal-tab2"
+                                    data-bs-toggle="tab"
+                                    href="#cemetery-modal-content2"
+                                    role="tab"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                    :class="cemeteryFormValid"
+                                >
                                     <!-- ຟາຍແນບ ຫຼື ຮູບພາບ -->
-                                    {{ $t('attach-file-modal') }}
+                                    {{ $t("attach-file-modal") }}
                                 </a>
                             </li>
                         </ul>
                     </div>
                     <div class="modal-body">
                         <div class="tab-content">
-                            <div class="tab-pane active show" id="cemetery-modal-content1" role="tabpanel">
+                            <div
+                                class="tab-pane active show"
+                                id="cemetery-modal-content1"
+                                role="tabpanel"
+                            >
                                 <div class="row g-3">
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
@@ -99,12 +161,18 @@
                                             {{ $t("province") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <multiselect :searchable="true" :searchStart="true" :options="optProvince"
-                                            :placeholder="$t('select')" v-model="cemeteryForm.province" @select="
+                                        <multiselect
+                                            :searchable="true"
+                                            :searchStart="true"
+                                            :options="optProvince"
+                                            :placeholder="$t('select')"
+                                            v-model="cemeteryForm.province"
+                                            @select="
                                                 cemeteryForm.district = null;
-                                            cemeteryForm.village = null;
-                                            cemeteryForm.item = null;
-                                            " />
+                                                cemeteryForm.village = null;
+                                                cemeteryForm.item = null;
+                                            "
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
@@ -112,11 +180,17 @@
                                             {{ $t("district") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <multiselect :searchable="true" :searchStart="true" :options="optDistrict"
-                                            :placeholder="$t('select')" v-model="cemeteryForm.district" @select="
+                                        <multiselect
+                                            :searchable="true"
+                                            :searchStart="true"
+                                            :options="optDistrict"
+                                            :placeholder="$t('select')"
+                                            v-model="cemeteryForm.district"
+                                            @select="
                                                 cemeteryForm.village = null;
-                                            cemeteryForm.item = null;
-                                            " />
+                                                cemeteryForm.item = null;
+                                            "
+                                        />
                                     </div>
                                     <div class="col-lg-6 col-6">
                                         <label class="form-label">
@@ -124,9 +198,14 @@
                                             {{ $t("village") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <multiselect :searchable="true" :searchStart="true" :options="optVillage"
-                                            :placeholder="$t('select')" v-model="cemeteryForm.village"
-                                            @select="cemeteryForm.item = null" />
+                                        <multiselect
+                                            :searchable="true"
+                                            :searchStart="true"
+                                            :options="optVillage"
+                                            :placeholder="$t('select')"
+                                            v-model="cemeteryForm.village"
+                                            @select="cemeteryForm.item = null"
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
@@ -134,9 +213,12 @@
                                             {{ $t("ceremony-date") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <input type="text" id="date-time"
+                                        <input
+                                            type="text"
+                                            id="date-time"
                                             class="form-control flatpickr-input flatpickr-single cursor-pointer"
-                                            v-model="cemeteryForm.date" />
+                                            v-model="cemeteryForm.date"
+                                        />
                                     </div>
                                     <div class="col-lg-9">
                                         <label class="form-label">
@@ -144,8 +226,13 @@
                                             {{ $t("list-type") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <multiselect :searchable="false" :searchStart="true" :options="optItem"
-                                            :placeholder="$t('select')" v-model="cemeteryForm.item" />
+                                        <multiselect
+                                            :searchable="false"
+                                            :searchStart="true"
+                                            :options="optItem"
+                                            :placeholder="$t('select')"
+                                            v-model="cemeteryForm.item"
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
@@ -153,16 +240,27 @@
                                             {{ $t("qty") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <input type="number" class="form-control" :placeholder="$t('enter') + $t('qty')"
-                                            v-model.number="cemeteryForm.qty" />
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            :placeholder="
+                                                $t('enter') + $t('qty')
+                                            "
+                                            v-model.number="cemeteryForm.qty"
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
                                             <!-- ຫົວໜ່ວຍ -->
                                             {{ $t("unit") }}
                                         </label>
-                                        <input type="text" class="form-control" :placeholder="$t('unit')"
-                                            v-model="cemeteryForm.unit" readonly />
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            :placeholder="$t('unit')"
+                                            v-model="cemeteryForm.unit"
+                                            readonly
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
@@ -170,107 +268,191 @@
                                             {{ $t("unit-price") }}
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <cleave :options="integer" class="form-control" :placeholder="$t('unit-price')"
-                                            v-model="cemeteryForm.unit_price" readonly />
+                                        <cleave
+                                            :options="integer"
+                                            class="form-control"
+                                            :placeholder="$t('unit-price')"
+                                            v-model="cemeteryForm.unit_price"
+                                            readonly
+                                        />
                                     </div>
                                     <div class="col-lg-3 col-6">
                                         <label class="form-label">
                                             <!-- ລວມມູນຄ່າ -->
                                             {{ $t("total-amount") }}
                                         </label>
-                                        <cleave :options="decimal" class="form-control"
-                                            :placeholder="$t('total-amount')" v-model="cemeteryForm.amount" readonly />
+                                        <cleave
+                                            :options="decimal"
+                                            class="form-control"
+                                            :placeholder="$t('total-amount')"
+                                            v-model="cemeteryForm.amount"
+                                            readonly
+                                        />
                                     </div>
                                     <div class="col-lg-12">
                                         <label class="form-label">
                                             <!-- ໝາຍເຫດ -->
                                             {{ $t("remark") }}
                                         </label>
-                                        <textarea class="form-control" rows="2"
-                                            :placeholder="$t('enter') + $t('remark')"
-                                            v-model="cemeteryForm.remarks"></textarea>
+                                        <textarea
+                                            class="form-control"
+                                            rows="2"
+                                            :placeholder="
+                                                $t('enter') + $t('remark')
+                                            "
+                                            v-model="cemeteryForm.remarks"
+                                        ></textarea>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Attachments Tab -->
-                            <div class="tab-pane" id="cemetery-modal-content2" role="tabpanel">
-                                <div v-if="auth.new == '1'" class="card-header align-items-center d-flex border-0 mb-2">
+                            <div
+                                class="tab-pane"
+                                id="cemetery-modal-content2"
+                                role="tabpanel"
+                            >
+                                <div
+                                    v-if="auth.new == '1'"
+                                    class="card-header align-items-center d-flex border-0 mb-2"
+                                >
                                     <div class="flex-shrink-0">
-                                        <button type="button" class="btn btn-soft-info btn-sm" @click="newFile()">
-                                            <i class="ri-upload-2-fill me-2 align-bottom"></i>
+                                        <button
+                                            type="button"
+                                            class="btn btn-soft-info btn-sm"
+                                            @click="newFile()"
+                                        >
+                                            <i
+                                                class="ri-upload-2-fill me-2 align-bottom"
+                                            ></i>
                                             <!-- ອັບໂຫຼດ -->
-                                            {{ $t('upload') }}
+                                            {{ $t("upload") }}
                                         </button>
-                                        <input class="d-none" ref="fileInput" type="file" multiple
-                                            @change="addNewFile" />
+                                        <input
+                                            class="d-none"
+                                            ref="fileInput"
+                                            type="file"
+                                            multiple
+                                            @change="addNewFile"
+                                        />
                                     </div>
                                 </div>
-                                <div v-if="tempFile.length > 0" class="table-responsive border">
-                                    <table class="table align-middle table-borderless table-nowrap mb-0 table-sm">
+                                <div
+                                    v-if="tempFile.length > 0"
+                                    class="table-responsive border"
+                                >
+                                    <table
+                                        class="table align-middle table-borderless table-nowrap mb-0 table-sm"
+                                    >
                                         <thead class="table-light text-muted">
                                             <tr>
-                                                <th class="ps-3" style="width: 40px">{{ $t('no.') }}</th>
-                                                <th>{{ $t('file-name') }}</th>
-                                                <th>{{ $t('file-type') }}</th>
-                                                <th>{{ $t('file-size') }}</th>
-                                                <th>{{ $t('action') }}</th>
+                                                <th
+                                                    class="ps-3"
+                                                    style="width: 40px"
+                                                >
+                                                    {{ $t("no.") }}
+                                                </th>
+                                                <th>{{ $t("file-name") }}</th>
+                                                <th>{{ $t("file-type") }}</th>
+                                                <th>{{ $t("file-size") }}</th>
+                                                <th>{{ $t("action") }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr v-for="(
-item, index
-                                                ) in tempFile" :key="index">
+                                            <tr
+                                                v-for="(
+                                                    item, index
+                                                ) in tempFile"
+                                                :key="index"
+                                            >
                                                 <td class="ps-3">
                                                     {{ index + 1 }}
                                                 </td>
                                                 <td>
-                                                    <div class="d-flex align-items-center">
+                                                    <div
+                                                        class="d-flex align-items-center"
+                                                    >
                                                         <div
-                                                            class="flex-shrink-0 fs-17 me-2 filelist-icon text-secondary">
-                                                            <i v-if="
-                                                                item.file_type ==
-                                                                'txt'
-                                                            " class="ri-file-text-fill text-info"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'docx'
-                                                            " class="ri-file-word-fill"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'xlsx'
-                                                            " class="ri-file-excel-fill text-success"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'pptx'
-                                                            " class="ri-file-ppt-fill text-danger"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'pdf'
-                                                            " class="ri-file-pdf-fill text-danger"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'jpg'
-                                                            " class="ri-image-2-fill text-success"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'jpeg'
-                                                            " class="ri-image-2-fill text-success"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'png'
-                                                            " class="ri-image-2-fill text-success"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'zip'
-                                                            " class="ri-folder-zip-line"></i>
-                                                            <i v-else-if="
-                                                                item.file_type ==
-                                                                'mp4'
-                                                            " class="ri-video-line"></i>
-                                                            <i v-else class="ri-file-unknow-fill text-warning"></i>
+                                                            class="flex-shrink-0 fs-17 me-2 filelist-icon text-secondary"
+                                                        >
+                                                            <i
+                                                                v-if="
+                                                                    item.file_type ==
+                                                                    'txt'
+                                                                "
+                                                                class="ri-file-text-fill text-info"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'docx'
+                                                                "
+                                                                class="ri-file-word-fill"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'xlsx'
+                                                                "
+                                                                class="ri-file-excel-fill text-success"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'pptx'
+                                                                "
+                                                                class="ri-file-ppt-fill text-danger"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'pdf'
+                                                                "
+                                                                class="ri-file-pdf-fill text-danger"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'jpg'
+                                                                "
+                                                                class="ri-image-2-fill text-success"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'jpeg'
+                                                                "
+                                                                class="ri-image-2-fill text-success"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'png'
+                                                                "
+                                                                class="ri-image-2-fill text-success"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'zip'
+                                                                "
+                                                                class="ri-folder-zip-line"
+                                                            ></i>
+                                                            <i
+                                                                v-else-if="
+                                                                    item.file_type ==
+                                                                    'mp4'
+                                                                "
+                                                                class="ri-video-line"
+                                                            ></i>
+                                                            <i
+                                                                v-else
+                                                                class="ri-file-unknow-fill text-warning"
+                                                            ></i>
                                                         </div>
-                                                        <div class="flex-grow-1 filelist-name">
+                                                        <div
+                                                            class="flex-grow-1 filelist-name"
+                                                        >
                                                             {{ item.file_name }}
                                                         </div>
                                                     </div>
@@ -278,72 +460,108 @@ item, index
                                                 <td>{{ item.file_type }}</td>
                                                 <td>{{ item.size }}</td>
                                                 <td>
-                                                    <div class="d-flex gap-2 justify-content-start">
-                                                        <div v-if="
-                                                            item.note ==
-                                                            'new'
-                                                        ">
-                                                            <a href="#" class="link-success text-decoration-none fs-16"
+                                                    <div
+                                                        class="d-flex gap-2 justify-content-start"
+                                                    >
+                                                        <div
+                                                            v-if="
+                                                                item.note ==
+                                                                'new'
+                                                            "
+                                                        >
+                                                            <a
+                                                                href="#"
+                                                                class="link-success text-decoration-none fs-16"
                                                                 @click="
                                                                     removeFile(
                                                                         index
                                                                     )
-                                                                    ">
-                                                                <i class="ri-delete-bin-5-line text-danger"></i>
+                                                                "
+                                                            >
+                                                                <i
+                                                                    class="ri-delete-bin-5-line text-danger"
+                                                                ></i>
                                                             </a>
                                                         </div>
-                                                        <a v-if="
-                                                            item.note !==
-                                                            'new' &&
-                                                            (item.file_type ==
-                                                                'jpg' ||
-                                                                item.file_type ==
-                                                                'txt' ||
-                                                                item.file_type ==
-                                                                'pdf' ||
-                                                                item.file_type ==
-                                                                'jpeg' ||
-                                                                item.file_type ==
-                                                                'png')
-                                                        " href="#" class="link-success text-decoration-none fs-14 pt-1"
+                                                        <a
+                                                            v-if="
+                                                                item.note !==
+                                                                    'new' &&
+                                                                (item.file_type ==
+                                                                    'jpg' ||
+                                                                    item.file_type ==
+                                                                        'txt' ||
+                                                                    item.file_type ==
+                                                                        'pdf' ||
+                                                                    item.file_type ==
+                                                                        'jpeg' ||
+                                                                    item.file_type ==
+                                                                        'png')
+                                                            "
+                                                            href="#"
+                                                            class="link-success text-decoration-none fs-14 pt-1"
                                                             @click="
                                                                 viewCemeteryFile(
                                                                     item.path_name
                                                                 )
-                                                                " title="View">
-                                                            <i class="ri-eye-line"></i>
+                                                            "
+                                                            title="View"
+                                                        >
+                                                            <i
+                                                                class="ri-eye-line"
+                                                            ></i>
                                                         </a>
-                                                        <a v-else href="#"
+                                                        <a
+                                                            v-else
+                                                            href="#"
                                                             class="link-success text-decoration-none fs-14 pt-1"
-                                                            title="Not available to view" @click="
+                                                            title="Not available to view"
+                                                            @click="
                                                                 notSupportedView
-                                                            ">
-                                                            <i class="ri-eye-off-line"></i>
+                                                            "
+                                                        >
+                                                            <i
+                                                                class="ri-eye-off-line"
+                                                            ></i>
                                                         </a>
-                                                        <a v-if="
-                                                            item.note !==
-                                                            'new'
-                                                        " href="#" class="link-success text-decoration-none fs-16"
+                                                        <a
+                                                            v-if="
+                                                                item.note !==
+                                                                'new'
+                                                            "
+                                                            href="#"
+                                                            class="link-success text-decoration-none fs-16"
                                                             @click="
                                                                 downloadCemeteryFile(
                                                                     item.path_name
                                                                 )
-                                                                " title="Download">
-                                                            <i class="ri-download-2-line"></i>
+                                                            "
+                                                            title="Download"
+                                                        >
+                                                            <i
+                                                                class="ri-download-2-line"
+                                                            ></i>
                                                         </a>
-                                                        <a v-if="
-                                                            item.note !==
-                                                            'new' &&
-                                                            auth.del == '1'
-                                                        " href="#" class="link-success text-decoration-none fs-16"
+                                                        <a
+                                                            v-if="
+                                                                item.note !==
+                                                                    'new' &&
+                                                                auth.del == '1'
+                                                            "
+                                                            href="#"
+                                                            class="link-success text-decoration-none fs-16"
                                                             @click="
                                                                 deleteCemeteryFile(
                                                                     item.id,
                                                                     item.path_name,
                                                                     index
                                                                 )
-                                                                " title="Delete">
-                                                            <i class="ri-delete-bin-5-line"></i>
+                                                            "
+                                                            title="Delete"
+                                                        >
+                                                            <i
+                                                                class="ri-delete-bin-5-line"
+                                                            ></i>
                                                         </a>
                                                     </div>
                                                 </td>
@@ -356,19 +574,36 @@ item, index
                     </div>
                     <div class="modal-footer" style="display: block">
                         <div class="hstack gap-2 justify-content-end">
-                            <button v-if="action == 'add'" type="button" class="btn btn-info" :class="cemeteryFormValid"
-                                @click="addCemetery">
+                            <button
+                                v-if="action == 'add'"
+                                type="button"
+                                class="btn btn-info"
+                                :class="cemeteryFormValid"
+                                @click="addCemetery"
+                            >
                                 <!-- ບັນທຶກຂໍ້ມູນ -->
-                                <i class="ri-save-3-fill me-2"></i>{{ $t('save') }}
+                                <i class="ri-save-3-fill me-2"></i
+                                >{{ $t("save") }}
                             </button>
-                            <button v-if="action == 'update'" type="button" class="btn btn-primary"
-                                :class="cemeteryFormValid" @click="updateCemetery">
+                            <button
+                                v-if="action == 'update'"
+                                type="button"
+                                class="btn btn-primary"
+                                :class="cemeteryFormValid"
+                                @click="updateCemetery"
+                            >
                                 <!-- ອັບເດດຂໍ້ມູນ -->
-                                <i class="ri-save-3-fill me-2"></i>{{ $t('save-changes') }}
+                                <i class="ri-save-3-fill me-2"></i
+                                >{{ $t("save-changes") }}
                             </button>
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                            <button
+                                type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal"
+                            >
                                 <!-- ຍົກເລີກ -->
-                                <i class="ri-close-circle-fill me-2"></i>{{ $t('cancel-btn') }}
+                                <i class="ri-close-circle-fill me-2"></i
+                                >{{ $t("cancel-btn") }}
                             </button>
                         </div>
                     </div>
@@ -377,80 +612,137 @@ item, index
         </div>
 
         <!-- Attachment Modal -->
-        <div class="modal fade zoomIn" id="attachment_modal" data-bs-keyboard="false" tabindex="-1" aria-modal="true"
-            role="dialog">
+        <div
+            class="modal fade zoomIn"
+            id="attachment_modal"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+        >
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header p-3 border-bottom">
                         <h5 class="modal-title">
                             <!-- ຟາຍແນບ ຫຼື ຮູບພາບ -->
-                            {{ $t('attach-file-modal') }}
+                            {{ $t("attach-file-modal") }}
                         </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
                     </div>
                     <div class="modal-body p-0 pb-3">
                         <div class="table-responsive">
-                            <table class="table align-middle table-borderless table-nowrap mb-0 table-sm">
+                            <table
+                                class="table align-middle table-borderless table-nowrap mb-0 table-sm"
+                            >
                                 <thead class="table-light text-muted">
                                     <tr>
-                                        <th class="ps-3" style="width: 40px">{{ $t('no.') }}</th>
-                                        <th>{{ $t('file-name') }}</th>
-                                        <th>{{ $t('file-type') }}</th>
-                                        <th>{{ $t('file-size') }}</th>
-                                        <th>{{ $t('action') }}</th>
+                                        <th class="ps-3" style="width: 40px">
+                                            {{ $t("no.") }}
+                                        </th>
+                                        <th>{{ $t("file-name") }}</th>
+                                        <th>{{ $t("file-type") }}</th>
+                                        <th>{{ $t("file-size") }}</th>
+                                        <th>{{ $t("action") }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(item, index) in tempFile" :key="index">
+                                    <tr
+                                        v-for="(item, index) in tempFile"
+                                        :key="index"
+                                    >
                                         <td class="ps-3">
                                             {{ index + 1 }}
                                         </td>
                                         <td>
-                                            <div class="d-flex align-items-center">
-                                                <div class="flex-shrink-0 fs-17 me-2 filelist-icon text-secondary">
-                                                    <i v-if="
-                                                        item.file_type ==
-                                                        'txt'
-                                                    " class="ri-file-text-fill text-info"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'docx'
-                                                    " class="ri-file-word-fill"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'xlsx'
-                                                    " class="ri-file-excel-fill text-success"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'pptx'
-                                                    " class="ri-file-ppt-fill text-danger"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'pdf'
-                                                    " class="ri-file-pdf-fill text-danger"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'jpg'
-                                                    " class="ri-image-2-fill text-success"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'jpeg'
-                                                    " class="ri-image-2-fill text-success"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'png'
-                                                    " class="ri-image-2-fill text-success"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'zip'
-                                                    " class="ri-folder-zip-line"></i>
-                                                    <i v-else-if="
-                                                        item.file_type ==
-                                                        'mp4'
-                                                    " class="ri-video-line"></i>
-                                                    <i v-else class="ri-file-unknow-fill text-warning"></i>
+                                            <div
+                                                class="d-flex align-items-center"
+                                            >
+                                                <div
+                                                    class="flex-shrink-0 fs-17 me-2 filelist-icon text-secondary"
+                                                >
+                                                    <i
+                                                        v-if="
+                                                            item.file_type ==
+                                                            'txt'
+                                                        "
+                                                        class="ri-file-text-fill text-info"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'docx'
+                                                        "
+                                                        class="ri-file-word-fill"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'xlsx'
+                                                        "
+                                                        class="ri-file-excel-fill text-success"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'pptx'
+                                                        "
+                                                        class="ri-file-ppt-fill text-danger"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'pdf'
+                                                        "
+                                                        class="ri-file-pdf-fill text-danger"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'jpg'
+                                                        "
+                                                        class="ri-image-2-fill text-success"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'jpeg'
+                                                        "
+                                                        class="ri-image-2-fill text-success"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'png'
+                                                        "
+                                                        class="ri-image-2-fill text-success"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'zip'
+                                                        "
+                                                        class="ri-folder-zip-line"
+                                                    ></i>
+                                                    <i
+                                                        v-else-if="
+                                                            item.file_type ==
+                                                            'mp4'
+                                                        "
+                                                        class="ri-video-line"
+                                                    ></i>
+                                                    <i
+                                                        v-else
+                                                        class="ri-file-unknow-fill text-warning"
+                                                    ></i>
                                                 </div>
-                                                <div class="flex-grow-1 filelist-name">
+                                                <div
+                                                    class="flex-grow-1 filelist-name"
+                                                >
                                                     {{ item.file_name }}
                                                 </div>
                                             </div>
@@ -458,44 +750,72 @@ item, index
                                         <td>{{ item.file_type }}</td>
                                         <td>{{ item.size }}</td>
                                         <td>
-                                            <div class="d-flex gap-2 justify-content-start">
+                                            <div
+                                                class="d-flex gap-2 justify-content-start"
+                                            >
                                                 <div v-if="item.note == 'new'">
-                                                    <a href="#" class="link-success text-decoration-none fs-16" @click="
-                                                        removeFile(index)
-                                                        ">
-                                                        <i class="ri-delete-bin-5-line text-danger"></i>
+                                                    <a
+                                                        href="#"
+                                                        class="link-success text-decoration-none fs-16"
+                                                        @click="
+                                                            removeFile(index)
+                                                        "
+                                                    >
+                                                        <i
+                                                            class="ri-delete-bin-5-line text-danger"
+                                                        ></i>
                                                     </a>
                                                 </div>
-                                                <a v-if="
-                                                    item.note !== 'new' &&
-                                                    (item.file_type ==
-                                                        'jpg' ||
-                                                        item.file_type ==
-                                                        'txt' ||
-                                                        item.file_type ==
-                                                        'pdf' ||
-                                                        item.file_type ==
-                                                        'jpeg' ||
-                                                        item.file_type ==
-                                                        'png')
-                                                " href="#" class="link-success text-decoration-none fs-14 pt-1" @click="
-                                                    viewCemeteryFile(
-                                                        item.path_name
-                                                    )
-                                                    " title="View">
+                                                <a
+                                                    v-if="
+                                                        item.note !== 'new' &&
+                                                        (item.file_type ==
+                                                            'jpg' ||
+                                                            item.file_type ==
+                                                                'txt' ||
+                                                            item.file_type ==
+                                                                'pdf' ||
+                                                            item.file_type ==
+                                                                'jpeg' ||
+                                                            item.file_type ==
+                                                                'png')
+                                                    "
+                                                    href="#"
+                                                    class="link-success text-decoration-none fs-14 pt-1"
+                                                    @click="
+                                                        viewCemeteryFile(
+                                                            item.path_name
+                                                        )
+                                                    "
+                                                    title="View"
+                                                >
                                                     <i class="ri-eye-line"></i>
                                                 </a>
-                                                <a v-else href="#" class="link-success text-decoration-none fs-14 pt-1"
-                                                    title="Not available to view" @click="notSupportedView">
-                                                    <i class="ri-eye-off-line"></i>
+                                                <a
+                                                    v-else
+                                                    href="#"
+                                                    class="link-success text-decoration-none fs-14 pt-1"
+                                                    title="Not available to view"
+                                                    @click="notSupportedView"
+                                                >
+                                                    <i
+                                                        class="ri-eye-off-line"
+                                                    ></i>
                                                 </a>
-                                                <a v-if="item.note !== 'new'" href="#"
-                                                    class="link-success text-decoration-none fs-16" @click="
+                                                <a
+                                                    v-if="item.note !== 'new'"
+                                                    href="#"
+                                                    class="link-success text-decoration-none fs-16"
+                                                    @click="
                                                         downloadCemeteryFile(
                                                             item.path_name
                                                         )
-                                                        " title="Download">
-                                                    <i class="ri-download-2-line"></i>
+                                                    "
+                                                    title="Download"
+                                                >
+                                                    <i
+                                                        class="ri-download-2-line"
+                                                    ></i>
                                                 </a>
                                             </div>
                                         </td>
@@ -509,30 +829,51 @@ item, index
         </div>
 
         <!-- Delete Confirm Modal -->
-        <div class="modal fade zoomIn" id="delete-modal" data-bs-keyboard="false" tabindex="-1" aria-modal="true"
-            role="dialog" aria-hidden="true">
+        <div
+            class="modal fade zoomIn"
+            id="delete-modal"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-modal="true"
+            role="dialog"
+            aria-hidden="true"
+        >
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-body text-center p-5">
-                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
-                            colors="primary:#405189,secondary:#f06548" style="width: 90px; height: 90px"></lord-icon>
+                        <lord-icon
+                            src="https://cdn.lordicon.com/gsqxdxog.json"
+                            trigger="loop"
+                            colors="primary:#405189,secondary:#f06548"
+                            style="width: 90px; height: 90px"
+                        ></lord-icon>
                         <div class="text-center">
                             <h4 class="fs-semibold">
                                 <!-- ທ່ານຕ້ອງການລົບລາຍການນີ້ແທ້ບໍ່? -->
-                                {{ $t('delete-warning') }}
+                                {{ $t("delete-warning") }}
                             </h4>
                             <p class="text-muted fs-14 mb-4 pt-1">
                                 <!-- ການລົບຂອງທ່ານຈະລົບຂໍ້ມູນອອກຈາກຖານຂໍ້ມູນ. -->
-                                {{ $t('delete-confirm') }}
+                                {{ $t("delete-confirm") }}
                             </p>
-                            <div class="hstack gap-2 justify-content-center remove">
-                                <button class="btn btn-soft-danger" @click="deleteCemetery">
+                            <div
+                                class="hstack gap-2 justify-content-center remove"
+                            >
+                                <button
+                                    class="btn btn-soft-danger"
+                                    @click="deleteCemetery"
+                                >
                                     <!-- ແມ່ນແລ້ວ, ລົບ -->
-                                    <i class="ri-delete-bin-5-fill me-2"></i>{{ $t('yes') }}, {{ $t('delete') }}
+                                    <i class="ri-delete-bin-5-fill me-2"></i
+                                    >{{ $t("yes") }}, {{ $t("delete") }}
                                 </button>
-                                <button class="btn btn-light" data-bs-dismiss="modal">
+                                <button
+                                    class="btn btn-light"
+                                    data-bs-dismiss="modal"
+                                >
                                     <!-- ຍົກເລີກ -->
-                                    <i class="ri-close-circle-fill me-2"></i>{{ $t('cancel-btn') }}
+                                    <i class="ri-close-circle-fill me-2"></i
+                                    >{{ $t("cancel-btn") }}
                                 </button>
                             </div>
                         </div>
@@ -572,25 +913,25 @@ export default {
             items: [
                 {
                     // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
-                    label: 'menu-affected-data',
+                    label: "menu-affected-data",
                     to: "/affected-name",
                     auth: "1",
                 },
                 {
                     // label: "ຂໍ້ມູນດິນປ່າຊ້າ ແລະ ດິນສັກສິດ",
-                    label: 'menu-cemetery',
+                    label: "menu-cemetery",
                     to: "/cemetery-sacred",
                     auth: "0",
                 },
                 {
                     // label: "ຂໍ້ມູນເຂດສະຫງວນ 3 ປະເພດປ່າ",
-                    label: 'menu-forest-reserves',
+                    label: "menu-forest-reserves",
                     to: "/forest-reserves",
                     auth: "1",
                 },
                 {
                     // label: "ຈັດການຂໍ້ມູນລະບົບ",
-                    label: 'menu-setting',
+                    label: "menu-setting",
                     to: "/setting",
                     auth: "1",
                 },
@@ -624,20 +965,20 @@ export default {
                 delimiter: ",",
             },
             columnMapping: {
-                province: this.$t('province'),
-                district: this.$t('district'),
-                village: this.$t('village'),
-                date: this.$t('ceremony-date'),
-                remarks: this.$t('remark'),
-                unit_price: this.$t('unit-price'),
-                amount: this.$t('total-amount'),
-                item: this.$t('detail'),
-                qty: this.$t('qty'),
-                unit: this.$t('unit'),
-                created_at: this.$t('created-at'),
-                created_by: this.$t('created-by'),
-                updated_at: this.$t('updated-at'),
-                updated_by: this.$t('updated-by'),
+                province: this.$t("province"),
+                district: this.$t("district"),
+                village: this.$t("village"),
+                date: this.$t("ceremony-date"),
+                remarks: this.$t("remark"),
+                unit_price: this.$t("unit-price"),
+                amount: this.$t("total-amount"),
+                item: this.$t("detail"),
+                qty: this.$t("qty"),
+                unit: this.$t("unit"),
+                created_at: this.$t("created-at"),
+                created_by: this.$t("created-by"),
+                updated_at: this.$t("updated-at"),
+                updated_by: this.$t("updated-by"),
             },
 
             cemeteryForm: {
@@ -671,7 +1012,7 @@ export default {
         };
     },
 
-    mounted() { },
+    mounted() {},
 
     methods: {
         async fetchAuth() {
@@ -721,7 +1062,6 @@ export default {
             console.log(this.districtData);
             console.log(this.villageData);
             console.log(this.unitPriceData);
-
         },
 
         async fetchData() {
@@ -1212,7 +1552,7 @@ export default {
             const keys = Object.keys(this.cemeteryData[0]); // Extract keys dynamically from data
             return [
                 {
-                    headerName: this.$t('no.'),
+                    headerName: this.$t("no."),
                     maxWidth: 60,
                     sortable: false,
                     resizable: false,
@@ -1251,7 +1591,7 @@ export default {
                     };
                 }),
                 {
-                    headerName: this.$t('action'),
+                    headerName: this.$t("action"),
                     hide: edit || del ? false : true,
                     filter: false,
                     sortable: false,

@@ -1,6 +1,9 @@
 <template>
     <div>
-        <div v-if="isLoading">
+        <div
+            class="d-flex justify-content-center align-items-center vh-100"
+            v-if="isLoading"
+        >
             <loading />
         </div>
         <div v-else>
@@ -2864,9 +2867,11 @@
                                             </table>
                                         </div>
                                         <div class="mt-3">
-                                            <p class="fw-bold">
+                                            <p>
                                                 ມູນຄ່າທັງໝົດເປັນຕົວໜັງສື:
-                                                <span></span>
+                                                <span class="fw-bold">{{
+                                                    totalNumber2word()
+                                                }}</span>
                                             </p>
                                             <p>
                                                 ໝາຍເຫດ:
@@ -6186,14 +6191,7 @@
                                                 <multiselect
                                                     :searchable="false"
                                                     :searchStart="false"
-                                                    :options="[
-                                                        'ມຍ',
-                                                        'ມ2',
-                                                        'ມ3',
-                                                        'ຊຸດ',
-                                                        'ຂຸມ',
-                                                        'ຈຸດ',
-                                                    ]"
+                                                    :options="units"
                                                     :placeholder="$t('option')"
                                                     v-model="
                                                         buildingDetailForm.unit
@@ -7457,6 +7455,7 @@ import { useAuthStore } from "../stores/auth.js";
 import { useGlobalParamStore } from "../stores/globalParam";
 import { format } from "numerable";
 import _ from "lodash";
+import numberToWord from "../num2word.js";
 
 import Starter from "../components/starter.vue";
 
@@ -7476,6 +7475,18 @@ export default {
 
     data() {
         return {
+            units: [
+                "ມຍ",
+                "ມ2",
+                "ມ3",
+                "ຊຸດ",
+                "ຂຸມ",
+                "ຈຸດ",
+                "ເສົາ",
+                "ລຳ",
+                "ຫຼັກ",
+                "ແຜ່ນ",
+            ],
             items: [
                 // {
                 //     // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
@@ -7725,6 +7736,18 @@ export default {
     mounted() {},
 
     methods: {
+        totalNumber2word() {
+            const total2word =
+                this.landTotal +
+                this.agriculturalTotal +
+                this.industrialTotal +
+                this.starchPlantTotal +
+                this.bambooOtherTotal +
+                this.riceProductTotal +
+                this.buildingTotal;
+
+            return numberToWord.num2wordLa(total2word, "LAK");
+        },
         async fetchCRUD() {
             const items = [
                 { submenu: "M01S01", data: "authAffected" },
@@ -9383,24 +9406,12 @@ export default {
                 remark: null,
             });
         },
-
         addBuildingDetailToTemp() {
-            const f = this.buildingDetailForm;
-            const valid =
-                f.building_type &&
-                f.item &&
-                f.unit &&
-                (f.building_type == "ເຮືອນ"
-                    ? f.rate && f.area_m2
-                    : {
-                          ມຍ: f.length_m,
-                          ມ2: f.area_m2,
-                          ມ3: f.volume_m3,
-                      }[f.unit]) &&
-                f.unit_price;
-            if (!valid) return toastr.info("ກະລຸນາເຕີມຂໍ້ມູນໃຫ້ຄົບຖ້ວນ");
-
+            // alert("hahahah");
+            if (!!this.buildingDetailFormValidate)
+                return toastr.info("ກະລຸນາເຕີມຂໍ້ມູນໃຫ້ຄົບຖ້ວນ");
             // check if already exist in database then return error
+            const f = this.buildingDetailForm;
             if (
                 this.buildingDetailData.some(
                     (e) =>
@@ -10164,6 +10175,10 @@ export default {
                 ຊຸດ: [false, true, true],
                 ຂຸມ: [false, true, true],
                 ຈຸດ: [false, true, true],
+                ເສົາ: [false, true, true],
+                ລຳ: [false, true, true],
+                ຫຼັກ: [false, true, true],
+                ແຜ່ນ: [false, true, true],
             };
             const states = conditions[newVal] || [true, true, true];
             elements.forEach((id, index) => {
@@ -10691,6 +10706,10 @@ export default {
                     ຊຸດ: this.buildingDetailForm.length_m,
                     ຂຸມ: this.buildingDetailForm.length_m,
                     ຈຸດ: this.buildingDetailForm.length_m,
+                    ເສົາ: this.buildingDetailForm.length_m,
+                    ລຳ: this.buildingDetailForm.length_m,
+                    ຫຼັກ: this.buildingDetailForm.length_m,
+                    ແຜ່ນ: this.buildingDetailForm.length_m,
                 }[this.buildingDetailForm.unit] || 0);
 
             return Math.round(rawCalc * 100) / 100;
@@ -11016,11 +11035,7 @@ export default {
                 f.unit &&
                 (f.building_type == "ເຮືອນ"
                     ? f.rate && f.area_m2
-                    : {
-                          ມຍ: f.length_m,
-                          ມ2: f.area_m2,
-                          ມ3: f.volume_m3,
-                      }[f.unit]) &&
+                    : this.units.includes(f.unit)) &&
                 f.unit_price;
             return valid ? "" : "disabled";
         },
