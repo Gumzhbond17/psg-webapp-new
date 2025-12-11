@@ -20,12 +20,12 @@ class AffectedController extends Controller
     {
         // 2. Process the incoming request data and store it in properties.
         // We ensure the request parameters exist before processing them.
-        
+
         $this->affectedTypeList = toSqlInList($request->input('affectedType', ''));
         $this->provinceList = toSqlInList($request->input('province', ''));
         $this->districtList = toSqlInList($request->input('district', ''));
-        
-        // Optional: If you want to require the data, you can add middleware here 
+
+        // Optional: If you want to require the data, you can add middleware here
         // using $this->middleware(...) but constructor is fine for setting properties.
     }
 
@@ -69,7 +69,7 @@ class AffectedController extends Controller
         return response()->json($village);
     }
 
-    public function affectedData() 
+    public function affectedData()
     {
         // $affectedType = toSqlInList($request->affectedType);
         // $province = toSqlInList($request->province);
@@ -77,15 +77,15 @@ class AffectedController extends Controller
         // echo $province;
 
         $affected = DB::select("
-            SELECT 
+            SELECT
                 *
-            FROM 
+            FROM
                 es_affected_name
             WHERE
                 residence_note IN({$this->affectedTypeList})
                 AND affected_province IN({$this->provinceList})
                 AND affected_district IN({$this->districtList})
-            ORDER BY 
+            ORDER BY
                 affected_id DESC
         ");
         return response()->json($affected);
@@ -337,7 +337,7 @@ class AffectedController extends Controller
         return response()->json($land);
     }
 
-    public function landFileData() 
+    public function landFileData()
     {
         $landFile = DB::select("
             SELECT
@@ -504,7 +504,7 @@ class AffectedController extends Controller
         }
     }
 
-    public function landDetailData() 
+    public function landDetailData()
     {
         $landDetail = DB::select("
             SELECT
@@ -538,16 +538,16 @@ class AffectedController extends Controller
             DB::table("es_land_detail")
             ->insert([
                 "land_dt_id" => $newId,
-                "land_id" => $item["land_id"],
+                "land_id" => (int)$item["land_id"],
                 "land_dt_code" => Str::upper($item["land_dt_code"]),
                 "com_type" => $item["com_type"],
                 "tower_no" => $item["tower_no"],
                 "land_type" => $item["land_type"],
                 "land_category" => $item["land_category"],
                 "pay_type" => $item["pay_type"],
-                "affected_area" => $item["affected_area"],
-                "unit_price" => $item["unit_price"],
-                "amount" => $item["amount"],
+                "affected_area" => (float)$item["affected_area"],
+                "unit_price" => (float)$item["unit_price"],
+                "amount" => (float)$item["amount"],
                 "coordinate" => $item["coordinate"],
                 "remark" => $item["remark"],
                 "created_at" => now('Asia/Bangkok')->toDateTimeString(),
@@ -575,9 +575,9 @@ class AffectedController extends Controller
             "land_type" => $request->land_type,
             "land_category" => $request->land_category,
             "pay_type" => $request->pay_type,
-            "affected_area" => $request->affected_area,
-            "unit_price" => $request->unit_price,
-            "amount" => $request->amount,
+            "affected_area" => (float)$request->affected_area,
+            "unit_price" => (float)$request->unit_price,
+            "amount" => (float)$request->amount,
             "coordinate" => $request->coordinate,
             "remark" => $request->remark,
             "updated_at" => now('Asia/Bangkok')->toDateTimeString(),
@@ -592,7 +592,7 @@ class AffectedController extends Controller
         ->delete();
     }
 
-    public function treePlantData() 
+    public function treePlantData()
     {
         $treePlant = DB::select("
             SELECT
@@ -614,7 +614,7 @@ class AffectedController extends Controller
             ORDER BY
                 a.affected_id,
                 c.land_dt_code,
-                d.category, 
+                d.category,
                 d.item
         ");
         return response()->json($treePlant);
@@ -676,7 +676,7 @@ class AffectedController extends Controller
             ->delete();
     }
 
-    public function riceProductData() 
+    public function riceProductData()
     {
         $riceProduct = DB::select("
             SELECT
@@ -761,7 +761,7 @@ class AffectedController extends Controller
             ->delete();
     }
 
-    public function buildingData() 
+    public function buildingData()
     {
         $building = DB::select("
             SELECT
@@ -780,9 +780,9 @@ class AffectedController extends Controller
                 AND a.affected_province IN({$this->provinceList})
                 AND a.affected_district IN({$this->districtList})
             ORDER BY
-                a.affected_id, 
-                c.land_dt_code, 
-                d.building_code, 
+                a.affected_id,
+                c.land_dt_code,
+                d.building_code,
                 d.building_type
         ");
         return response()->json($building);
@@ -917,7 +917,7 @@ class AffectedController extends Controller
         };
     }
 
-    public function buildingFileData() 
+    public function buildingFileData()
     {
         $buildingFile = DB::select("
             SELECT
@@ -934,7 +934,7 @@ class AffectedController extends Controller
                 AND a.affected_district IN({$this->districtList})
             ORDER BY
                 a.affected_id,
-                e.building_id, 
+                e.building_id,
                 e.file_name
         ");
         return response()->json($buildingFile);
@@ -951,30 +951,30 @@ class AffectedController extends Controller
         }
     }
 
-    public function buildingDetailData() 
+    public function buildingDetailData()
     {
         $buildingDetail = DB::select("
             SELECT
                 a.affected_id,
                 d.building_code,
 				d.building_type,
-				e.*  
+				e.*
             FROM
                 dbo.es_affected_name a
                 INNER JOIN dbo.es_land b ON b.affected_id = a.affected_id
                 INNER JOIN dbo.es_land_detail c ON c.land_id = b.land_id
                 INNER JOIN dbo.es_building d ON d.land_dt_id = c.land_dt_id
 				INNER JOIN dbo.es_building_detail e ON e.building_id = d.building_id
-            WHERE 
+            WHERE
                 a.residence_note IN({$this->affectedTypeList})
                 AND a.affected_province IN({$this->provinceList})
                 AND a.affected_district IN({$this->districtList})
-            ORDER BY 
-                a.affected_id, 
-                c.land_dt_code, 
-                d.building_code, 
-                d.building_type, 
-                e.item 
+            ORDER BY
+                a.affected_id,
+                c.land_dt_code,
+                d.building_code,
+                d.building_type,
+                e.item
         ");
         return response()->json($buildingDetail);
     }

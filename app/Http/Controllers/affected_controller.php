@@ -409,7 +409,7 @@ class affected_controller extends Controller
                 es_affected_name a,
                 es_land b,
                 es_land_detail c
-            WHERE 
+            WHERE
                 a.affected_id = b.affected_id
                 AND b.land_id = c.land_id
             ORDER BY
@@ -426,15 +426,15 @@ class affected_controller extends Controller
             DB::table("es_land_detail")
             ->insert([
                 "land_dt_id" => $newId,
-                "land_id" => $item["land_id"],
+                "land_id" => (int)$item["land_id"],
                 "land_dt_code" => Str::upper($item["land_dt_code"]),
                 "com_type" => $item["com_type"],
                 "land_type" => $item["land_type"],
                 "land_category" => $item["land_category"],
                 "pay_type" => $item["pay_type"],
-                "affected_area" => $item["affected_area"],
-                "unit_price" => $item["unit_price"],
-                "amount" => $item["amount"],
+                "affected_area" => (float)$item["affected_area"],
+                "unit_price" => (float)$item["unit_price"],
+                "amount" => (float)$item["amount"],
                 "coordinate" => $item["coordinate"],
                 "remark" => $item["remark"],
                 "created_at" => now('Asia/Bangkok')->toDateTimeString(),
@@ -461,9 +461,9 @@ class affected_controller extends Controller
             "land_type" => $request->land_type,
             "land_category" => $request->land_category,
             "pay_type" => $request->pay_type,
-            "affected_area" => $request->affected_area,
-            "unit_price" => $request->unit_price,
-            "amount" => $request->amount,
+            "affected_area" => (float)$request->affected_area,
+            "unit_price" => (float)$request->unit_price,
+            "amount" => (float)$request->amount,
             "coordinate" => $request->coordinate,
             "remark" => $request->remark,
             "updated_at" => now('Asia/Bangkok')->toDateTimeString(),
@@ -493,11 +493,11 @@ class affected_controller extends Controller
                 es_land b,
                 es_land_detail c,
                 es_tree_plant d
-            WHERE 
+            WHERE
                 a.affected_id = b.affected_id
                 AND b.land_id = c.land_id
                 AND c.land_dt_id = d.land_dt_id
-            ORDER BY 
+            ORDER BY
                 a.affected_id, c.land_dt_code, d.category, d.item
         ");
         return response()->json($affected_detail_data);
@@ -573,11 +573,11 @@ class affected_controller extends Controller
                 es_land b,
                 es_land_detail c,
                 es_rice_product d
-            WHERE 
+            WHERE
                 a.affected_id = b.affected_id
                 AND b.land_id = c.land_id
                 AND c.land_dt_id = d.land_dt_id
-            ORDER BY 
+            ORDER BY
                 a.affected_id, c.land_dt_code, d.rice_field
         ");
         return response()->json($rice_product_data);
@@ -654,11 +654,11 @@ class affected_controller extends Controller
                 es_land b,
                 es_land_detail c,
                 es_building d
-            WHERE 
+            WHERE
                 a.affected_id = b.affected_id
                 AND b.land_id = c.land_id
                 AND c.land_dt_id = d.land_dt_id
-            ORDER BY 
+            ORDER BY
                 a.affected_id, c.land_dt_code, d.building_code, d.building_type
         ");
         return response()->json($building_data);
@@ -828,12 +828,12 @@ class affected_controller extends Controller
                 es_land_detail c,
                 es_building d,
 				es_building_detail e
-            WHERE 
+            WHERE
                 a.affected_id = b.affected_id
                 AND b.land_id = c.land_id
                 AND c.land_dt_id = d.land_dt_id
 				AND d.building_id = e.building_id
-            ORDER BY 
+            ORDER BY
                 a.affected_id, c.land_dt_code, d.building_code, d.building_type, e.item
         ");
         return response()->json($building_detail_data);

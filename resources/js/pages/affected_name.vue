@@ -1,6 +1,9 @@
 <template>
     <div>
-        <div v-if="isLoading">
+        <div
+            class="d-flex justify-content-center align-items-center vh-100"
+            v-if="isLoading"
+        >
             <loading />
         </div>
         <div v-else>
@@ -531,9 +534,25 @@
                                     </h5>
                                     <h5
                                         class="card-title mb-0"
-                                        v-if="activeTab == 'ເອກະສານສະຫຼຸບ'"
+                                        v-if="
+                                            activeTab ==
+                                            'ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ'
+                                        "
                                     >
-                                        {{ $t("title-tab-docs") }}
+                                        {{ $t("title-asset-declaration-form") }}
+                                    </h5>
+                                    <h5
+                                        class="card-title mb-0"
+                                        v-if="
+                                            activeTab ==
+                                            'ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ'
+                                        "
+                                    >
+                                        {{
+                                            $t(
+                                                "title-compensation-confirmation-form"
+                                            )
+                                        }}
                                     </h5>
                                 </div>
                                 <div class="col-sm-auto">
@@ -542,7 +561,10 @@
                                             v-if="
                                                 activeTab !==
                                                     'ສະຫຼຸບລວມມູນຄ່າ' &&
-                                                activeTab !== 'ເອກະສານສະຫຼຸບ'
+                                                activeTab !==
+                                                    'ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ' &&
+                                                activeTab !==
+                                                    'ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ'
                                             "
                                         >
                                             <!-- v-if="
@@ -713,10 +735,33 @@
                                     role="tab"
                                     aria-selected="false"
                                     tabindex="-1"
-                                    @click="onTabSelected('ເອກະສານສະຫຼຸບ')"
+                                    @click="
+                                        onTabSelected(
+                                            'ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ'
+                                        )
+                                    "
                                 >
-                                    <!-- ເອກະສານສະຫຼຸບ -->
-                                    {{ $t("tab-docs") }}
+                                    <!-- ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ -->
+                                    {{ $t("asset-declaration-form") }}
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a
+                                    class="nav-link py-3"
+                                    data-bs-toggle="tab"
+                                    id="detail-tab6"
+                                    href="#detail-content7"
+                                    role="tab"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                    @click="
+                                        onTabSelected(
+                                            'ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ'
+                                        )
+                                    "
+                                >
+                                    <!-- ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ -->
+                                    {{ $t("compensation-confirmation-form") }}
                                 </a>
                             </li>
                         </ul>
@@ -751,7 +796,7 @@
                                 id="detail-content2"
                                 role="tabpanel"
                             >
-                                <div v-if="isFetchLoading">
+                                <div class="mt-5" v-if="isFetchLoading">
                                     <loading />
                                 </div>
                                 <div v-else>
@@ -915,7 +960,21 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- ເອກະສານສະຫຼຸບ -->
+                            <!-- ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ -->
+                            <div
+                                class="d-flex justify-content-end align-items-center p-4"
+                            >
+                                <button
+                                    @click="printAssetForm()"
+                                    class="btn btn-primary"
+                                >
+                                    <i
+                                        class="ri-printer-fill text-white fs-16"
+                                    ></i
+                                    >&nbsp;&nbsp;{{ $t("print") }}
+                                </button>
+                            </div>
+
                             <div
                                 class="tab-pane"
                                 id="detail-content6"
@@ -925,12 +984,14 @@
                                     class="overflow-auto"
                                     style="height: calc(100vh - 15rem)"
                                 >
-                                    <div
-                                        class="card-header border-bottom-0 pt-4"
-                                    >
-                                        <div class="row justify-content-center">
-                                            <div class="col-lg-12">
-                                                <div class="">
+                                    <div id="print-area-asset-form">
+                                        <div
+                                            class="card-header border-bottom-0 pt-2"
+                                        >
+                                            <div
+                                                class="row justify-content-center"
+                                            >
+                                                <div class="col-lg-12">
                                                     <div
                                                         class="row align-items-center"
                                                     >
@@ -940,1335 +1001,1543 @@
                                                             alt=""
                                                             style="
                                                                 width: auto;
-                                                                height: 76px;
+                                                                height: 84px;
                                                             "
                                                         />
                                                     </div>
                                                     <div class="text-center">
-                                                        <h5>
+                                                        <h5 class="mb-3">
                                                             {{ $t("xtppl") }}
                                                         </h5>
-                                                        <h6>
+                                                        <h6 class="mb-3">
                                                             {{
                                                                 $t(
                                                                     "xtppl-summary-docs"
                                                                 )
                                                             }}
                                                         </h6>
+                                                        <p>
+                                                            ເລີ່ມເກັບກຳຂໍ້ມູນຈາກວັນທີ
+                                                            .........../........../...............
+                                                            ຫາ
+                                                            .........../........../...............
+                                                        </p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <!-- ຊື່ ຜູ້ຖືກຜົນກະທົບ -->
-                                        <table
-                                            class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
-                                        >
-                                            <thead>
-                                                <tr class="bg-light">
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                        rowspan="2"
-                                                    >
-                                                        <!-- ຊື່ ແລະ ນາມສະກຸນ ຜູ້ທີ່ຖືກກະທົບ -->
+                                        <div class="card-body">
+                                            <!-- ຊື່ຜູ້ຖືກຜົນກະທົບ -->
+                                            <table
+                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            >
+                                                <thead>
+                                                    <tr class="bg-light">
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                            rowspan="2"
+                                                        >
+                                                            <!-- ຊື່ ແລະ ນາມສະກຸນ ຜູ້ທີ່ຖືກກະທົບ -->
+                                                            {{
+                                                                $t(
+                                                                    "affected-person"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                            colspan="2"
+                                                        >
+                                                            {{
+                                                                $t(
+                                                                    "interviewee"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                            rowspan="2"
+                                                        >
+                                                            {{ $t("data-id") }}
+                                                        </th>
+                                                    </tr>
+                                                    <tr class="bg-light">
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                        >
+                                                            {{ $t("fullname") }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                        >
+                                                            {{
+                                                                $t(
+                                                                    "relationship"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="ps-2">
+                                                            1.
+                                                            <span
+                                                                class="ps-2"
+                                                                >{{
+                                                                    affectedForm.affected_fullname_1st
+                                                                }}</span
+                                                            >
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            1.
+                                                            <span
+                                                                class="ps-2"
+                                                                >{{
+                                                                    affectedForm.interviewee_1st
+                                                                }}</span
+                                                            >
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.relationship_1st
+                                                            }}
+                                                        </td>
+                                                        <td
+                                                            class="fw-medium text-center align-middle"
+                                                            rowspan="2"
+                                                        >
+                                                            <span
+                                                                class="fw-bold text-uppercase"
+                                                                >{{
+                                                                    affectedForm.data_id
+                                                                }}</span
+                                                            >
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="ps-2">
+                                                            2.
+                                                            <span
+                                                                class="ps-1"
+                                                                >{{
+                                                                    affectedForm.affected_fullname_2nd
+                                                                }}</span
+                                                            >
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            2.
+                                                            <span
+                                                                class="ps-1"
+                                                                >{{
+                                                                    affectedForm.interviewee_2nd
+                                                                }}</span
+                                                            >
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.relationship_2nd
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <!-- ຂໍ້ມູນຄົວເຮືອນ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        I.
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
                                                         {{
                                                             $t(
-                                                                "affected-person"
+                                                                "basic-family-info"
                                                             )
                                                         }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                        colspan="2"
-                                                    >
-                                                        {{ $t("interviewee") }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                        rowspan="2"
-                                                    >
-                                                        {{ $t("data-id") }}
-                                                    </th>
-                                                </tr>
-                                                <tr class="bg-light">
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
-                                                        {{ $t("fullname") }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
-                                                        {{ $t("relationship") }}
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td class="ps-2">
-                                                        1.
-                                                        <span class="ps-2">{{
-                                                            affectedForm.affected_fullname_1st
-                                                        }}</span>
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        1.
-                                                        <span class="ps-2">{{
-                                                            affectedForm.interviewee_1st
-                                                        }}</span>
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.relationship_1st
-                                                        }}
-                                                    </td>
-                                                    <td
-                                                        class="fw-medium text-center align-middle"
-                                                        rowspan="2"
-                                                    >
-                                                        <span
-                                                            class="fw-bold text-uppercase"
-                                                            >{{
-                                                                affectedForm.data_id
-                                                            }}</span
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <table
+                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            >
+                                                <thead>
+                                                    <tr class="bg-light">
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
                                                         >
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="ps-2">
-                                                        2.
-                                                        <span class="ps-1">{{
-                                                            affectedForm.affected_fullname_2nd
-                                                        }}</span>
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        2.
-                                                        <span class="ps-1">{{
-                                                            affectedForm.interviewee_2nd
-                                                        }}</span>
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.relationship_2nd
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <!-- ຂໍ້ມູນຄົວເຮືອນ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">I.</p>
-                                            </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    {{
-                                                        $t("basic-family-info")
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <table
-                                            class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
-                                        >
-                                            <thead>
-                                                <tr class="bg-light">
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
-                                                        {{ $t("no.") }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
+                                                            {{ $t("no.") }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                        >
+                                                            {{
+                                                                $t(
+                                                                    "household-data-list"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                        >
+                                                            {{
+                                                                $t(
+                                                                    "detail-content"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                        <th
+                                                            scope="col"
+                                                            class="text-center align-middle"
+                                                        >
+                                                            {{
+                                                                $t(
+                                                                    "more-info-remark"
+                                                                )
+                                                            }}
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                            style="width: 50px"
+                                                        >
+                                                            1
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                $t("census-no")
+                                                            }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_census_no
+                                                            }}
+                                                        </td>
+                                                        <td
+                                                            class="ps-2 text-center align-middle"
+                                                            rowspan="7"
+                                                        >
+                                                            {{
+                                                                affectedForm.residence_note
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            2
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("house-no") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_house_no
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            3
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("unit") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_house_unit
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            4
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("village") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_village
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            5
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("district") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_district
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            6
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("province") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_province
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            7
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                $t(
+                                                                    "phone-number"
+                                                                )
+                                                            }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.phone_no
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div
+                                                class="d-flex align-items-center mt-4"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        II.
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
                                                         {{
                                                             $t(
-                                                                "household-data-list"
+                                                                "calculate-compensation"
                                                             )
                                                         }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
-                                                        {{
-                                                            $t("detail-content")
-                                                        }}
-                                                    </th>
-                                                    <th
-                                                        scope="col"
-                                                        class="text-center align-middle"
-                                                    >
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <!-- ແຕ້ມຮູບແບບຜັງປະກອບ -->
+                                            <div
+                                                class="d-flex align-items-center"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.1
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
                                                         {{
                                                             $t(
-                                                                "more-info-remark"
+                                                                "draw-schematic-diagram"
                                                             )
                                                         }}
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                        style="width: 50px"
-                                                    >
-                                                        1
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("census-no") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_census_no
-                                                        }}
-                                                    </td>
-                                                    <td
-                                                        class="ps-2 text-center align-middle"
-                                                        rowspan="7"
-                                                    >
-                                                        {{
-                                                            affectedForm.residence_note
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        2
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("house-no") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_house_no
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        3
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("unit") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_house_unit
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        4
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("village") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_village
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        5
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("district") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_district
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        6
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("province") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.residence_province
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td
-                                                        class="ps-2 text-center"
-                                                    >
-                                                        7
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{ $t("phone-number") }}
-                                                    </td>
-                                                    <td class="ps-2">
-                                                        {{
-                                                            affectedForm.phone_no
-                                                        }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">II.</p>
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    {{
-                                                        $t(
-                                                            "calculate-compensation"
-                                                        )
-                                                    }}
-                                                </p>
+                                            <!-- <div>ແຜນທີ່</div> -->
+                                            <div class="col">
+                                                <div class="card">
+                                                    <div
+                                                        class="card-body"
+                                                        style="
+                                                            height: 18rem;
+                                                            width: 100%;
+                                                        "
+                                                    ></div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <!-- ແຕ້ມຮູບແບບຜັງປະກອບ -->
-                                        <div class="d-flex align-items-center">
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.1</p>
-                                            </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    {{
-                                                        $t(
-                                                            "draw-schematic-diagram"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div>ແຜນທີ່</div>
-                                        <!-- ແຕ້ມຮູບແບບຜັງປະກອບ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.2</p>
-                                            </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    {{ $t("calc-comp-land") }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            <!-- ຄິດໄລ່ຊົດເຊີຍທີ່ດິນ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4 break-page"
                                             >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.2
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        {{
+                                                            $t("calc-comp-land")
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-code"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-dt-code"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-category"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-location"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "land-title-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "affected-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "pay-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "affected-area-m2"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in landDetailFilterData"
+                                                            :key="index"
                                                         >
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t("land-code")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "land-dt-code"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "land-category"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t("land-type")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "land-location"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "land-title-type"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "affected-type"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("pay-type") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "affected-area-m2"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in landDetailFilterData"
-                                                        :key="index"
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.land_code
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.land_dt_code
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.land_category
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.land_type
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.location
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.docs_type
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.com_type
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.pay_type
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.affected_area
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        class="table-light border border-dark"
                                                     >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.land_code }}
-                                                        </td>
-                                                        <td>
-                                                            {{
-                                                                item.land_dt_code
-                                                            }}
-                                                        </td>
-                                                        <td>
-                                                            {{
-                                                                item.land_category
-                                                            }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.land_type }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.location }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.docs_type }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.com_type }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.pay_type }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.affected_area
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="11"
-                                                            class="fw-bold"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    landTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ຄິດໄລ່ຊົດເຊີຍຕົ້ນໄມ້ກະສິກໍາ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.3</p>
+                                                        <tr>
+                                                            <td
+                                                                colspan="11"
+                                                                class="fw-bold"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        landTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    {{
-                                                        $t(
-                                                            "calc-comp-tree-agriculture"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            <!-- ຄິດໄລ່ຊົດເຊີຍຕົ້ນໄມ້ກະສິກໍາ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
                                             >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.3
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-tree-agriculture"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "tree-cate"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "tree-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{ $t("type") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{ $t("unit") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{ $t("qty") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category.startsWith(
+                                                                        'ຕົ້ນໄມ້ກະສິກຳ'
+                                                                    )
+                                                            )"
+                                                            :key="index"
                                                         >
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t("tree-cate")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t("tree-type")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("type") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("unit") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("qty") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category.startsWith(
-                                                                    'ຕົ້ນໄມ້ກະສິກຳ'
-                                                                )
-                                                        )"
-                                                        :key="index"
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.category
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{ item.item }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.type }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.unit }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.qty
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category.startsWith(
+                                                                        'ຕົ້ນໄມ້ກະສິກຳ'
+                                                                    )
+                                                            ).length > 0
+                                                        "
+                                                        class="table-light border border-dark"
                                                     >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.category }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.item }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.type }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.unit }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.qty
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category.startsWith(
-                                                                    'ຕົ້ນໄມ້ກະສິກຳ'
-                                                                )
-                                                        ).length > 0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="7"
-                                                            class="fw-bold"
-                                                        >
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    agriculturalTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="9"
-                                                            class="fw-medium text-center text-danger text-danger"
-                                                        >
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ປະເພດຕົໍ້ນໄມ້ອຸດສະຫະກໍາ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.4</p>
-                                            </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດຕົ້ນໄມ້ອຸດສາຫະກໍາ -->
-                                                    {{
-                                                        $t(
-                                                            "calc-comp-tree-industry"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
-                                            >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
-                                                        >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ໝວດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-cate")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-type")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດ -->
-                                                            {{ $t("type") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຫົວໜ່ວຍ -->
-                                                            {{ $t("unit") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຈຳນວນ -->
-                                                            {{ $t("qty") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາ -->
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ຕົ້ນໄມ້ອຸດສາຫະກຳ'
-                                                        )"
-                                                        :key="index"
+                                                        <tr>
+                                                            <td
+                                                                colspan="7"
+                                                                class="fw-bold"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        agriculturalTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
                                                     >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.category }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.item }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.type }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.unit }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.qty
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ຕົ້ນໄມ້ອຸດສາຫະກຳ'
-                                                        ).length > 0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="7"
-                                                            class="fw-bold"
-                                                        >
-                                                            <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    industrialTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="9"
-                                                            class="fw-medium text-center text-danger text-danger"
-                                                        >
-                                                            <!-- ບໍ່ມີລາຍການ -->
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ປະເພດພືດທາດແປ້ງ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.5</p>
+                                                        <tr>
+                                                            <td
+                                                                colspan="9"
+                                                                class="fw-medium text-center text-danger text-danger"
+                                                            >
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດພືດທາດແປ້ງ -->
-                                                    {{
-                                                        $t(
-                                                            "calc-comp-starch-plant"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            <!-- ປະເພດຕົໍ້ນໄມ້ອຸດສະຫະກໍາ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
                                             >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.4
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດຕົ້ນໄມ້ອຸດສາຫະກຳ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-tree-industry"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ໝວດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-cate"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດ -->
+                                                                {{ $t("type") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຫົວໜ່ວຍ -->
+                                                                {{ $t("unit") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຈຳນວນ -->
+                                                                {{ $t("qty") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຄາ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ຕົ້ນໄມ້ອຸດສາຫະກຳ'
+                                                            )"
+                                                            :key="index"
                                                         >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ໝວດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-cate")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-type")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດ -->
-                                                            {{ $t("type") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຫົວໜ່ວຍ -->
-                                                            {{ $t("unit") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຈຳນວນ -->
-                                                            {{ $t("qty") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາ -->
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ພືດທາດແປ້ງ'
-                                                        )"
-                                                        :key="index"
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.category
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{ item.item }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.type }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.unit }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.qty
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ຕົ້ນໄມ້ອຸດສາຫະກຳ'
+                                                            ).length > 0
+                                                        "
+                                                        class="table-light border border-dark"
                                                     >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.category }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.item }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.type }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.unit }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.qty
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ພືດທາດແປ້ງ'
-                                                        ).length > 0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="7"
-                                                            class="fw-bold"
-                                                        >
-                                                            <!-- ລວມມູນຄ່່າລາຍການທັງໝົດ -->
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    starchPlantTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="9"
-                                                            class="fw-medium text-center text-danger text-danger"
-                                                        >
-                                                            <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ປະເພດໄມ້ປ່ອງ ໂກນເຜ ີ່ງ ແລະ ພືດລົໍ້ມລຸກຊະນິດອືີ່ນໆ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.6</p>
-                                            </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກຊະນິດອື່ນໆ -->
-                                                    {{
-                                                        $t(
-                                                            "calc-comp-bamboo-woody-plant"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
-                                            >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
-                                                        >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ໝວດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-cate")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດຕົ້ນໄມ້ -->
-                                                            {{
-                                                                $t("tree-type")
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ປະເພດ -->
-                                                            {{ $t("type") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຫົວໜ່ວຍ -->
-                                                            {{ $t("unit") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຈຳນວນ -->
-                                                            {{ $t("qty") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາ -->
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ'
-                                                        )"
-                                                        :key="index"
+                                                        <tr>
+                                                            <td
+                                                                colspan="7"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        industrialTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
                                                     >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.category }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.item }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.type }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.unit }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.qty
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        treePlantFilterData.filter(
-                                                            (e) =>
-                                                                e.category ==
-                                                                'ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ'
-                                                        ).length > 0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="7"
-                                                            class="fw-bold"
-                                                        >
-                                                            <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    bambooOtherTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="9"
-                                                            class="fw-medium text-center text-danger"
-                                                        >
-                                                            <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ຜົນຜະລິດເຂົ້າ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.7</p>
+                                                        <tr>
+                                                            <td
+                                                                colspan="9"
+                                                                class="fw-medium text-center text-danger text-danger"
+                                                            >
+                                                                <!-- ບໍ່ມີລາຍການ -->
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    <!-- ຄິດໄລ່ຊົດເຊີຍຜົນຜະລິດເຂົ້າ -->
-                                                    {{
-                                                        $t(
-                                                            "calc-comp-rice-produce"
-                                                        )
-                                                    }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                            <!-- ປະເພດພືດທາດແປ້ງ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
                                             >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.5
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດພືດທາດແປ້ງ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-starch-plant"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ໝວດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-cate"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດ -->
+                                                                {{ $t("type") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຫົວໜ່ວຍ -->
+                                                                {{ $t("unit") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຈຳນວນ -->
+                                                                {{ $t("qty") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຄາ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ພືດທາດແປ້ງ'
+                                                            )"
+                                                            :key="index"
                                                         >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.category
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{ item.item }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.type }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.unit }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.qty
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ພືດທາດແປ້ງ'
+                                                            ).length > 0
+                                                        "
+                                                        class="table-light border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="7"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມມູນຄ່່າລາຍການທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        starchPlantTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="9"
+                                                                class="fw-medium text-center text-danger text-danger"
+                                                            >
+                                                                <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                            <!-- ປະເພດໄມ້ປ່ອງ ໂກນເຜ ີ່ງ ແລະ ພືດລົໍ້ມລຸກຊະນິດອືີ່ນໆ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.6
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກຊະນິດອື່ນໆ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-bamboo-woody-plant"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ໝວດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-cate"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດຕົ້ນໄມ້ -->
+                                                                {{
+                                                                    $t(
+                                                                        "tree-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດ -->
+                                                                {{ $t("type") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຫົວໜ່ວຍ -->
+                                                                {{ $t("unit") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຈຳນວນ -->
+                                                                {{ $t("qty") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຄາ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ'
+                                                            )"
+                                                            :key="index"
                                                         >
-                                                            <!-- ປະເພດຜົນຜະລິດ-->
-                                                            {{
-                                                                $t("rice-field")
-                                                            }}
-                                                        </th>
-                                                        <!-- <th
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.category
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{ item.item }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.type }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.unit }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.qty
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            treePlantFilterData.filter(
+                                                                (e) =>
+                                                                    e.category ==
+                                                                    'ໄມ້ປ່ອງ ແລະ ພືດລົ້ມລຸກ'
+                                                            ).length > 0
+                                                        "
+                                                        class="table-light border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="7"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        bambooOtherTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="9"
+                                                                class="fw-medium text-center text-danger"
+                                                            >
+                                                                <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                            <!-- ຜົນຜະລິດເຂົ້າ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.7
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ຄິດໄລ່ຊົດເຊີຍຜົນຜະລິດເຂົ້າ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-rice-produce"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດຜົນຜະລິດ-->
+                                                                {{
+                                                                    $t(
+                                                                        "rice-field"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <!-- <th
                                                             scope="col"
                                                             class="text-center align-middle text-wrap"
                                                         >
@@ -2278,373 +2547,1077 @@
                                                                 )
                                                             }}
                                                         </th> -->
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ໄລ່ຍະຟື້ນຟູ (ປີ) -->
+                                                                {{
+                                                                    $t(
+                                                                        "recovery-period-year"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ເນື້ອທີ່ (ມ2) -->
+                                                                {{
+                                                                    $t(
+                                                                        "actual-area-m2"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ເນື້ອທີ່ (ເຮັກຕາ) -->
+                                                                ຜົນຜະລິດຕົວຈິງ
+                                                                (ໂຕນ)
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຄາເຂົ້າ (ກີບ/ໂຕນ) -->
+                                                                {{
+                                                                    $t(
+                                                                        "rice-price-ton"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in riceProductFilterData"
+                                                            :key="index"
                                                         >
-                                                            <!-- ໄລ່ຍະຟື້ນຟູ (ປີ) -->
-                                                            {{
-                                                                $t(
-                                                                    "recovery-period-year"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ເນື້ອທີ່ (ມ2) -->
-                                                            {{
-                                                                $t(
-                                                                    "actual-area-m2"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ເນື້ອທີ່ (ເຮັກຕາ) -->
-                                                            ຜົນຜະລິດຕົວຈິງ (ໂຕນ)
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາເຂົ້າ (ກີບ/ໂຕນ) -->
-                                                            {{
-                                                                $t(
-                                                                    "rice-price-ton"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in riceProductFilterData"
-                                                        :key="index"
-                                                    >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{
-                                                                item.rice_field
-                                                            }}
-                                                        </td>
-                                                        <!-- <td class="text-center">
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.rice_field
+                                                                }}
+                                                            </td>
+                                                            <!-- <td class="text-center">
                                                             {{
                                                                 item.yield_ton_ha_year
                                                             }}
                                                         </td> -->
-                                                        <td class="text-center">
-                                                            {{
-                                                                item.recovery_period_year
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.actual_area_m2
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                parseFloat(
-                                                                    item.yield_ton_year
-                                                                ).toFixed(4)
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.rice_price_ton
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        riceProductFilterData.length >
-                                                        0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="6"
-                                                            class="fw-bold"
-                                                        >
-                                                            <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
-                                                            {{
-                                                                $t(
-                                                                    "total-amount"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    riceProductTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="8"
-                                                            class="fw-medium text-center text-danger"
-                                                        >
-                                                            <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <!-- ສິ່ງປຸກສ້າງ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">2.8</p>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{
+                                                                    item.recovery_period_year
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.actual_area_m2
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    parseFloat(
+                                                                        item.yield_ton_year
+                                                                    ).toFixed(4)
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.rice_price_ton
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            riceProductFilterData.length >
+                                                            0
+                                                        "
+                                                        class="table-light border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="6"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        riceProductTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="8"
+                                                                class="fw-medium text-center text-danger"
+                                                            >
+                                                                <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </div>
-                                            <div class="ms-3">
-                                                <p class="mb-1 fw-semibold">
-                                                    <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດສິ່ງປຸກສ້າງ -->
+                                            <!-- ສິ່ງປຸກສ້າງ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        2.8
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ຄິດໄລ່ຊົດເຊີຍປະເພດສິ່ງປຸກສ້າງ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-building"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ປະເພດສິ່ງປຸກສ້າງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "build-type"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຍການສິ່ງປຸກສ້າງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "title-tab-building"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຫົວໜ່ວຍ -->
+                                                                {{ $t("unit") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ຈຳນວນ -->
+                                                                {{ $t("qty") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຄາ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-price"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            v-for="(
+                                                                item, index
+                                                            ) in buildingDetailFilterData"
+                                                            :key="index"
+                                                        >
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ index + 1 }}
+                                                            </td>
+                                                            <td>
+                                                                {{
+                                                                    item.building_type
+                                                                }}
+                                                            </td>
+                                                            <td>
+                                                                {{ item.item }}
+                                                            </td>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                {{ item.unit }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                                v-if="
+                                                                    item.unit ==
+                                                                    [
+                                                                        'ມຍ',
+                                                                        'ຊຸດ',
+                                                                        'ຂຸມ',
+                                                                        'ຈຸດ',
+                                                                        'ເສົາ',
+                                                                        'ລຳ',
+                                                                        'ຫຼັກ',
+                                                                        'ແຜ່ນ',
+                                                                        'ຕີນ',
+                                                                        'ໂຕ',
+                                                                    ]
+                                                                "
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.length_m
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                                v-if="
+                                                                    item.unit ==
+                                                                    'ມ2'
+                                                                "
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.area_m2
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                                v-if="
+                                                                    item.unit ==
+                                                                    'ມ3'
+                                                                "
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.volume_m3
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.length_m
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.unit_price
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        item.amount
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        v-if="
+                                                            buildingDetailFilterData.length >
+                                                            0
+                                                        "
+                                                        class="table-light border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="6"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-amount"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        buildingTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tfoot
+                                                        v-else
+                                                        class="border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="8"
+                                                                class="fw-medium text-center text-danger"
+                                                            >
+                                                                <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
+                                                                {{
+                                                                    $t(
+                                                                        "no-items"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+
+                                            <!-- ສັງລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
+                                            <div
+                                                class="d-flex align-items-center mt-4 break-page"
+                                            >
+                                                <div>
+                                                    <p class="mb-1 fw-bold">
+                                                        III.
+                                                    </p>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <p class="mb-1 fw-semibold">
+                                                        <!-- ລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
+                                                        {{
+                                                            $t(
+                                                                "calc-comp-summarize-total"
+                                                            )
+                                                        }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                >
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຍການ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-item"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                1
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍທີ່ດິນຖືກຜົນກະທົບ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-land-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        landTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                2
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ກະສິກຳ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-tree-agri-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        agriculturalTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                3
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ອຸດສາຫະກຳ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-tree-indus-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        industrialTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                4
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດພືດທາດແປ້ງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-starch-plant-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        starchPlantTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                5
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດໄມ້ປ່ອງ ໂກນເຜີ່ງ ແລະ ພືດລົ້ມລຸກຊະນິດອື່ນໆ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-bamboo-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        bambooOtherTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                6
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍຜົນຜະລິດເຂົ້າ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-rice-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        riceProductTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                7
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດສິ່ງປຸກສ້າງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-build-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        buildingTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        class="table-light border border-dark"
+                                                    >
+                                                        <tr>
+                                                            <td
+                                                                colspan="2"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມການຊົດເຊີຍທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-calc-compensation"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        landTotal +
+                                                                            agriculturalTotal +
+                                                                            industrialTotal +
+                                                                            starchPlantTotal +
+                                                                            bambooOtherTotal +
+                                                                            riceProductTotal +
+                                                                            buildingTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                            <div class="mt-3">
+                                                <p>
+                                                    ມູນຄ່າທັງໝົດເປັນຕົວໜັງສື:
+                                                    <span class="fw-bold">{{
+                                                        totalNumber2word()
+                                                    }}</span>
+                                                </p>
+                                                <!-- <p>
+                                                    ຂ້າພະເຈົ້າຂໍຢັ້ງຢືນວ່າ
+                                                    ຈຳນວນເງິນທີ່ທາງໂຄງການຊົດເຊີຍໃຫ້ແມ່ນຖືກຕ້ອງຕາມການຂື້ນທະບຽນຊັບສິນທີ່ຖືກຜົນກະທົບທັງໝົດຕາມຫົວໜ່ວຍລາຄາຊົດເຊີຍທີ່ໄດ້ກຳນົດໄວ້ໃນຂໍ້ຕົກລົງສະບັບທີ:
+                                                    .........................................
+                                                </p>
+                                                <p>
+                                                    ວັນທີ່ໄດ້ຮັບເງິນຊົດເຊີຍ
+                                                    ............../............../.....................
+                                                </p> -->
+                                                <p>
+                                                    ໝາຍເຫດ:
+                                                    ຂໍ້ມູນລາຍລະອຽດເບິ່ງເອກະສານຄັດຕິດມາພ້ອມນີ້
+                                                </p>
+                                                <p>
+                                                    ການຊົດເຊີຍອີງຕາມຂໍ້ຕົກລົງຂອງທ່ານເຈົ້າແຂວງ
+                                                    {{ $t("province") }}
                                                     {{
-                                                        $t("calc-comp-building")
+                                                        affectedForm.residence_province
                                                     }}
+                                                    ສະບັບເລກທີ 834/ຈຂ.ສວ,
+                                                    ລົງວັນທີ 3 ມິຖຸນາ 2025
+                                                </p>
+                                                <p>
+                                                    ຂໍ້ມູນຊັບສິນ ແລະ
+                                                    ມູນຄ່າຊົດເຊີຍຂ້າງເທິງນີ້
+                                                    ແມ່ນໄດ້ອ່ານຜ່ານເຈົ້າຂອງຊັບສິນ
+                                                    ແລະ
+                                                    ໄດ້ຕົກລົງເຫັນດີເປັນເອກະພາບກັນແລ້ວ.
+                                                    ດັ່ງນັ້ນ,
+                                                    ຈິ່ງໄດ້ເຮັດເອກະສານສະບັບນີ້ໄວ້ເພື່ອເປັນຫຼັກຖານ
+                                                    ແລະ
+                                                    ມີຜົນສັກສິດນຳໃຊ້ໄດ້ນັບແຕ່ມື້ລົງລາຍເຊັນເປັນຕົ້ນໄປ.
                                                 </p>
                                             </div>
+                                            <div class="mt-3">
+                                                <div class="row mt-4">
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ພະແນກສັງຄົມ ແລະ
+                                                            ສິ່ງແວດລ້ອມ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຜູ້ກວດກາ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຜູ້ຄິດໄລ່
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-4">
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ນາຍບ້ານ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ວິຊາການຊີ້ນຳພາກສະໜາມເມືອງ/ແຂວງ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ນາຍບ້ານ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="table-responsive">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ -->
+                            <div
+                                class="d-flex justify-content-end align-items-center p-1"
+                            >
+                                <button
+                                    @click="printCompensationForm()"
+                                    class="btn btn-success"
+                                >
+                                    <i
+                                        class="ri-printer-fill text-white fs-16"
+                                    ></i
+                                    >&nbsp;&nbsp;{{ $t("print") }}
+                                </button>
+                            </div>
+
+                            <div
+                                class="tab-pane"
+                                id="detail-content7"
+                                role="tabpanel"
+                            >
+                                <div
+                                    class="overflow-auto"
+                                    style="height: calc(100vh - 15rem)"
+                                >
+                                    <div id="print-area-compensation-form">
+                                        <div
+                                            class="card-header border-bottom-0"
+                                        >
+                                            <div
+                                                class="row justify-content-center"
+                                            >
+                                                <div
+                                                    class="row align-items-center"
+                                                >
+                                                    <img
+                                                        class="mx-auto mb-2"
+                                                        src="/public/assets/images/laos.png"
+                                                        alt=""
+                                                        style="
+                                                            width: auto;
+                                                            height: 74px;
+                                                        "
+                                                    />
+                                                </div>
+                                                <div class="text-center">
+                                                    <h6>
+                                                        ສາທາລະນະລັດ ປະຊາທິປະໄຕ
+                                                        ປະຊາຊົນລາວ
+                                                    </h6>
+                                                    <h6>
+                                                        ສັນຕິພາບ ເອກະລາດ
+                                                        ປະຊາທິປະໄຕ ເອກະພາບ
+                                                        ວັດທະນະຖາວອນ
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <img
+                                                    class="mb-1"
+                                                    src="/public/assets/images/xtppl-thermal-logo.png"
+                                                    alt=""
+                                                    style="
+                                                        width: auto;
+                                                        height: 45px;
+                                                    "
+                                                />
+                                            </div>
+                                            <div class="row text-center">
+                                                <h4>ໃບຢັ້ງຢືນ</h4>
+                                                <h6>
+                                                    ການຮັບເງິນຄ່າຊົດເຊີຍຜົນກະທົບຈາກການກໍ່ສ້າງສາຍສົ່ງໄຟຟ້າແຮງສູງ
+                                                    500 ກິໂລໂວ່ນ (XTPPL)
+                                                </h6>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- ຂໍ້ມູນລາຍລະອຽດຄອບຄົວ -->
                                             <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
+                                                class="table table-hover table-responsive table-sm"
                                             >
                                                 <thead>
                                                     <tr class="bg-light">
                                                         <th
                                                             scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                            style="width: 50px"
                                                         >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
+                                                            ລຳດັບ
                                                         </th>
                                                         <th
                                                             scope="col"
-                                                            class="text-center align-middle text-wrap"
                                                         >
-                                                            <!-- ປະເພດສິ່ງປຸກສ້າງ -->
-                                                            {{
-                                                                $t("build-type")
-                                                            }}
+                                                            ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ/ຜູ້ໃຫ້ສຳພາດ
                                                         </th>
                                                         <th
                                                             scope="col"
-                                                            class="text-center align-middle text-wrap"
                                                         >
-                                                            <!-- ລາຍການສິ່ງປຸກສ້າງ -->
-                                                            {{
-                                                                $t(
-                                                                    "title-tab-building"
-                                                                )
-                                                            }}
+                                                            ລາຍລະອຽດ/ເນື້ອໃນ
                                                         </th>
                                                         <th
                                                             scope="col"
-                                                            class="text-center align-middle text-wrap"
+                                                            class="text-center align-middle"
                                                         >
-                                                            <!-- ຫົວໜ່ວຍ -->
-                                                            {{ $t("unit") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ຈຳນວນ -->
-                                                            {{ $t("qty") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຄາ -->
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-price"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
+                                                            ຮູບພາບ
                                                         </th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr
-                                                        v-for="(
-                                                            item, index
-                                                        ) in buildingDetailFilterData"
-                                                        :key="index"
-                                                    >
-                                                        <td class="text-center">
-                                                            {{ index + 1 }}
-                                                        </td>
-                                                        <td>
-                                                            {{
-                                                                item.building_type
-                                                            }}
-                                                        </td>
-                                                        <td>
-                                                            {{ item.item }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            {{ item.unit }}
-                                                        </td>
+                                                    <tr>
                                                         <td
-                                                            class="text-end"
-                                                            v-if="
-                                                                item.unit ==
-                                                                'ມຍ'
-                                                            "
+                                                            class="ps-2 text-center"
+                                                            style="width: 50px"
                                                         >
+                                                            1
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            ລະຫັດຄົວເຮືອນ
+                                                        </td>
+                                                        <td class="ps-2">
                                                             {{
-                                                                store.numInt(
-                                                                    item.length_m
-                                                                )
+                                                                affectedForm.data_id
                                                             }}
                                                         </td>
                                                         <td
-                                                            class="text-end"
-                                                            v-if="
-                                                                item.unit ==
-                                                                'ມ2'
-                                                            "
+                                                            class="ps-2 text-center align-middle"
+                                                            rowspan="7"
                                                         >
-                                                            {{
-                                                                store.numInt(
-                                                                    item.area_m2
-                                                                )
-                                                            }}
+                                                            ສະແດງຮູບພາບ
                                                         </td>
+                                                    </tr>
+                                                    <tr>
                                                         <td
-                                                            class="text-end"
-                                                            v-if="
-                                                                item.unit ==
-                                                                'ມ3'
-                                                            "
+                                                            class="ps-2 text-center"
                                                         >
-                                                            {{
-                                                                store.numInt(
-                                                                    item.volume_m3
-                                                                )
-                                                            }}
+                                                            2
                                                         </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    item.unit_price
-                                                                )
-                                                            }}
+                                                        <td class="ps-2">
+                                                            ຊື່ຜົວ
                                                         </td>
-                                                        <td class="text-end">
+                                                        <td class="ps-2">
                                                             {{
-                                                                store.numInt(
-                                                                    item.amount
-                                                                )
+                                                                affectedForm.interviewee_1st
                                                             }}
                                                         </td>
                                                     </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    v-if="
-                                                        buildingDetailFilterData.length >
-                                                        0
-                                                    "
-                                                    class="table-light border border-dark"
-                                                >
                                                     <tr>
                                                         <td
-                                                            colspan="6"
-                                                            class="fw-bold"
+                                                            class="ps-2 text-center"
                                                         >
-                                                            <!-- ລວມມູນຄ່າລາຍການທັງໝົດ -->
+                                                            3
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            ຊື່ເມຍ
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.interviewee_2nd
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            4
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("village") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_village
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            5
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("district") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_district
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            6
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{ $t("province") }}
+                                                        </td>
+                                                        <td class="ps-2">
+                                                            {{
+                                                                affectedForm.residence_province
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                    <!-- <tr>
+                                                        <td
+                                                            class="ps-2 text-center"
+                                                        >
+                                                            7
+                                                        </td>
+                                                        <td class="ps-2">
                                                             {{
                                                                 $t(
-                                                                    "total-amount"
+                                                                    "phone-number"
                                                                 )
                                                             }}
                                                         </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
+                                                        <td class="ps-2">
                                                             {{
-                                                                store.numInt(
-                                                                    buildingTotal
-                                                                )
+                                                                affectedForm.phone_no
                                                             }}
                                                         </td>
-                                                    </tr>
-                                                </tfoot>
-                                                <tfoot
-                                                    v-else
-                                                    class="border border-dark"
-                                                >
-                                                    <tr>
-                                                        <td
-                                                            colspan="8"
-                                                            class="fw-medium text-center text-danger"
-                                                        >
-                                                            <!-- ບໍ່ມີລາຍການຂໍ້ມູນ -->
-                                                            {{ $t("no-items") }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
+                                                    </tr> -->
+                                                </tbody>
                                             </table>
-                                        </div>
-
-                                        <!-- ສັງລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
-                                        <div
-                                            class="d-flex align-items-center mt-4"
-                                        >
-                                            <div>
-                                                <p class="mb-1 fw-bold">III.</p>
-                                            </div>
-                                            <div class="ms-3">
+                                            <!-- ສັງລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
+                                            <div
+                                                class="d-flex align-items-center mt-2"
+                                            >
                                                 <p class="mb-1 fw-semibold">
-                                                    <!-- ສັງລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
+                                                    <!-- ລວມມູນຄ່າການຊົດເຊີຍທັງໝົດ -->
                                                     {{
                                                         $t(
                                                             "calc-comp-summarize-total"
@@ -2652,338 +3625,386 @@
                                                     }}
                                                 </p>
                                             </div>
-                                        </div>
-                                        <div class="table-responsive">
-                                            <table
-                                                class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
-                                            >
-                                                <thead>
-                                                    <tr class="bg-light">
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle"
-                                                            style="width: 50px"
-                                                        >
-                                                            <!-- ລຳດັບ -->
-                                                            {{ $t("no.") }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ລາຍການ -->
-                                                            {{
-                                                                $t(
-                                                                    "sub-table-head-item"
-                                                                )
-                                                            }}
-                                                        </th>
-                                                        <th
-                                                            scope="col"
-                                                            class="text-center align-middle text-wrap"
-                                                        >
-                                                            <!-- ມູນຄ່າ -->
-                                                            {{ $t("amount") }}
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            1
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍທີ່ດິນຖືກຜົນກະທົບ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-land-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    landTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            2
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ກະສິກຳ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-tree-agri-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    agriculturalTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            3
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ອຸດສາຫະກໍາ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-tree-indus-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    industrialTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            4
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍປະເພດພືດທາດແປ້ງ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-starch-plant-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    starchPlantTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            5
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍປະເພດໄມ້ປ່ອງ ໂກນເຜີ່ງ ແລະ ພືດລົ້ມລຸກຊະນິດອື່ນໆ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-bamboo-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    bambooOtherTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            6
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍຜົນຜະລິດເຂົ້າ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-rice-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    riceProductTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="text-center">
-                                                            7
-                                                        </td>
-                                                        <td>
-                                                            <!-- ຄ່າຊົດເຊີຍປະເພດສິ່ງປຸກສ້າງ -->
-                                                            {{
-                                                                $t(
-                                                                    "calc-comp-build-value"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td class="text-end">
-                                                            {{
-                                                                store.numInt(
-                                                                    buildingTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tfoot
-                                                    class="table-light border border-dark"
+                                            <div class="table-responsive">
+                                                <table
+                                                    class="table align-middle table-bordered table-sm table-nowrap border-dark mb-0"
                                                 >
-                                                    <tr>
-                                                        <td
-                                                            colspan="2"
-                                                            class="fw-bold"
-                                                        >
-                                                            <!-- ລວມການຊົດເຊີຍທັງໝົດ -->
-                                                            {{
-                                                                $t(
-                                                                    "total-calc-compensation"
-                                                                )
-                                                            }}
-                                                        </td>
-                                                        <td
-                                                            class="fw-bold text-end"
-                                                        >
-                                                            {{
-                                                                store.numInt(
-                                                                    landTotal +
-                                                                        agriculturalTotal +
-                                                                        industrialTotal +
-                                                                        starchPlantTotal +
-                                                                        bambooOtherTotal +
-                                                                        riceProductTotal +
+                                                    <thead>
+                                                        <tr class="bg-light">
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle"
+                                                                style="
+                                                                    width: 50px;
+                                                                "
+                                                            >
+                                                                <!-- ລຳດັບ -->
+                                                                {{ $t("no.") }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ລາຍການ -->
+                                                                {{
+                                                                    $t(
+                                                                        "sub-table-head-item"
+                                                                    )
+                                                                }}
+                                                            </th>
+                                                            <th
+                                                                scope="col"
+                                                                class="text-center align-middle text-wrap"
+                                                            >
+                                                                <!-- ມູນຄ່າ -->
+                                                                {{
+                                                                    $t("amount")
+                                                                }}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                1
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍທີ່ດິນຖືກຜົນກະທົບ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-land-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        landTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                2
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ກະສິກຳ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-tree-agri-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        agriculturalTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                3
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດຕົ້ນໄມ້ອຸດສາຫະກຳ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-tree-indus-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        industrialTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                4
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດພືດທາດແປ້ງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-starch-plant-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        starchPlantTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                5
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດໄມ້ປ່ອງ ໂກນເຜີ່ງ ແລະ ພືດລົ້ມລຸກຊະນິດອື່ນໆ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-bamboo-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        bambooOtherTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                6
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍຜົນຜະລິດເຂົ້າ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-rice-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        riceProductTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td
+                                                                class="text-center"
+                                                            >
+                                                                7
+                                                            </td>
+                                                            <td>
+                                                                <!-- ຄ່າຊົດເຊີຍປະເພດສິ່ງປຸກສ້າງ -->
+                                                                {{
+                                                                    $t(
+                                                                        "calc-comp-build-value"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
                                                                         buildingTotal
-                                                                )
-                                                            }}
-                                                        </td>
-                                                    </tr>
-                                                </tfoot>
-                                            </table>
-                                        </div>
-                                        <div class="mt-3">
-                                            <p class="fw-bold">
-                                                ມູນຄ່າທັງໝົດເປັນຕົວໜັງສື:
-                                                <span></span>
-                                            </p>
-                                            <p>
-                                                ໝາຍເຫດ:
-                                                ຂໍ້ມູນລະອຽດເບິ່ງເອກະສານຄັດຕິດ
-                                            </p>
-                                            <p>
-                                                ຂໍ້ມູນຊັບສິນ ແລະ
-                                                ມູນຄ່າຊົດເຊີຍຂ້າງເທິງນີ້
-                                                ແມ່ນໄດ້ອ່ານຜ່ານເຈົ້າຂອງຊັບສິນ
-                                                ແລະ
-                                                ໄດ້ຕົກລົງເຫັນດີເປັນເອກະພາບກັນແລ້ວ.
-                                                ດັ່ງນັ້ນ,
-                                                ຈິ່ງໄດ້ເຮັດເອກະສານສະບັບນີ້ໄວ້ເພື່ອເປັນຫຼັກຖານ
-                                                ແລະ
-                                                ມີຜົນສັກສິດນຳໃຊ້ໄດ້ນັບແຕ່ມື້ລົງລາຍເຊັນເປັນຕົ້ນໄປ.
-                                            </p>
-                                        </div>
-                                        <div class="mt-3">
-                                            <div class="row">
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot
+                                                        class="table-light border border-dark"
                                                     >
-                                                        ເຈົ້າຂອງຊັບສິນ
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ຜູ້ກວດກາ
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ຜູ້ຄິດໄລ່
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
+                                                        <tr>
+                                                            <td
+                                                                colspan="2"
+                                                                class="fw-bold"
+                                                            >
+                                                                <!-- ລວມການຊົດເຊີຍທັງໝົດ -->
+                                                                {{
+                                                                    $t(
+                                                                        "total-calc-compensation"
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                            <td
+                                                                class="fw-bold text-end"
+                                                            >
+                                                                {{
+                                                                    store.numInt(
+                                                                        landTotal +
+                                                                            agriculturalTotal +
+                                                                            industrialTotal +
+                                                                            starchPlantTotal +
+                                                                            bambooOtherTotal +
+                                                                            riceProductTotal +
+                                                                            buildingTotal
+                                                                    )
+                                                                }}
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
                                             </div>
-                                            <div class="row">
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ຫ້ອງວ່າການປົກຄອງເມືອງ
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ພະແນກ ສັງຄົມ ແລະ
-                                                        ສິ່ງແວດລ້ອມ
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ນາຍບ້ານ
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
-                                                    </div>
-                                                </div>
+                                            <div class="mt-3">
+                                                <p>
+                                                    ມູນຄ່າທັງໝົດເປັນຕົວໜັງສື:
+                                                    <span class="fw-bold">{{
+                                                        totalNumber2word()
+                                                    }}</span>
+                                                </p>
+                                                <p>
+                                                    ຂ້າພະເຈົ້າຂໍຢັ້ງຢືນວ່າ
+                                                    ຈຳນວນເງິນທີ່ທາງໂຄງການຊົດເຊີຍໃຫ້ແມ່ນຖືກຕ້ອງຕາມການຂື້ນທະບຽນຊັບສິນທີ່ຖືກຜົນກະທົບທັງໝົດຕາມຫົວໜ່ວຍລາຄາຊົດເຊີຍທີ່ໄດ້ກຳນົດໄວ້ໃນຂໍ້ຕົກລົງສະບັບທີ:
+                                                    .........................................
+                                                </p>
+                                                <p>
+                                                    ວັນທີ່ໄດ້ຮັບເງິນຊົດເຊີຍ
+                                                    ............../............../.....................
+                                                </p>
+                                                <!-- <p>
+                                                    ໝາຍເຫດ:
+                                                    ຂໍ້ມູນລາຍລະອຽດເບິ່ງເອກະສານຄັດຕິດມາພ້ອມນີ້
+                                                </p>
+                                                <p>
+                                                    ການຊົດເຊີຍອີງຕາມຂໍ້ຕົກລົງຂອງທ່ານເຈົ້າແຂວງ
+                                                    {{ $t("province") }}
+                                                    {{
+                                                        affectedForm.residence_province
+                                                    }}
+                                                    ສະບັບເລກທີ 834/ຈຂ.ສວ,
+                                                    ລົງວັນທີ 3 ມິຖຸນາ 2025
+                                                </p>
+                                                <p>
+                                                    ຂໍ້ມູນຊັບສິນ ແລະ
+                                                    ມູນຄ່າຊົດເຊີຍຂ້າງເທິງນີ້
+                                                    ແມ່ນໄດ້ອ່ານຜ່ານເຈົ້າຂອງຊັບສິນ
+                                                    ແລະ
+                                                    ໄດ້ຕົກລົງເຫັນດີເປັນເອກະພາບກັນແລ້ວ.
+                                                    ດັ່ງນັ້ນ,
+                                                    ຈິ່ງໄດ້ເຮັດເອກະສານສະບັບນີ້ໄວ້ເພື່ອເປັນຫຼັກຖານ
+                                                    ແລະ
+                                                    ມີຜົນສັກສິດນຳໃຊ້ໄດ້ນັບແຕ່ມື້ລົງລາຍເຊັນເປັນຕົ້ນໄປ.
+                                                </p> -->
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-4"></div>
-                                                <div class="col-md-4">
-                                                    <p
-                                                        class="text-center fw-bold fs-16"
-                                                    >
-                                                        ກອງເລຂາ(RMU)
-                                                    </p>
-                                                    <div class="card">
-                                                        <div
-                                                            class="card-body"
-                                                            style="height: 9rem"
-                                                        ></div>
+                                            <div class="mt-3">
+                                                <div class="row mt-4">
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຢັ້ງຢືນໂດຍນາຍບ້ານ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຢັ້ງຢືນໂດຍວິຊາການພາກລັດ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຜູ້ມອບເງິນ(ບໍລິສັດ)
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ເຈົ້າຂອງຊັບສິນ
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4"></div>
+                                                <div class="row mt-4">
+                                                    <div class="col"></div>
+                                                    <div class="col">
+                                                        <p
+                                                            class="text-center fw-bold fs-14"
+                                                        >
+                                                            ຄະນະກອງເລຂາ(RMU)
+                                                        </p>
+                                                        <div class="card">
+                                                            <div
+                                                                style="
+                                                                    border: 1px
+                                                                        solid
+                                                                        black;
+                                                                    width: 100%;
+                                                                    height: 10rem;
+                                                                "
+                                                            ></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col"></div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -6186,14 +7207,7 @@
                                                 <multiselect
                                                     :searchable="false"
                                                     :searchStart="false"
-                                                    :options="[
-                                                        'ມຍ',
-                                                        'ມ2',
-                                                        'ມ3',
-                                                        'ຊຸດ',
-                                                        'ຂຸມ',
-                                                        'ຈຸດ',
-                                                    ]"
+                                                    :options="units"
                                                     :placeholder="$t('option')"
                                                     v-model="
                                                         buildingDetailForm.unit
@@ -7457,8 +8471,11 @@ import { useAuthStore } from "../stores/auth.js";
 import { useGlobalParamStore } from "../stores/globalParam";
 import { format } from "numerable";
 import _ from "lodash";
+import numberToWord from "../num2word.js";
 
 import Starter from "../components/starter.vue";
+
+import { Printd } from "printd";
 
 const toastr = useToastr();
 const INT_FORMAT = "0,0";
@@ -7476,6 +8493,20 @@ export default {
 
     data() {
         return {
+            units: [
+                "ມຍ",
+                "ມ2",
+                "ມ3",
+                "ຊຸດ",
+                "ຂຸມ",
+                "ຈຸດ",
+                "ເສົາ",
+                "ລຳ",
+                "ຫຼັກ",
+                "ແຜ່ນ",
+                "ຕີນ",
+                "ໂຕ",
+            ],
             items: [
                 // {
                 //     // label: "ຂໍ້ມູນຜູ້ຖືກຜົນກະທົບ",
@@ -7725,6 +8756,40 @@ export default {
     mounted() {},
 
     methods: {
+        printAssetForm() {
+            const d = new Printd();
+            d.print(document.getElementById("print-area-asset-form"), [
+                "https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
+                `@media print {
+                    .break-page {
+                    page-break-before: always;
+                }
+                }`,
+            ]);
+        },
+        printCompensationForm() {
+            const d = new Printd();
+            d.print(document.getElementById("print-area-compensation-form"), [
+                "https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
+                `@media print {
+                    .break-page {
+                    page-break-before: always;
+                }
+                }`,
+            ]);
+        },
+        totalNumber2word() {
+            const total2word =
+                this.landTotal +
+                this.agriculturalTotal +
+                this.industrialTotal +
+                this.starchPlantTotal +
+                this.bambooOtherTotal +
+                this.riceProductTotal +
+                this.buildingTotal;
+            console.log(total2word);
+            return numberToWord.num2wordLa(total2word, "LAK");
+        },
         async fetchCRUD() {
             const items = [
                 { submenu: "M01S01", data: "authAffected" },
@@ -8143,7 +9208,11 @@ export default {
                 // this.buildingDetailForm.building_id = null;
             }
 
-            if (tab !== "ສະຫຼຸບລວມມູນຄ່າ" && tab !== "ເອກະສານສະຫຼຸບ") {
+            if (
+                tab !== "ສະຫຼຸບລວມມູນຄ່າ" &&
+                tab !== "ແບບຟອມແຈ້ງຊັບສິນແຕ່ລະຄອບຄົວ" &&
+                tab !== "ແບບຟອມຢັ້ງຢືນການຮັບເງິນຊົດເຊີຍ"
+            ) {
                 const auth = {
                     ທີ່ດິນຖືກຜົນກະທົບ: this.authLand,
                     "ຕົ້ນໄມ້ ແລະ ພືດຕ່າງໆ": this.authTree,
@@ -9383,24 +10452,12 @@ export default {
                 remark: null,
             });
         },
-
         addBuildingDetailToTemp() {
-            const f = this.buildingDetailForm;
-            const valid =
-                f.building_type &&
-                f.item &&
-                f.unit &&
-                (f.building_type == "ເຮືອນ"
-                    ? f.rate && f.area_m2
-                    : {
-                          ມຍ: f.length_m,
-                          ມ2: f.area_m2,
-                          ມ3: f.volume_m3,
-                      }[f.unit]) &&
-                f.unit_price;
-            if (!valid) return toastr.info("ກະລຸນາເຕີມຂໍ້ມູນໃຫ້ຄົບຖ້ວນ");
-
+            // alert("hahahah");
+            if (!!this.buildingDetailFormValidate)
+                return toastr.info("ກະລຸນາເຕີມຂໍ້ມູນໃຫ້ຄົບຖ້ວນ");
             // check if already exist in database then return error
+            const f = this.buildingDetailForm;
             if (
                 this.buildingDetailData.some(
                     (e) =>
@@ -10164,6 +11221,12 @@ export default {
                 ຊຸດ: [false, true, true],
                 ຂຸມ: [false, true, true],
                 ຈຸດ: [false, true, true],
+                ເສົາ: [false, true, true],
+                ລຳ: [false, true, true],
+                ຫຼັກ: [false, true, true],
+                ແຜ່ນ: [false, true, true],
+                ຕີນ: [false, true, true],
+                ໂຕ: [false, true, true],
             };
             const states = conditions[newVal] || [true, true, true];
             elements.forEach((id, index) => {
@@ -10691,6 +11754,12 @@ export default {
                     ຊຸດ: this.buildingDetailForm.length_m,
                     ຂຸມ: this.buildingDetailForm.length_m,
                     ຈຸດ: this.buildingDetailForm.length_m,
+                    ເສົາ: this.buildingDetailForm.length_m,
+                    ລຳ: this.buildingDetailForm.length_m,
+                    ຫຼັກ: this.buildingDetailForm.length_m,
+                    ແຜ່ນ: this.buildingDetailForm.length_m,
+                    ຕີນ: this.buildingDetailForm.length_m,
+                    ໂຕ: this.buildingDetailForm.length_m,
                 }[this.buildingDetailForm.unit] || 0);
 
             return Math.round(rawCalc * 100) / 100;
@@ -10726,6 +11795,11 @@ export default {
         },
 
         treePlantFilterData() {
+            console.log(
+                "this.treePlantData",
+                this.affectedForm.affected_id,
+                this.treePlantData
+            );
             return this.affectedForm.affected_id
                 ? this.treePlantData.filter(
                       (e) => e.affected_id == this.affectedForm.affected_id
@@ -11016,11 +12090,7 @@ export default {
                 f.unit &&
                 (f.building_type == "ເຮືອນ"
                     ? f.rate && f.area_m2
-                    : {
-                          ມຍ: f.length_m,
-                          ມ2: f.area_m2,
-                          ມ3: f.volume_m3,
-                      }[f.unit]) &&
+                    : this.units.includes(f.unit)) &&
                 f.unit_price;
             return valid ? "" : "disabled";
         },
